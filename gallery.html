@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/css/style.css?v=3.5">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.5">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
 </head>
 <body>
 
@@ -103,6 +103,7 @@
         <!-- Filter Tabs -->
         <div class="filter-tabs" data-filter-group=".gallery-item-wrapper" role="tablist" aria-label="Portfolio Categories">
           <button type="button" class="filter-tab active" data-filter="all" role="tab">All Works</button>
+          <button type="button" class="filter-tab" data-filter="transformations" role="tab">Before / After Transformations</button>
           <button type="button" class="filter-tab" data-filter="haircuts" role="tab">Haircuts &amp; Styling</button>
           <button type="button" class="filter-tab" data-filter="colour" role="tab">Colour &amp; Balayage</button>
           <button type="button" class="filter-tab" data-filter="spa" role="tab">Head Spa &amp; Wellness</button>
@@ -110,6 +111,38 @@
         </div>
 
         <div class="gallery-grid">
+          <!-- Transformation Item 1 -->
+          <div class="gallery-item-wrapper" data-category="transformations colour">
+            <div class="gallery-item reveal-on-scroll" tabindex="0" role="button" aria-label="View Brunette to Champagne Balayage Transformation">
+              <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Brunette to champagne dimensional balayage transformation" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="gallery-category">Before / After Transformation</span>
+                <h3 class="gallery-title">Brunette to Champagne Balayage</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transformation Item 2 -->
+          <div class="gallery-item-wrapper" data-category="transformations haircuts">
+            <div class="gallery-item reveal-on-scroll stagger-1" tabindex="0" role="button" aria-label="View Long to Architectural French Bob Transformation">
+              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="Weightless long hair restyled into French Bob architectural transformation" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="gallery-category">Before / After Transformation</span>
+                <h3 class="gallery-title">Long to French Bob Transformation</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transformation Item 3 -->
+          <div class="gallery-item-wrapper" data-category="transformations spa haircuts">
+            <div class="gallery-item reveal-on-scroll stagger-2" tabindex="0" role="button" aria-label="View Bridal Radiance Glow Transformation & Updo">
+              <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=800&q=80" alt="Bespoke bridal styling and radiant skin transformation" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="gallery-category">Before / After Transformation</span>
+                <h3 class="gallery-title">Bridal Radiance Glow Transformation</h3>
+              </div>
+            </div>
+          </div>
           <!-- Item 1 -->
           <div class="gallery-item-wrapper" data-category="colour">
             <div class="gallery-item reveal-on-scroll" tabindex="0" role="button" aria-label="View Soft Champagne Dimensional Balayage">
@@ -290,6 +323,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=3.5"></script>
+  <script src="assets/js/main.js?v=3.6"></script>
 </body>
 </html>

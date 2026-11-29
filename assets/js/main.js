@@ -311,8 +311,9 @@ function initCategoryFilters() {
         const filterValue = tab.getAttribute('data-filter');
 
         items.forEach(item => {
-          const itemCategory = item.getAttribute('data-category');
-          if (filterValue === 'all' || itemCategory === filterValue) {
+          const itemCategory = item.getAttribute('data-category') || '';
+          const categoryList = itemCategory.toLowerCase().split(/\s+/);
+          if (filterValue === 'all' || itemCategory === filterValue || categoryList.includes(filterValue.toLowerCase())) {
             item.style.display = '';
             setTimeout(() => {
               item.style.opacity = '1';

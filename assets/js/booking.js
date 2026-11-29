@@ -558,27 +558,56 @@ function initBookingEngine() {
     const genderInput = document.querySelector('input[name="gender"]:checked');
     const silentCheck = document.getElementById('silent-appointment');
 
-    let isFinalValid = true;
-
-    [fullNameInput, phoneInput, emailInput].forEach(inp => {
-      if (inp && !inp.value.trim()) {
-        inp.classList.add('is-invalid');
-        isFinalValid = false;
-      } else if (inp) {
-        inp.classList.remove('is-invalid');
-      }
-    });
-
-    if (emailInput && emailInput.value.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput.value.trim())) {
-        emailInput.classList.add('is-invalid');
-        isFinalValid = false;
-      }
+    // Explicit Verification of Service, Date, and Time
+    if (!bookingState.serviceId) {
+      alert('Please select a salon or spa service to continue.');
+      goToStep(1);
+      return;
+    }
+    if (!bookingState.date) {
+      alert('Please choose an appointment date to continue.');
+      goToStep(3);
+      return;
+    }
+    if (!bookingState.time) {
+      alert('Please select an available time slot to continue.');
+      goToStep(3);
+      return;
     }
 
-    if (!isFinalValid) {
-      alert('Please complete all required fields marked with an asterisk (*).');
+    let validationErrors = [];
+
+    // Customer Name Validation (At least 2 characters)
+    const nameVal = fullNameInput ? fullNameInput.value.trim() : '';
+    if (!nameVal || nameVal.length < 2) {
+      if (fullNameInput) fullNameInput.classList.add('is-invalid');
+      validationErrors.push('Customer Name: Please enter your full name (minimum 2 characters).');
+    } else if (fullNameInput) {
+      fullNameInput.classList.remove('is-invalid');
+    }
+
+    // Customer Phone Number Validation (At least 7 digits)
+    const phoneVal = phoneInput ? phoneInput.value.trim() : '';
+    const phoneDigits = phoneVal.replace(/[^0-9]/g, '');
+    if (!phoneVal || phoneDigits.length < 7) {
+      if (phoneInput) phoneInput.classList.add('is-invalid');
+      validationErrors.push('Phone Number: Please enter a valid telephone number (minimum 7 digits).');
+    } else if (phoneInput) {
+      phoneInput.classList.remove('is-invalid');
+    }
+
+    // Customer Email Validation
+    const emailVal = emailInput ? emailInput.value.trim() : '';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailVal || !emailRegex.test(emailVal)) {
+      if (emailInput) emailInput.classList.add('is-invalid');
+      validationErrors.push('Email Address: Please enter a valid email address.');
+    } else if (emailInput) {
+      emailInput.classList.remove('is-invalid');
+    }
+
+    if (validationErrors.length > 0) {
+      alert('Please correct the following fields:\n\n• ' + validationErrors.join('\n• '));
       return;
     }
 

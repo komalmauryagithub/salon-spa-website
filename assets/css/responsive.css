@@ -1304,6 +1304,47 @@ html, body {
     padding: 18px 12px !important;
   }
 
+  /* Admin Settings Responsive Forms */
+  .settings-grid-4,
+  .settings-grid-3,
+  .settings-grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+  .settings-grid-4 > div,
+  .settings-grid-3 > div,
+  .settings-grid-2 > div {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .settings-grid-4 input,
+  .settings-grid-3 input,
+  .settings-grid-2 input,
+  .settings-grid-4 select,
+  .settings-grid-3 select,
+  .settings-grid-2 select {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .settings-panel {
+    padding: 18px 14px !important;
+    margin-bottom: var(--space-lg) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  .settings-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .settings-actions .btn {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
   /* Ensure long words and emails break cleanly without breaking table rows */
   .history-card,
   .auth-header-actions,
