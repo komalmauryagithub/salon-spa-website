@@ -28,7 +28,7 @@ if (empty($input)) {
 
 // 1. Enforce Customer Authentication (Login mandatory for appointments)
 if (!Auth::check()) {
-    Response::error("Please sign in to your Atelier Account to reserve an appointment.", [
+    Response::error("Please sign in to your account to book an appointment.", [
         'auth_required' => true,
         'redirect' => 'login.php?redirect=book-appointment.html&reason=booking'
     ], 401);
@@ -128,9 +128,9 @@ try {
     // B. Service & Promotional Offer Resolution
     $serviceSlug = trim($input['service_id'] ?? $input['service_slug'] ?? 'haircut');
     $serviceId = null;
-    $serviceName = 'Artisanal Haircut & Blowout';
+    $serviceName = 'Precision Haircut & Blow-Dry';
     $durationMinutes = 60;
-    $price = 85.00;
+    $price = 750.00;
     $offerId = null;
     $appointmentDate = $validator->value('date');
 
@@ -146,7 +146,7 @@ try {
         $price = (float)$serviceRow['price'];
     } elseif ($serviceRow && (int)$serviceRow['is_active'] === 0) {
         if ($pdo->inTransaction()) $pdo->rollBack();
-        Response::error("The selected service ritual is currently not available for booking.", ['service' => 'Service is deactivated'], 422);
+        Response::error("The selected service is currently not available for booking.", ['service' => 'Service is deactivated'], 422);
     } else {
         // 2. Check offers table (direct package booking)
         $offStmt = $pdo->prepare("SELECT id, slug, title, package_price, estimated_duration_minutes, start_date, end_date, is_active FROM offers WHERE slug = :slug OR id = :id LIMIT 1");
@@ -194,10 +194,10 @@ try {
         }
     }
 
-    // C. Staff Specialist Resolution
+    // C. Staff Stylist Resolution
     $stylistSlug = trim($input['stylist_id'] ?? $input['stylist_slug'] ?? 'any');
     $staffId = null;
-    $stylistName = 'Any Available Master Specialist';
+    $stylistName = 'Any Available Stylist';
 
     if ($stylistSlug !== 'any' && $stylistSlug !== '' && $stylistSlug !== '0') {
         $stfStmt = $pdo->prepare("SELECT id, slug, full_name, role_title FROM staff WHERE slug = :slug OR id = :id LIMIT 1");
@@ -244,7 +244,7 @@ try {
     }
 
     // E. Unique Booking Reference Generation
-    $bookingReference = 'LETOILE-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
+    $bookingReference = 'VEDA-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 
     // F. Insert Appointment Record
     $appStmt = $pdo->prepare("
@@ -298,7 +298,7 @@ try {
 
     AppLogger::info("New appointment confirmed #{$appointmentId} [{$bookingReference}] for customer #{$customerId}");
 
-    Response::success("Your appointment reservation request has been confirmed by the concierge atelier.", [
+    Response::success("Your appointment reservation request has been confirmed.", [
         'appointment_id'    => $appointmentId,
         'booking_reference' => $bookingReference,
         'status'            => 'pending',
@@ -322,14 +322,14 @@ try {
     }
     AppLogger::warning("Database offline during booking submission. Creating showcase session confirmation.");
 
-    $bookingReference = 'LETOILE-2026-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
+    $bookingReference = 'VEDA-2026-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
     $guestName = $validator->value('guest_name');
     $guestEmail = $validator->value('guest_email');
     $guestPhone = $validator->value('guest_phone');
-    $serviceName = 'Artisanal Precision Haircut';
-    $stylistName = 'Clara Valmont';
+    $serviceName = 'Precision Haircut & Styling';
+    $stylistName = 'Pooja Sharma';
     $durationMinutes = 60;
-    $price = 85.00;
+    $price = 1200.00;
     $silentAppointment = !empty($validator->value('silent_appointment')) ? 1 : 0;
 
     $mockAppointment = [
@@ -344,7 +344,7 @@ try {
         'notes'              => $validator->value('notes') ?? '',
         'service_name'       => $serviceName,
         'specialist_name'    => $stylistName,
-        'specialist_role'    => 'Master Colorist & Spa Director',
+        'specialist_role'    => 'Senior Hair Stylist',
         'created_at'         => date('Y-m-d H:i:s')
     ];
 
@@ -356,7 +356,7 @@ try {
     }
     array_unshift($_SESSION['user_demo_appointments'], $mockAppointment);
 
-    Response::success("Your appointment reservation request has been confirmed by the concierge atelier.", [
+    Response::success("Your appointment reservation request has been confirmed.", [
         'appointment_id'    => $mockAppointment['id'],
         'booking_reference' => $bookingReference,
         'status'            => 'confirmed',

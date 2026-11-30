@@ -33,20 +33,20 @@ try {
     AppLogger::warning("Database offline while querying services catalog. Providing fallback response.");
     
     $fallbackCategories = [
-        ['id' => 1, 'slug' => 'hair-architecture', 'name' => 'Hair Architecture', 'description' => 'Precision cuts, texturizing and bespoke blowouts'],
-        ['id' => 2, 'slug' => 'color-highlights', 'name' => 'Color & Highlights', 'description' => 'Dimensional balayage, organic glosses and couture color'],
-        ['id' => 3, 'slug' => 'holistic-spa', 'name' => 'Holistic Spa', 'description' => 'Scalp therapy, Japanese head spa and organic relaxation'],
-        ['id' => 4, 'slug' => 'curated-packages', 'name' => 'Curated Packages', 'description' => 'Combined multi-ritual sanctuary experiences']
+        ['id' => 1, 'slug' => 'hair-architecture', 'name' => 'Hair Architecture', 'description' => 'Precision haircuts, styling and blow-dry'],
+        ['id' => 2, 'slug' => 'color-highlights', 'name' => 'Color & Highlights', 'description' => 'Balayage, hair highlights and gloss treatments'],
+        ['id' => 3, 'slug' => 'holistic-spa', 'name' => 'Holistic Spa', 'description' => 'Scalp therapy, Japanese head spa and skin facials'],
+        ['id' => 4, 'slug' => 'curated-packages', 'name' => 'Curated Packages', 'description' => 'Combined salon and spa treatment packages']
     ];
 
     $fallbackServices = [
-        ['id' => 1, 'category_id' => 1, 'slug' => 'haircut', 'name' => 'Artisanal Precision Haircut', 'short_description' => 'Custom consultation, scalp massage, tailored cut and finished blowout.', 'duration_minutes' => 60, 'price' => 85.00, 'category_slug' => 'hair-architecture'],
-        ['id' => 2, 'category_id' => 2, 'slug' => 'balayage', 'name' => 'Couture French Balayage', 'short_description' => 'Hand-painted dimensional brilliance with nourishing gloss glaze.', 'duration_minutes' => 150, 'price' => 195.00, 'category_slug' => 'color-highlights'],
-        ['id' => 3, 'category_id' => 3, 'slug' => 'hair-spa', 'name' => 'Japanese Head Spa & Scalp Cure', 'short_description' => 'Micro-mist steam, shiatsu pressure point massage and botanical scalp therapy.', 'duration_minutes' => 75, 'price' => 120.00, 'category_slug' => 'holistic-spa'],
-        ['id' => 4, 'category_id' => 1, 'slug' => 'keratin', 'name' => 'Clean Botanical Keratin Treatment', 'short_description' => 'Formaldehyde-free smoothing therapy restoring silky luster and strength.', 'duration_minutes' => 150, 'price' => 260.00, 'category_slug' => 'hair-architecture'],
-        ['id' => 5, 'category_id' => 3, 'slug' => 'facial', 'name' => 'Cellular Rejuvenation Facial', 'short_description' => 'Peptide infusion, cellular hydration and lymphatic drainage.', 'duration_minutes' => 75, 'price' => 140.00, 'category_slug' => 'holistic-spa'],
-        ['id' => 11, 'category_id' => 4, 'slug' => 'executive-package', 'name' => 'The Executive Revival Package', 'short_description' => 'Precision cut, beard or scalp ritual, and botanical express facial.', 'duration_minutes' => 90, 'price' => 135.00, 'category_slug' => 'curated-packages'],
-        ['id' => 12, 'category_id' => 4, 'slug' => 'occasion-package', 'name' => 'The Occasion Suite Package', 'short_description' => 'Full styling, couture makeup consultation and restorative glass gloss.', 'duration_minutes' => 180, 'price' => 295.00, 'category_slug' => 'curated-packages']
+        ['id' => 1, 'category_id' => 1, 'slug' => 'haircut', 'name' => 'Precision Haircut & Blow-Dry', 'short_description' => 'Unisex haircut with consultation, wash and finish styling.', 'duration_minutes' => 60, 'price' => 1200.00, 'category_slug' => 'hair-architecture'],
+        ['id' => 2, 'category_id' => 2, 'slug' => 'balayage', 'name' => 'Couture Balayage & Highlights', 'short_description' => 'Custom multi-dimensional hand-painted lightening & tone.', 'duration_minutes' => 150, 'price' => 4500.00, 'category_slug' => 'color-highlights'],
+        ['id' => 3, 'category_id' => 3, 'slug' => 'hair-spa', 'name' => 'Japanese Head Spa & Scalp Therapy', 'short_description' => 'Micro-mist scalp cleansing, massage and hair bath.', 'duration_minutes' => 75, 'price' => 2200.00, 'category_slug' => 'holistic-spa'],
+        ['id' => 4, 'category_id' => 1, 'slug' => 'keratin', 'name' => 'Botanical Keratin Smoothing Treatment', 'short_description' => 'Formaldehyde-free smoothing, frizz control and shine.', 'duration_minutes' => 150, 'price' => 4800.00, 'category_slug' => 'hair-architecture'],
+        ['id' => 5, 'category_id' => 3, 'slug' => 'facial', 'name' => 'Radiant Glow Cellular Facial', 'short_description' => 'Peptide infusion, deep hydration and facial massage.', 'duration_minutes' => 60, 'price' => 2500.00, 'category_slug' => 'holistic-spa'],
+        ['id' => 11, 'category_id' => 4, 'slug' => 'executive-package', 'name' => 'The Executive Revival Package', 'short_description' => 'Haircut, beard shaping, hot towel scalp wrap & facial.', 'duration_minutes' => 90, 'price' => 2500.00, 'category_slug' => 'curated-packages'],
+        ['id' => 12, 'category_id' => 4, 'slug' => 'occasion-package', 'name' => 'The Occasion Suite Package', 'short_description' => 'Full event styling, party makeup and luxury manicure.', 'duration_minutes' => 180, 'price' => 6800.00, 'category_slug' => 'curated-packages']
     ];
 
     Response::success("Service catalog retrieved successfully (Showcase Fallback).", [

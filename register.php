@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Customer Registration Portal
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -56,9 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = Auth::registerCustomer($_POST);
         if ($result['success']) {
             if ($redirectTarget) {
-                Response::redirect($redirectTarget, "Welcome to L'Étoile, " . e($formData['first_name']) . "! Your account has been established. You may now complete your reservation.", 'success');
+                Response::redirect($redirectTarget, "Welcome to Veda, " . e($formData['first_name']) . "! Your account has been created. You may now complete your booking.", 'success');
             } else {
-                Response::redirect('customer-profile.php', "Welcome to the L'Étoile Atelier Circle, " . e($formData['first_name']) . "! Your account has been established.", 'success');
+                Response::redirect('customer-profile.php', "Welcome to Veda Luxury Salon & Spa, " . e($formData['first_name']) . "! Your account has been created.", 'success');
             }
         } else {
             $registerError = $result['first_error'] ?? 'Please correct the highlighted fields.';
@@ -72,8 +72,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Atelier Account — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
-  <meta name="description" content="Register an exclusive guest profile with L'Étoile to manage your haircut, balayage, and Japanese head spa reservations.">
+  <title>Create Customer Account — Veda Luxury Salon &amp; Spa</title>
+  <meta name="description" content="Register an exclusive guest profile with Veda to manage your haircut, balayage, and Japanese head spa reservations.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -82,8 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
 </head>
 <body style="background-color: var(--color-ivory); min-height: 100vh; display: flex; flex-direction: column;">
 
@@ -93,12 +93,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="top-bar-left">
         <span class="top-bar-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          <span>482 Boulevard Saint-Honoré, Suite 400</span>
+          <span>482 Linking Road, Bandra West, Suite 400</span>
         </span>
       </div>
       <div class="top-bar-right">
         <span class="top-bar-item">
-          <a href="tel:+18005550192">+1 (800) 555-0192</a>
+          <a href="tel:+919820055192">+91 98200 55192</a>
         </span>
       </div>
     </div>
@@ -107,12 +107,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <!-- MINIMAL HEADER -->
   <header class="site-header" style="position: relative; border-bottom: 1px solid var(--color-charcoal-border);">
     <div class="container nav-container auth-header-container" style="justify-content: space-between;">
-      <a href="index.html" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="index.html" class="brand" aria-label="Veda Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA</span>
       </a>
       <div class="auth-header-actions" style="display: flex; gap: var(--space-md); align-items: center;">
-        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Back to Sanctuary</a>
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Back to Home</a>
         <a href="login.php<?php echo $redirectTarget ? '?redirect=' . urlencode($redirectTarget) . '&reason=booking' : ''; ?>" class="btn btn-outline btn-sm">Sign In Instead</a>
       </div>
     </div>
@@ -128,9 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <div style="display: flex; align-items: center; gap: 12px;">
             <span style="font-size: 1.5rem;">📅</span>
             <div>
-              <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-charcoal);">Create Account to Complete Your Reservation</div>
+              <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-charcoal);">Create Account to Complete Your Booking</div>
               <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--color-charcoal-muted); line-height: 1.4;">
-                Complete your complimentary registration to lock in your appointment. You will be redirected right back to confirm your booking.
+                Complete your quick registration to confirm your appointment. You will be redirected right back to finalize your booking.
               </p>
             </div>
           </div>
@@ -147,12 +147,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <!-- Register Card -->
       <div class="form-card" style="box-shadow: 0 15px 35px rgba(37,35,33,0.06); padding: var(--space-2xl);">
         <div style="text-align: center; margin-bottom: var(--space-xl);">
-          <span class="eyebrow eyebrow-no-line">Join Our Circle</span>
+          <span class="eyebrow eyebrow-no-line">New Customer Registration</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.1rem; color: var(--color-charcoal); margin: 6px 0 10px;">
-            Create Your <em>Atelier Profile</em>
+            Create Your <em>Account</em>
           </h1>
           <p style="font-size: 0.92rem; color: var(--color-charcoal-muted); margin: 0; line-height: 1.5;">
-            Registering saves your private styling history, chemical formulations, and quiet service preferences across all salon rituals.
+            Registering allows you to easily book appointments, track booking history, and save your hair styling preferences.
           </p>
         </div>
 
@@ -245,7 +245,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <!-- Allergies / Preferences -->
           <div class="form-group">
-            <label for="allergies_notes" class="form-label">Product Sensitivities &amp; Atelier Notes (Optional)</label>
+            <label for="allergies_notes" class="form-label">Product Sensitivities &amp; Styling Notes (Optional)</label>
             <textarea 
               id="allergies_notes" 
               name="allergies_notes" 
@@ -291,14 +291,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </div>
 
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-sm);">
-            <span>Establish Atelier Account</span>
+            <span>Create Account</span>
             <span class="btn-icon" aria-hidden="true">&rarr;</span>
           </button>
         </form>
 
         <div style="text-align: center; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-charcoal-border);">
           <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin-bottom: 8px;">
-            Already have an atelier guest profile?
+            Already have an account?
           </p>
           <a href="login.php<?php echo $redirectTarget ? '?redirect=' . urlencode($redirectTarget) . '&reason=booking' : ''; ?>" style="color: var(--color-champagne-dark); font-weight: 600; font-size: 0.95rem; text-decoration: none;">
             Sign in to your account &rarr;
@@ -313,7 +313,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <footer style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa. All rights reserved.
+        &copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa. All rights reserved.
       </p>
     </div>
   </footer>

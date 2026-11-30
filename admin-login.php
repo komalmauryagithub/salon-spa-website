@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Executive Concierge & Administrative Sign In Portal
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Administrative Staff Sign In Portal
  * 
  * Strict Brand Theme: Ivory #FAF7F2, Champagne #D4AF37, Charcoal #161413, White #FFFFFF
  */
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($result['success']) {
                 $user = $result['user'];
                 if (in_array($user['role'], ['admin', 'manager', 'receptionist'], true)) {
-                    Response::redirect('admin-dashboard.php', "Welcome to Concierge Management, " . ucfirst($user['username']) . ".", 'success');
+                    Response::redirect('admin-dashboard.php', "Welcome to Salon Management, " . ucfirst($user['username']) . ".", 'success');
                 } else {
                     // Log out customer trying to access admin portal
                     Auth::logout();
@@ -63,13 +63,13 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Executive Portal Sign In — L'Étoile Luxury Salon &amp; Spa</title>
+  <title>Admin Sign In — Veda Luxury Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     body {
       background: linear-gradient(135deg, #181513 0%, #100E0D 100%);
@@ -93,13 +93,13 @@ try {
   <!-- MINIMAL HEADER -->
   <header style="padding: 20px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
     <div class="container auth-header-container" style="display: flex; justify-content: space-between; align-items: center;">
-      <a href="index.html" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title" style="color: #FAF7F2;">L'ÉTOILE</span>
-        <span class="brand-subtitle" style="color: var(--color-champagne);">EXECUTIVE MANAGEMENT PORTAL</span>
+      <a href="index.html" class="brand" aria-label="Veda Home">
+        <span class="brand-title" style="color: #FAF7F2;">VEDA</span>
+        <span class="brand-subtitle" style="color: var(--color-champagne);">SALON ADMIN PORTAL</span>
       </a>
       <div class="auth-header-actions">
         <a href="index.html" style="color: rgba(250, 247, 242, 0.7); font-size: 0.85rem; text-decoration: none;">
-          &larr; Back to Public Sanctuary
+          &larr; Back to Salon Home
         </a>
       </div>
     </div>
@@ -128,10 +128,10 @@ try {
         <div style="text-align: center; margin-bottom: var(--space-xl);">
           <span class="eyebrow eyebrow-no-line" style="color: var(--color-champagne-dark);">Administrative Clearance</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.1rem; color: var(--color-charcoal); margin: 6px 0 10px;">
-            Concierge <em>Sign In</em>
+            Admin <em>Sign In</em>
           </h1>
           <p style="font-size: 0.88rem; color: var(--color-charcoal-muted); margin: 0; line-height: 1.5;">
-            Authorized atelier management, master stylist roster control, and appointment scheduling.
+            Authorized salon management, staff &amp; stylist controls, and appointment booking.
           </p>
         </div>
 
@@ -167,7 +167,7 @@ try {
           </div>
 
           <button type="submit" class="btn btn-champagne btn-lg" style="width: 100%; margin-top: var(--space-sm);">
-            <span>Access Executive Dashboard</span>
+            <span>Access Admin Dashboard</span>
             <span class="btn-icon" aria-hidden="true">&rarr;</span>
           </button>
         </form>
@@ -220,7 +220,7 @@ try {
   <!-- MINIMAL FOOTER -->
   <footer style="padding: 16px 0; font-size: 0.82rem; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.15); color: rgba(250, 247, 242, 0.5);">
     <div class="container">
-      &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Executive Administrative Console
+      &copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa &bull; Executive Administrative Console
     </div>
   </footer>
 

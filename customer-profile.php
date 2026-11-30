@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Protected Customer Sanctuary Portal & Profile
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Customer Portal & Profile
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } elseif ($action === 'cancel_appointment') {
             $aptId = (int)($_POST['appointment_id'] ?? 0);
-            $reason = !empty($_POST['cancellation_reason']) ? Validator::sanitizeString((string)$_POST['cancellation_reason']) : 'Cancelled by guest via atelier portal';
+            $reason = !empty($_POST['cancellation_reason']) ? Validator::sanitizeString((string)$_POST['cancellation_reason']) : 'Cancelled by customer via online portal';
 
             try {
                 $pdo = Database::getConnection();
@@ -83,8 +83,8 @@ $flash = get_flash();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Atelier Account — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
-  <meta name="description" content="View personal salon appointments, treatment history, and tailor bespoke sanctuary preferences.">
+  <title>My Account — Veda Luxury Unisex Hair Salon &amp; Spa</title>
+  <meta name="description" content="View your personal salon appointments, hair and spa booking history, and profile preferences.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -93,8 +93,8 @@ $flash = get_flash();
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .status-badge {
       display: inline-block;
@@ -145,7 +145,7 @@ $flash = get_flash();
       <div class="top-bar-left">
         <span class="top-bar-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          <span>482 Boulevard Saint-Honoré, Suite 400</span>
+          <span>482 Linking Road, Bandra West, Suite 400</span>
         </span>
       </div>
       <div class="top-bar-right">
@@ -162,8 +162,8 @@ $flash = get_flash();
   <!-- SITE HEADER -->
   <header class="site-header" role="banner">
     <div class="container nav-container">
-      <a href="index.html" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="index.html" class="brand" aria-label="Veda Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA</span>
       </a>
 
@@ -175,15 +175,18 @@ $flash = get_flash();
         <a href="packages.html" class="nav-link">Packages</a>
         <a href="contact.html" class="nav-link">Contact</a>
         <a href="customer-profile.php" class="nav-link active">My Account</a>
+        <?php if (Auth::hasAnyRole(['admin', 'manager', 'receptionist'])): ?>
+          <a href="admin-dashboard.php" class="nav-link" style="color:var(--color-champagne-dark) !important; font-weight:700;">Admin Dashboard</a>
+        <?php endif; ?>
         <a href="logout.php" class="nav-link" style="color: #FF8A80 !important; font-weight: 600;">Sign Out</a>
         <div class="mobile-only-cta">
-          <a href="book-appointment.html" class="btn btn-champagne">Book New Ritual</a>
+          <a href="book-appointment.html" class="btn btn-champagne">Book Appointment</a>
         </div>
       </nav>
 
       <div class="nav-cta">
         <a href="book-appointment.html" class="btn btn-champagne btn-sm">
-          <span>Book Ritual</span>
+          <span>Book Appointment</span>
           <span class="btn-icon">&rarr;</span>
         </a>
       </div>
@@ -202,19 +205,22 @@ $flash = get_flash();
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-md);" class="sanctuary-hero-inner">
         <div>
-          <span class="eyebrow eyebrow-no-line">Private Guest Sanctuary</span>
+          <span class="eyebrow eyebrow-no-line">Customer Account</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.4rem; color: var(--color-charcoal); margin: 4px 0 8px;">
-            Bonjour, <em><?php echo e($customer['first_name']); ?></em>
+            Welcome, <em><?php echo e($customer['first_name']); ?></em>
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Member of L'Étoile Atelier Circle &bull; Client ID: #<?php echo str_pad((string)$customerId, 4, '0', STR_PAD_LEFT); ?>
+            Valued Member of Veda Salon &bull; Client ID: #<?php echo str_pad((string)$customerId, 4, '0', STR_PAD_LEFT); ?>
             <?php if (!empty($customer['is_vip'])): ?>
-              &bull; <strong style="color:var(--color-champagne-dark);">&#9733; VIP Sanctuary Patron</strong>
+              &bull; <strong style="color:var(--color-champagne-dark);">&#9733; VIP Client</strong>
             <?php endif; ?>
           </p>
         </div>
         <div class="sanctuary-hero-actions">
-          <a href="book-appointment.html" class="btn btn-champagne btn-md">Reserve New Ritual</a>
+          <?php if (Auth::hasAnyRole(['admin', 'manager', 'receptionist'])): ?>
+            <a href="admin-dashboard.php" class="btn btn-primary btn-md">Admin Dashboard &rarr;</a>
+          <?php endif; ?>
+          <a href="book-appointment.html" class="btn btn-champagne btn-md">Book Appointment</a>
           <a href="logout.php" class="btn btn-outline btn-md">Sign Out</a>
         </div>
       </div>
@@ -244,14 +250,14 @@ $flash = get_flash();
         </div>
       <?php endif; ?>
 
-      <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--space-2xl); align-items: start;" class="profile-layout-grid">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-xl); align-items: start;" class="profile-layout-grid">
         
         <!-- LEFT COLUMN: Profile & Preferences Card -->
         <div>
           <div class="form-card" style="box-shadow: var(--shadow-subtle); margin-bottom: var(--space-xl);">
             <div style="border-bottom: 1px solid var(--color-charcoal-border); padding-bottom: var(--space-md); margin-bottom: var(--space-lg);">
               <span class="eyebrow eyebrow-no-line">Profile &amp; Preferences</span>
-              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 4px 0 0;">Atelier Details</h3>
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 4px 0 0;">Personal Details</h3>
             </div>
 
             <form action="customer-profile.php" method="POST" novalidate>
@@ -290,7 +296,7 @@ $flash = get_flash();
               </div>
 
               <div class="form-group">
-                <label for="allergies_notes" class="form-label">Product Sensitivities &amp; Atelier Notes</label>
+                <label for="allergies_notes" class="form-label">Personal Styling &amp; Hair Preferences</label>
                 <textarea id="allergies_notes" name="allergies_notes" class="form-control" style="min-height: 85px;"><?php echo e($customer['allergies_notes'] ?? ''); ?></textarea>
               </div>
 
@@ -325,9 +331,9 @@ $flash = get_flash();
 
           <!-- Account Security Info Card -->
           <div style="background-color: var(--color-white); border: 1px solid var(--color-champagne-border); border-radius: var(--radius-xs); padding: var(--space-lg); font-size: 0.85rem; color: var(--color-charcoal-muted);">
-            <h5 style="color:var(--color-charcoal); font-family:var(--font-serif); font-size:1.05rem; margin:0 0 6px;">Account Integrity &amp; Privacy</h5>
+            <h5 style="color:var(--color-charcoal); font-family:var(--font-serif); font-size:1.05rem; margin:0 0 6px;">Account Security &amp; Privacy</h5>
             <p style="margin: 0; line-height: 1.5;">
-              Your data is protected under hospital-grade data protocols. Passwords are encrypted with one-way BCrypt algorithms and appointment records are accessible strictly via your authenticated session.
+              Your account details are safe and protected. Passwords are securely encrypted and your appointment history is private to you.
             </p>
           </div>
         </div>
@@ -337,11 +343,11 @@ $flash = get_flash();
           <div style="background-color: var(--color-white); border: 1px solid var(--color-charcoal-border); border-radius: var(--radius-xs); padding: var(--space-xl); box-shadow: var(--shadow-subtle);">
             <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--color-charcoal-border); padding-bottom: var(--space-md); margin-bottom: var(--space-lg);">
               <div>
-                <span class="eyebrow eyebrow-no-line">Your Salon Itinerary</span>
+                <span class="eyebrow eyebrow-no-line">My Bookings</span>
                 <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin: 4px 0 0;">Appointment History</h3>
               </div>
               <span style="font-size: 0.85rem; color: var(--color-charcoal-muted);">
-                <?php echo count($appointments); ?> recorded <?php echo count($appointments) === 1 ? 'reservation' : 'reservations'; ?>
+                <?php echo count($appointments); ?> recorded <?php echo count($appointments) === 1 ? 'appointment' : 'appointments'; ?>
               </span>
             </div>
 
@@ -349,7 +355,7 @@ $flash = get_flash();
             <div style="background-color: var(--color-ivory); border: 1px solid var(--color-champagne-border); border-radius: var(--radius-xs); padding: 12px 16px; margin-bottom: var(--space-md); font-size: 0.82rem; color: var(--color-charcoal-muted); display: flex; align-items: flex-start; gap: 10px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-champagne-dark); flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
               <div>
-                <strong style="color:var(--color-charcoal);">Atelier Cancellation Policy:</strong> Complimentary online cancellation is permitted up to 24 hours prior to your scheduled ritual. For changes within 24 hours, please contact our concierge desk directly at <a href="tel:+18005550192" style="color:var(--color-champagne-dark); font-weight:600;">+1 (800) 555-0192</a>.
+                <strong style="color:var(--color-charcoal);">Cancellation Policy:</strong> Free online cancellation is available up to 24 hours prior to your scheduled appointment. For last-minute changes within 24 hours, please call our reception directly at <a href="tel:+919820055192" style="color:var(--color-champagne-dark); font-weight:600;">+91 98200 55192</a>.
               </div>
             </div>
 
@@ -361,10 +367,10 @@ $flash = get_flash();
                 </div>
                 <h4 style="font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 6px;">No Appointments Scheduled Yet</h4>
                 <p style="color: var(--color-charcoal-muted); font-size: 0.92rem; max-width: 380px; margin: 0 auto var(--space-xl);">
-                  Your appointment timeline is clear. Reserve a precision haircut, balayage, or Japanese head spa treatment with our interactive booking interface.
+                  Your appointment timeline is clear. Book a haircut, hair color, or relaxing spa treatment easily.
                 </p>
                 <a href="book-appointment.html" class="btn btn-champagne btn-md">
-                  <span>Schedule Your First Ritual</span>
+                  <span>Book Your First Appointment</span>
                   <span class="btn-icon">&rarr;</span>
                 </a>
               </div>
@@ -401,7 +407,7 @@ $flash = get_flash();
                       </div>
                       <div style="display: flex; align-items: center; gap: 6px;">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        <span>Specialist: <strong><?php echo e($apt['specialist_name'] ?: 'Any Available Master Specialist'); ?></strong></span>
+                        <span>Stylist: <strong><?php echo e($apt['specialist_name'] ?: 'Any Available Stylist'); ?></strong></span>
                       </div>
                     </div>
 
@@ -409,7 +415,7 @@ $flash = get_flash();
                       <div>
                         <?php if (!empty($apt['silent_appointment'])): ?>
                           <span style="background-color: var(--color-ivory); border: 1px solid var(--color-champagne-border); color: var(--color-charcoal); font-size: 0.72rem; padding: 2px 8px; border-radius: 2px; text-transform: uppercase;">
-                            Quiet Sanctuary Service
+                            Silent Appointment
                           </span>
                         <?php endif; ?>
                         <?php if (!empty($apt['duration_minutes'])): ?>
@@ -421,7 +427,7 @@ $flash = get_flash();
                       <div>
                         <span style="color: var(--color-charcoal-muted);">Total:</span>
                         <strong style="color: var(--color-champagne-dark); font-size: 1.05rem;">
-                          $<?php echo number_format((float)$apt['total_price'], 2); ?>
+                          ₹<?php echo number_format((float)$apt['total_price'], 2); ?>
                         </strong>
                       </div>
                     </div>
@@ -429,7 +435,7 @@ $flash = get_flash();
                     <!-- Cancellation Status or Action Area -->
                     <?php if (strtolower((string)$apt['status']) === 'cancelled'): ?>
                       <div style="margin-top: 12px; font-size: 0.82rem; color: #9E2A2B; background: rgba(201, 83, 83, 0.08); padding: 8px 12px; border-radius: 2px; border-left: 3px solid #9E2A2B;">
-                        <strong>Cancellation Note:</strong> <?php echo e($apt['cancellation_reason'] ?: 'Cancelled via atelier portal'); ?>
+                        <strong>Cancellation Note:</strong> <?php echo e($apt['cancellation_reason'] ?: 'Cancelled by customer'); ?>
                       </div>
                     <?php elseif ($isUpcoming): ?>
                       <div id="apt-action-area-<?php echo (int)$apt['id']; ?>" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
@@ -441,14 +447,14 @@ $flash = get_flash();
                                   data-service="<?php echo e($apt['service_name']); ?>"
                                   data-datetime="<?php echo e($formattedDate . ' at ' . $formattedTime); ?>"
                                   style="color: #9E2A2B; border-color: rgba(201,83,83,0.4); padding: 4px 12px; font-size: 0.76rem;">
-                            Cancel Reservation
+                            Cancel Appointment
                           </button>
                           <span style="font-size: 0.75rem; color: var(--color-charcoal-muted);">
-                            Eligible for online cancellation (>24h notice)
+                            Free online cancellation available (>24h notice)
                           </span>
                         <?php else: ?>
                           <span style="font-size: 0.76rem; color: var(--color-charcoal-muted); font-style: italic;">
-                            Within 24h &bull; Call Concierge: <a href="tel:+18005550192" style="color: var(--color-champagne-dark); font-weight: 600;">+1 (800) 555-0192</a>
+                            Within 24h &bull; Call Salon: <a href="tel:+919820055192" style="color: var(--color-champagne-dark); font-weight: 600;">+91 98200 55192</a>
                           </span>
                         <?php endif; ?>
                       </div>
@@ -473,28 +479,28 @@ $flash = get_flash();
       <div class="container footer-grid">
         <div class="footer-brand-col">
           <div class="brand">
-            <span class="brand-title" style="color: var(--color-white);">L'ÉTOILE</span>
+            <span class="brand-title" style="color: var(--color-white);">VEDA</span>
             <span class="brand-subtitle">HAIR SALON &amp; SPA</span>
           </div>
-          <p>An intimate unisex sanctuary fusing European hair architecture, mindful skin wellness, and bespoke sensory hydrotherapy.</p>
+          <p>A luxury unisex salon and spa in Mumbai offering expert haircuts, hair coloring, glowing facials, and relaxing head spa treatments.</p>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Guest Portal</h4>
+          <h4 class="footer-col-title">Customer Links</h4>
           <ul class="footer-links-list">
             <li><a href="customer-profile.php">My Account Dashboard</a></li>
-            <li><a href="book-appointment.html">Schedule an Appointment</a></li>
-            <li><a href="services.html">View Services &amp; Pricing</a></li>
-            <li><a href="logout.php">Sign Out of Sanctuary</a></li>
+            <li><a href="book-appointment.html">Book an Appointment</a></li>
+            <li><a href="services.html">Services &amp; Pricing</a></li>
+            <li><a href="logout.php">Sign Out</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Concierge Desk</h4>
+          <h4 class="footer-col-title">Salon Contact</h4>
           <ul class="footer-links-list">
-            <li><a href="tel:+18005550192">+1 (800) 555-0192</a></li>
-            <li><a href="mailto:concierge@letoile-salon-placeholder.com">concierge@letoile-salon-placeholder.com</a></li>
-            <li>482 Boulevard Saint-Honoré, Suite 400</li>
+            <li><a href="tel:+919820055192">+91 98200 55192</a></li>
+            <li><a href="mailto:appointments@vedasalon.com">appointments@vedasalon.com</a></li>
+            <li>482 Linking Road, Bandra West, Mumbai 400050</li>
           </ul>
         </div>
       </div>
@@ -502,7 +508,7 @@ $flash = get_flash();
 
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>&copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa. All rights reserved.</p>
+        <p>&copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -512,18 +518,18 @@ $flash = get_flash();
     <div style="background:#FFFFFF; border:1px solid var(--color-champagne); border-radius:var(--radius-xs); max-width:480px; width:100%; padding:var(--space-2xl); box-shadow:var(--shadow-elevated); position:relative;">
       
       <div style="border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
-        <span class="eyebrow eyebrow-no-line" style="color:#9E2A2B;">Atelier Cancellation Request</span>
-        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--color-charcoal); margin:4px 0 0;">Cancel Reservation</h3>
+        <span class="eyebrow eyebrow-no-line" style="color:#9E2A2B;">Cancel Appointment</span>
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--color-charcoal); margin:4px 0 0;">Cancel Appointment</h3>
       </div>
 
       <p style="font-size:0.88rem; color:var(--color-charcoal-muted); line-height:1.5; margin-bottom:var(--space-md);">
-        Are you sure you wish to cancel this reservation? The master specialist's time will be released back into the atelier schedule.
+        Are you sure you want to cancel this appointment? Your stylist's time slot will be made available for other clients.
       </p>
 
       <div style="background:var(--color-ivory); border:1px solid var(--color-champagne-border); border-radius:var(--radius-xs); padding:12px 14px; margin-bottom:var(--space-lg); font-size:0.85rem;">
         <div style="margin-bottom:4px;"><strong>Reference:</strong> <span id="modalAptRef" style="font-family:monospace; font-weight:700;"></span></div>
-        <div style="margin-bottom:4px;"><strong>Ritual:</strong> <span id="modalAptService"></span></div>
-        <div><strong>Schedule:</strong> <span id="modalAptDateTime"></span></div>
+        <div style="margin-bottom:4px;"><strong>Service:</strong> <span id="modalAptService"></span></div>
+        <div><strong>Date &amp; Time:</strong> <span id="modalAptDateTime"></span></div>
       </div>
 
       <form id="cancelAppointmentForm" action="customer-profile.php" method="POST">
@@ -534,16 +540,16 @@ $flash = get_flash();
         <div class="form-group" style="margin-bottom:var(--space-lg);">
           <label for="cancellation_reason" class="form-label" style="font-size:0.85rem;">Reason for Cancellation (Optional)</label>
           <select id="cancellation_reason" name="cancellation_reason" class="form-control" style="font-size:0.88rem;">
-            <option value="Schedule conflict / Rescheduling required">Schedule conflict / Rescheduling required</option>
+            <option value="Schedule conflict / Rescheduling required">Schedule conflict / Want to reschedule</option>
             <option value="Travelling or out of city">Travelling or out of city</option>
             <option value="Personal emergency">Personal emergency</option>
-            <option value="Health or indisposition">Health or indisposition</option>
-            <option value="Other / Bespoke preference change">Other / Bespoke preference change</option>
+            <option value="Health or indisposition">Feeling unwell</option>
+            <option value="Other reason">Other reason</option>
           </select>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:var(--space-sm); flex-wrap:wrap;">
-          <button type="button" id="closeCancelModalBtn" class="btn btn-outline btn-sm">Keep Reservation</button>
+          <button type="button" id="closeCancelModalBtn" class="btn btn-outline btn-sm">Keep Appointment</button>
           <button type="submit" id="confirmCancelSubmitBtn" class="btn btn-primary btn-sm" style="background:#9E2A2B; border-color:#9E2A2B; color:#FFFFFF;">
             Confirm Cancellation
           </button>
@@ -637,6 +643,6 @@ $flash = get_flash();
       });
     });
   </script>
-  <script src="assets/js/main.js?v=3.6" defer></script>
+  <script src="assets/js/main.js?v=3.7" defer></script>
 </body>
 </html>

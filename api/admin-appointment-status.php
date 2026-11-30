@@ -1,9 +1,9 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Concierge & Administrative Appointment Status Management API
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Salon Admin Appointment Status Management API
  * 
- * Allows authorized administrators, salon managers, and concierge receptionists
+ * Allows authorized administrators, salon managers, and receptionists
  * to confirm, complete, cancel, or flag appointments with audit logging.
  */
 
@@ -65,14 +65,14 @@ try {
     $appointment = $stmt->fetch();
 
     if (!$appointment) {
-        Response::error("Appointment #{$appointmentId} not found in atelier registry.", [], 404);
+        Response::error("Appointment #{$appointmentId} not found in salon records.", [], 404);
     }
 
     $oldStatus = $appointment['status'];
 
     // Update appointment status
     if ($newStatus === 'cancelled') {
-        $cancelReason = $reason ?: 'Cancelled by concierge administration';
+        $cancelReason = $reason ?: 'Cancelled by salon administration';
         $up = $pdo->prepare("
             UPDATE appointments 
             SET status = :status, cancellation_reason = :reason, updated_at = NOW() 

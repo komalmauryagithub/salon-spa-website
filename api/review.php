@@ -152,7 +152,7 @@ try {
     $reviewId = (int)$pdo->lastInsertId();
     AppLogger::info("New guest review #{$reviewId} submitted by {$validator->value('guest_email')} (Pending Moderation)");
 
-    Response::success("Thank you for your atelier reflection. Your feedback has been securely submitted and is pending concierge curation before publication.", [
+    Response::success("Thank you for your review! Your feedback has been received and will be published shortly.", [
         'review_id'   => $reviewId,
         'guest_name'  => $validator->value('guest_name'),
         'rating'      => $validator->value('rating'),

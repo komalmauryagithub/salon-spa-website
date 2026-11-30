@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Patron Detailed Dossier & Treatment History
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Customer Profile & Service History
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -18,7 +18,7 @@ $statusError   = null;
 
 $customerId = (int)($_GET['id'] ?? 0);
 if ($customerId <= 0) {
-    Response::redirect('admin-customers.php', 'Please select a valid patron dossier.', 'error');
+    Response::redirect('admin-customers.php', 'Please select a valid customer.', 'error');
 }
 
 try {
@@ -35,19 +35,19 @@ try {
                 $newVip = !empty($_POST['is_vip']) ? 1 : 0;
                 $upStmt = $pdo->prepare("UPDATE customers SET is_vip = :vip, updated_at = NOW() WHERE id = :id");
                 $upStmt->execute(['vip' => $newVip, 'id' => $customerId]);
-                $statusMessage = $newVip ? "Patron elevated to VIP Patron Circle." : "Patron VIP status removed.";
+                $statusMessage = $newVip ? "Customer marked as VIP Client." : "VIP status removed.";
                 AppLogger::info("Admin #{$currentUser['id']} toggled VIP status for Customer #{$customerId} to {$newVip}");
             } elseif ($action === 'update_notes') {
                 $notes = Validator::sanitizeString((string)($_POST['allergies_notes'] ?? ''));
                 $upStmt = $pdo->prepare("UPDATE customers SET allergies_notes = :notes, updated_at = NOW() WHERE id = :id");
                 $upStmt->execute(['notes' => $notes, 'id' => $customerId]);
-                $statusMessage = "Patron sensory & allergy preferences updated.";
+                $statusMessage = "Customer styling preferences updated.";
                 AppLogger::info("Admin #{$currentUser['id']} updated notes for Customer #{$customerId}");
             }
         }
     }
 
-    // 3. Load Customer Dossier
+    // 3. Load Customer Profile
     $stmt = $pdo->prepare("
         SELECT 
             c.id,
@@ -73,7 +73,7 @@ try {
     $customer = $stmt->fetch();
 
     if (!$customer) {
-        Response::redirect('admin-customers.php', "Patron #{$customerId} not found in atelier registry.", 'error');
+        Response::redirect('admin-customers.php', "Customer #{$customerId} not found in salon records.", 'error');
     }
 
     // 4. Patron Lifetime Statistics
@@ -103,7 +103,7 @@ try {
             a.notes,
             a.cancellation_reason,
             a.created_at,
-            COALESCE(s.name, o.title, 'Bespoke Ritual') AS service_name,
+            COALESCE(s.name, o.title, 'Salon Service') AS service_name,
             st.full_name AS specialist_name
         FROM appointments a
         LEFT JOIN services s ON a.service_id = s.id
@@ -117,7 +117,7 @@ try {
 
 } catch (Exception $e) {
     AppLogger::error("Customer detail query error: " . $e->getMessage());
-    Response::redirect('admin-customers.php', "Database error loading patron dossier.", 'error');
+    Response::redirect('admin-customers.php', "Database error loading customer profile.", 'error');
 }
 ?>
 <!DOCTYPE html>
@@ -125,7 +125,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patron Dossier: <?php echo e($customer['first_name'] . ' ' . $customer['last_name']); ?> — L'ÉTOILE</title>
+  <title>Customer Profile: <?php echo e($customer['first_name'] . ' ' . $customer['last_name']); ?> — VEDA</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -134,8 +134,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .status-badge {
       display: inline-block;
@@ -235,21 +235,21 @@ try {
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
           <a href="admin-customers.php" style="font-size:0.82rem; color:var(--color-champagne-dark); font-weight:600; display:inline-flex; align-items:center; gap:4px; margin-bottom:6px;">
-            &larr; Return to Patron Directory
+            &larr; Return to Customer Directory
           </a>
-          <span class="eyebrow eyebrow-no-line">Patron Dossier &bull; Client ID #<?php echo str_pad((string)$customer['id'], 4, '0', STR_PAD_LEFT); ?></span>
+          <span class="eyebrow eyebrow-no-line">Customer Profile &bull; Client ID #<?php echo str_pad((string)$customer['id'], 4, '0', STR_PAD_LEFT); ?></span>
           <h1 style="font-family: var(--font-serif); font-size: 2.3rem; color: var(--color-charcoal); margin: 4px 0 6px;">
             <?php echo e($customer['first_name'] . ' ' . $customer['last_name']); ?>
             <?php if (!empty($customer['is_vip'])): ?>
               <span style="font-size:1.1rem; color:var(--color-champagne-dark); font-weight:600; vertical-align:middle;">
-                &#9733; VIP Patron Circle
+                &#9733; VIP Client
               </span>
             <?php endif; ?>
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Enrolled since <?php echo date('F j, Y', strtotime($customer['created_at'])); ?>
+            Registered since <?php echo date('F j, Y', strtotime($customer['created_at'])); ?>
             <?php if (!empty($customer['linked_username'])): ?>
-              &bull; Linked Self-Service User: <code>@<?php echo e($customer['linked_username']); ?></code>
+              &bull; Linked Account: <code>@<?php echo e($customer['linked_username']); ?></code>
             <?php endif; ?>
           </p>
         </div>
@@ -260,10 +260,10 @@ try {
             <input type="hidden" name="action" value="toggle_vip">
             <input type="hidden" name="is_vip" value="<?php echo empty($customer['is_vip']) ? '1' : '0'; ?>">
             <button type="submit" class="btn <?php echo empty($customer['is_vip']) ? 'btn-champagne' : 'btn-outline'; ?> btn-sm">
-              <?php echo empty($customer['is_vip']) ? '★ Elevate to VIP Patron' : 'Remove VIP Status'; ?>
+              <?php echo empty($customer['is_vip']) ? '★ Mark as VIP Client' : 'Remove VIP Status'; ?>
             </button>
           </form>
-          <a href="book-appointment.html" target="_blank" class="btn btn-primary btn-sm">+ Book New Ritual</a>
+          <a href="book-appointment.html" target="_blank" class="btn btn-primary btn-sm">+ Book New Service</a>
         </div>
       </div>
     </div>
@@ -287,7 +287,7 @@ try {
       <?php endif; ?>
 
       <!-- 2-COLUMN LAYOUT -->
-      <div style="display:grid; grid-template-columns: 1fr 2fr; gap:var(--space-2xl); align-items:start;" class="profile-layout-grid">
+      <div style="display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap:var(--space-xl); align-items:start;" class="profile-layout-grid">
         
         <!-- LEFT: Patron Profile Card & Statistics -->
         <div>
@@ -322,18 +322,18 @@ try {
               </div>
 
               <div>
-                <span style="font-size:0.75rem; text-transform:uppercase; color:var(--color-charcoal-muted); display:block;">Atelier VIP Status</span>
+                <span style="font-size:0.75rem; text-transform:uppercase; color:var(--color-charcoal-muted); display:block;">VIP Client Status</span>
                 <?php if (!empty($customer['is_vip'])): ?>
-                  <strong style="color:var(--color-champagne-dark);">&#9733; VIP Patron Circle Active</strong>
+                  <strong style="color:var(--color-champagne-dark);">&#9733; VIP Client Active</strong>
                 <?php else: ?>
-                  <span style="color:var(--color-charcoal-muted);">Standard Guest</span>
+                  <span style="color:var(--color-charcoal-muted);">Regular Client</span>
                 <?php endif; ?>
               </div>
             </div>
 
             <!-- Notes Edit Form -->
             <div style="margin-top:var(--space-lg); padding-top:var(--space-md); border-top:1px dashed var(--color-charcoal-border);">
-              <h4 style="font-family:var(--font-serif); font-size:1.15rem; margin-bottom:6px;">Allergies &amp; Sensory Notes</h4>
+              <h4 style="font-family:var(--font-serif); font-size:1.15rem; margin-bottom:6px;">Styling &amp; Hair Notes</h4>
               <form method="POST" action="admin-customer-detail.php?id=<?php echo $customerId; ?>">
                 <?php echo csrf_field(); ?>
                 <input type="hidden" name="action" value="update_notes">
@@ -347,14 +347,14 @@ try {
           <!-- Lifetime Value KPI Cards -->
           <div class="dossier-card">
             <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin:0 0 var(--space-md); border-bottom:1px solid var(--color-charcoal-border); padding-bottom:6px;">
-              Patron Value Metrics
+              Customer Value Metrics
             </h3>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <div class="kpi-stat-box">
                 <div class="kpi-stat-lbl">Lifetime Spend</div>
                 <div class="kpi-stat-val" style="color:#1E5128;">
-                  $<?php echo number_format((float)($patronStats['lifetime_spend'] ?? 0), 0); ?>
+                  ₹<?php echo number_format((float)($patronStats['lifetime_spend'] ?? 0), 0); ?>
                 </div>
               </div>
 
@@ -366,7 +366,7 @@ try {
               </div>
 
               <div class="kpi-stat-box">
-                <div class="kpi-stat-lbl">Active Rituals</div>
+                <div class="kpi-stat-lbl">Active Bookings</div>
                 <div class="kpi-stat-val" style="color:var(--color-champagne-dark);">
                   <?php echo (int)($patronStats['active_bookings'] ?? 0); ?>
                 </div>
@@ -389,9 +389,9 @@ try {
           <div class="dossier-card">
             <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-lg);">
               <div>
-                <span class="eyebrow eyebrow-no-line">Appointment Ledger</span>
+                <span class="eyebrow eyebrow-no-line">Booking History</span>
                 <h3 style="font-family:var(--font-serif); font-size:1.55rem; margin:4px 0 0;">
-                  Personal Treatment Timeline (<?php echo count($appointments); ?>)
+                  Personal Service Timeline (<?php echo count($appointments); ?>)
                 </h3>
               </div>
               <span style="font-size:0.85rem; color:var(--color-charcoal-muted);">
@@ -401,7 +401,7 @@ try {
 
             <?php if (empty($appointments)): ?>
               <div style="text-align:center; padding:var(--space-2xl) var(--space-md); color:var(--color-charcoal-muted);">
-                <p>No appointments recorded for this patron yet.</p>
+                <p>No appointments recorded for this customer yet.</p>
                 <a href="book-appointment.html" target="_blank" class="btn btn-champagne btn-sm">+ Schedule First Appointment</a>
               </div>
             <?php else: ?>
@@ -410,8 +410,8 @@ try {
                   <thead>
                     <tr>
                       <th>Ref &amp; Date</th>
-                      <th>Ritual Details</th>
-                      <th>Specialist</th>
+                      <th>Service Details</th>
+                      <th>Stylist</th>
                       <th>Price</th>
                       <th>Status</th>
                       <th>Action</th>
@@ -436,7 +436,7 @@ try {
                           <div style="font-size:0.75rem; color:var(--color-charcoal-muted);">
                             <?php echo (int)$apt['duration_minutes']; ?> mins duration
                             <?php if (!empty($apt['silent_appointment'])): ?>
-                              &bull; <span style="color:var(--color-champagne-dark); font-weight:600;">Quiet Sanctuary</span>
+                              &bull; <span style="color:var(--color-champagne-dark); font-weight:600;">Quiet Session</span>
                             <?php endif; ?>
                           </div>
                           <?php if (!empty($apt['cancellation_reason'])): ?>
@@ -446,10 +446,10 @@ try {
                           <?php endif; ?>
                         </td>
                         <td>
-                          <?php echo e($apt['specialist_name'] ?: 'Any Specialist'); ?>
+                          <?php echo e($apt['specialist_name'] ?: 'Any Stylist'); ?>
                         </td>
                         <td>
-                          <strong style="color:var(--color-champagne-dark);">$<?php echo number_format((float)$apt['total_price'], 2); ?></strong>
+                          <strong style="color:var(--color-champagne-dark);">₹<?php echo number_format((float)$apt['total_price'], 2); ?></strong>
                         </td>
                         <td>
                           <span class="status-badge status-<?php echo $aptStatus; ?>">
@@ -482,14 +482,14 @@ try {
       
       <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-lg);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Reservation Dossier</span>
+          <span class="eyebrow eyebrow-no-line">Booking Details</span>
           <h3 style="font-family:var(--font-serif); font-size:1.6rem; margin:4px 0 0;" id="modalDetailRef">Loading...</h3>
         </div>
         <button type="button" id="closeInspectModalBtn" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--color-charcoal);">&times;</button>
       </div>
 
       <div id="modalDetailContent" style="font-size:0.88rem; color:var(--color-charcoal); line-height:1.6;">
-        <div style="text-align:center; padding:30px 0;">Loading appointment dossier...</div>
+        <div style="text-align:center; padding:30px 0;">Loading appointment details...</div>
       </div>
 
       <div style="margin-top:var(--space-xl); padding-top:var(--space-md); border-top:1px solid var(--color-charcoal-border); display:flex; justify-content:flex-end;">
@@ -502,7 +502,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Patron Management System.</p>
+      <p>&copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa &bull; Customer Management System.</p>
     </div>
   </footer>
 
@@ -527,7 +527,7 @@ try {
         btn.addEventListener('click', () => {
           const aptId = btn.getAttribute('data-id');
           inspectRef.textContent = 'Loading...';
-          inspectContent.innerHTML = '<div style="text-align:center; padding:30px 0;">Loading appointment dossier...</div>';
+          inspectContent.innerHTML = '<div style="text-align:center; padding:30px 0;">Loading appointment details...</div>';
           inspectModal.style.display = 'flex';
 
           fetch(`api/admin-appointment-detail.php?id=${aptId}`)
@@ -542,11 +542,11 @@ try {
                     <div>Status: <span class="status-badge status-${d.status}">${d.status_label}</span></div>
                     <div>Fee: <strong style="color:var(--color-champagne-dark); font-size:1.1rem;">${d.formatted_price}</strong></div>
                   </div>
-                  <div><strong>Ritual:</strong> ${d.service.name} (${d.service.category})</div>
-                  <div><strong>Specialist:</strong> ${d.specialist.name} ${d.specialist.role ? '&bull; ' + d.specialist.role : ''}</div>
+                  <div><strong>Service:</strong> ${d.service.name} (${d.service.category})</div>
+                  <div><strong>Stylist:</strong> ${d.specialist.name} ${d.specialist.role ? '&bull; ' + d.specialist.role : ''}</div>
                   <div><strong>Date &amp; Time:</strong> ${d.formatted_date} at ${d.formatted_time}</div>
                   <div><strong>Duration:</strong> ${d.duration_minutes} minutes</div>
-                  ${d.silent_appointment ? '<div style="color:var(--color-champagne-dark); font-weight:600; margin-top:4px;">Quiet Sanctuary Service Requested</div>' : ''}
+                  ${d.silent_appointment ? '<div style="color:var(--color-champagne-dark); font-weight:600; margin-top:4px;">Silent Appointment Requested</div>' : ''}
                   ${d.notes ? `<div style="margin-top:8px; font-style:italic;"><strong>Guest Note:</strong> ${d.notes}</div>` : ''}
                   ${d.cancellation_reason ? `<div style="margin-top:8px; color:#9E2A2B;"><strong>Cancellation Reason:</strong> ${d.cancellation_reason}</div>` : ''}
                   <div style="margin-top:12px; font-size:0.75rem; color:var(--color-charcoal-muted); border-top:1px solid rgba(0,0,0,0.06); padding-top:8px;">

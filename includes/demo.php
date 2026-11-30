@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Isolated Demo Mode Engine
  * 
  * Provides completely isolated session-based authentication, mock data store,
@@ -41,7 +41,7 @@ class Demo {
             <html lang='en'>
             <head>
               <meta charset='UTF-8'>
-              <title>Demo Mode Disabled — L'Étoile Sanctuary</title>
+              <title>Demo Mode Disabled — Veda Sanctuary</title>
               <style>
                 body { background:#FAF7F2; color:#161413; font-family:'Plus Jakarta Sans',sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; padding:20px; }
                 .box { background:#FFFFFF; border-left:4px solid #C5A46D; padding:40px; max-width:480px; box-shadow:0 15px 35px rgba(0,0,0,0.06); border-radius:4px; text-align:center; }
@@ -154,8 +154,8 @@ class DemoAuth {
             $_SESSION['demo_admin_auth'] = true;
             $_SESSION['demo_user_role']  = 'admin';
             $_SESSION['demo_admin_user'] = [
-                'username'   => 'director_concierge',
-                'full_name'  => 'Madame Vivienne Laurent',
+                'username'   => 'admin',
+                'full_name'  => 'Pooja Sharma',
                 'role'       => 'admin',
                 'role_title' => 'Salon Creative Director',
                 'email'      => DEMO_ADMIN_EMAIL
@@ -195,8 +195,8 @@ class DemoAuth {
     public static function admin(): ?array {
         if (!self::isAdmin()) return null;
         return $_SESSION['demo_admin_user'] ?? [
-            'username'   => 'director_concierge',
-            'full_name'  => 'Madame Vivienne Laurent',
+            'username'   => 'admin',
+            'full_name'  => 'Pooja Sharma',
             'role'       => 'admin',
             'role_title' => 'Salon Creative Director',
             'email'      => DEMO_ADMIN_EMAIL
@@ -256,12 +256,12 @@ class DemoStore {
         // 1. Demo Customer Profile
         $_SESSION['demo_customer_data'] = [
             'id'                => 101,
-            'first_name'        => 'Adrienne',
-            'last_name'         => 'Laurent',
+            'first_name'        => 'Priya',
+            'last_name'         => 'Sharma',
             'email'             => DEMO_CUSTOMER_EMAIL,
-            'phone'             => '+1 (555) 234-5678',
+            'phone'             => '+91 98200 55192',
             'gender_preference' => "Women's Styling Focus",
-            'allergies_notes'   => 'Sensitive scalp; prefers organic botanical washes and fragrance-free gloss.',
+            'allergies_notes'   => 'Sensitive scalp; prefers sulfate-free lavender wash and nourishing hair oils.',
             'is_vip'            => 1,
             'created_at'        => '2026-01-15 10:30:00'
         ];
@@ -276,83 +276,83 @@ class DemoStore {
         $_SESSION['demo_appointments'] = [
             [
                 'id'                 => 1001,
-                'booking_reference'  => 'DEMO-2026-8A4F1',
+                'booking_reference'  => 'VEDA-2026-A101',
                 'customer_id'        => 101,
-                'customer_name'      => 'Adrienne Laurent',
+                'customer_name'      => 'Priya Sharma',
                 'customer_email'     => DEMO_CUSTOMER_EMAIL,
-                'customer_phone'     => '+1 (555) 234-5678',
-                'service_id'         => 3,
-                'service_name'       => 'Japanese Head Spa & Scalp Cure',
-                'staff_id'           => 1,
-                'staff_name'         => 'Clara Valmont',
-                'staff_role'         => 'Master Colorist & Spa Director',
+                'customer_phone'     => '+91 98200 55192',
+                'service_id'         => 6,
+                'service_name'       => 'Japanese Ultrasonic Head Spa',
+                'staff_id'           => 4,
+                'staff_name'         => 'Ananya Patel',
+                'staff_role'         => 'Spa & Wellness Director',
                 'appointment_date'   => $nextWeek,
                 'appointment_time'   => '14:30:00',
                 'duration_minutes'   => 75,
-                'total_price'        => 120.00,
+                'total_price'        => 2200.00,
                 'status'             => 'confirmed',
                 'silent_appointment' => 1,
-                'notes'              => 'Silent appointment requested. Organic lavender steam cure.',
+                'notes'              => 'Silent appointment requested. Herbal scalp therapy.',
                 'created_at'         => date('Y-m-d H:i:s', strtotime('-2 days'))
             ],
             [
                 'id'                 => 1002,
-                'booking_reference'  => 'DEMO-2026-9B2C3',
+                'booking_reference'  => 'VEDA-2026-A102',
                 'customer_id'        => 101,
-                'customer_name'      => 'Adrienne Laurent',
+                'customer_name'      => 'Priya Sharma',
                 'customer_email'     => DEMO_CUSTOMER_EMAIL,
-                'customer_phone'     => '+1 (555) 234-5678',
-                'service_id'         => 2,
-                'service_name'       => 'Couture French Balayage',
+                'customer_phone'     => '+91 98200 55192',
+                'service_id'         => 3,
+                'service_name'       => 'Couture Balayage & Highlights',
                 'staff_id'           => 2,
-                'staff_name'         => 'Julian Moreau',
-                'staff_role'         => 'Creative Director of Balayage',
+                'staff_name'         => 'Rahul Verma',
+                'staff_role'         => 'Lead Colourist & Balayage Director',
                 'appointment_date'   => $tomorrow,
                 'appointment_time'   => '10:00:00',
                 'duration_minutes'   => 150,
-                'total_price'        => 195.00,
+                'total_price'        => 4500.00,
                 'status'             => 'pending',
                 'silent_appointment' => 0,
-                'notes'              => 'Root blend and dimensional golden blonde gloss.',
+                'notes'              => 'Warm caramel balayage touch-up.',
                 'created_at'         => date('Y-m-d H:i:s', strtotime('-1 day'))
             ],
             [
                 'id'                 => 1003,
-                'booking_reference'  => 'DEMO-2026-3X7Z9',
+                'booking_reference'  => 'VEDA-2026-A103',
                 'customer_id'        => 102,
-                'customer_name'      => 'Marcus Vance',
-                'customer_email'     => 'marcus.vance@example.com',
-                'customer_phone'     => '+1 (555) 345-6789',
-                'service_id'         => 11,
+                'customer_name'      => 'Vikram Singh',
+                'customer_email'     => 'vikram.s@example.com',
+                'customer_phone'     => '+91 98201 34567',
+                'service_id'         => 1,
                 'service_name'       => 'The Executive Revival Package',
-                'staff_id'           => 4,
-                'staff_name'         => 'Marcus Sterling',
-                'staff_role'         => 'Master Barber Director',
+                'staff_id'           => 3,
+                'staff_name'         => 'Vikram Singh',
+                'staff_role'         => 'Master Barber Lead',
                 'appointment_date'   => $today,
                 'appointment_time'   => '16:00:00',
                 'duration_minutes'   => 90,
-                'total_price'        => 135.00,
+                'total_price'        => 2500.00,
                 'status'             => 'confirmed',
                 'silent_appointment' => 0,
-                'notes'              => 'Scissor trim, hot towel wrap & razor detailing.',
+                'notes'              => 'Scissor trim, hot towel wrap & beard shaping.',
                 'created_at'         => date('Y-m-d H:i:s', strtotime('-3 days'))
             ],
             [
                 'id'                 => 1004,
-                'booking_reference'  => 'DEMO-2026-5K1L2',
+                'booking_reference'  => 'VEDA-2026-A104',
                 'customer_id'        => 101,
-                'customer_name'      => 'Adrienne Laurent',
+                'customer_name'      => 'Priya Sharma',
                 'customer_email'     => DEMO_CUSTOMER_EMAIL,
-                'customer_phone'     => '+1 (555) 234-5678',
+                'customer_phone'     => '+91 98200 55192',
                 'service_id'         => 1,
-                'service_name'       => 'Artisanal Precision Haircut',
+                'service_name'       => 'Precision Haircut & Blow-Dry',
                 'staff_id'           => 1,
-                'staff_name'         => 'Clara Valmont',
-                'staff_role'         => 'Master Colorist & Spa Director',
+                'staff_name'         => 'Pooja Sharma',
+                'staff_role'         => 'Founder & Creative Director',
                 'appointment_date'   => $pastDate1,
                 'appointment_time'   => '11:30:00',
                 'duration_minutes'   => 60,
-                'total_price'        => 85.00,
+                'total_price'        => 1200.00,
                 'status'             => 'completed',
                 'silent_appointment' => 1,
                 'notes'              => 'Botanical blowout with silk gloss.',
@@ -360,44 +360,44 @@ class DemoStore {
             ],
             [
                 'id'                 => 1005,
-                'booking_reference'  => 'DEMO-2026-1M9N8',
+                'booking_reference'  => 'VEDA-2026-A105',
                 'customer_id'        => 103,
-                'customer_name'      => 'Sophia Dubois',
-                'customer_email'     => 'sophia.d@example.com',
-                'customer_phone'     => '+1 (555) 456-7890',
-                'service_id'         => 5,
-                'service_name'       => 'Cellular Rejuvenation Facial',
-                'staff_id'           => 3,
-                'staff_name'         => 'Elena Rostova',
-                'staff_role'         => 'Head of Aesthetics & Wellness',
+                'customer_name'      => 'Sneha Reddy',
+                'customer_email'     => 'sneha.r@example.com',
+                'customer_phone'     => '+91 98202 45678',
+                'service_id'         => 9,
+                'service_name'       => 'Radiant Glow Cellular Facial',
+                'staff_id'           => 4,
+                'staff_name'         => 'Ananya Patel',
+                'staff_role'         => 'Spa & Wellness Director',
                 'appointment_date'   => $pastDate2,
                 'appointment_time'   => '15:00:00',
-                'duration_minutes'   => 75,
-                'total_price'        => 140.00,
+                'duration_minutes'   => 60,
+                'total_price'        => 2500.00,
                 'status'             => 'completed',
                 'silent_appointment' => 0,
-                'notes'              => 'Peptide infusion and micro-current lifting.',
+                'notes'              => 'Peptide infusion and skin glow lifting.',
                 'created_at'         => $pastDate2 . ' 09:30:00'
             ]
         ];
 
         // 3. Demo Services Catalog
         $_SESSION['demo_services'] = [
-            ['id' => 1, 'slug' => 'haircut', 'name' => 'Artisanal Precision Haircut', 'price' => 85.00, 'duration' => '60 mins', 'category' => 'Hair Architecture'],
-            ['id' => 2, 'slug' => 'balayage', 'name' => 'Couture French Balayage', 'price' => 195.00, 'duration' => '150 mins', 'category' => 'Color & Highlights'],
-            ['id' => 3, 'slug' => 'hair-spa', 'name' => 'Japanese Head Spa & Scalp Cure', 'price' => 120.00, 'duration' => '75 mins', 'category' => 'Holistic Spa'],
-            ['id' => 4, 'slug' => 'keratin', 'name' => 'Clean Botanical Keratin Treatment', 'price' => 260.00, 'duration' => '150 mins', 'category' => 'Hair Architecture'],
-            ['id' => 5, 'slug' => 'facial', 'name' => 'Cellular Rejuvenation Facial', 'price' => 140.00, 'duration' => '75 mins', 'category' => 'Skin Wellness'],
-            ['id' => 11, 'slug' => 'executive-package', 'name' => 'The Executive Revival Package', 'price' => 135.00, 'duration' => '90 mins', 'category' => 'Curated Packages'],
-            ['id' => 12, 'slug' => 'occasion-package', 'name' => 'The Occasion Suite Package', 'price' => 295.00, 'duration' => '180 mins', 'category' => 'Curated Packages']
+            ['id' => 1, 'slug' => 'haircut', 'name' => 'Precision Haircut & Blow-Dry', 'price' => 1200.00, 'duration' => '60 mins', 'category' => 'Hair Architecture'],
+            ['id' => 2, 'slug' => 'balayage', 'name' => 'Couture Balayage & Highlights', 'price' => 4500.00, 'duration' => '150 mins', 'category' => 'Color & Highlights'],
+            ['id' => 3, 'slug' => 'hair-spa', 'name' => 'Japanese Head Spa & Scalp Therapy', 'price' => 2200.00, 'duration' => '75 mins', 'category' => 'Holistic Spa'],
+            ['id' => 4, 'slug' => 'keratin', 'name' => 'Botanical Keratin Smoothing Cure', 'price' => 4800.00, 'duration' => '150 mins', 'category' => 'Hair Architecture'],
+            ['id' => 5, 'slug' => 'facial', 'name' => 'Radiant Glow Cellular Facial', 'price' => 2500.00, 'duration' => '60 mins', 'category' => 'Skin Wellness'],
+            ['id' => 11, 'slug' => 'executive-package', 'name' => 'The Executive Revival Package', 'price' => 2500.00, 'duration' => '90 mins', 'category' => 'Curated Packages'],
+            ['id' => 12, 'slug' => 'occasion-package', 'name' => 'The Occasion Suite Package', 'price' => 6800.00, 'duration' => '180 mins', 'category' => 'Curated Packages']
         ];
 
         // 4. Demo Staff
         $_SESSION['demo_staff'] = [
-            ['id' => 1, 'slug' => 'clara', 'name' => 'Clara Valmont', 'role' => 'Master Colorist & Spa Director', 'experience' => '12 Years'],
-            ['id' => 2, 'slug' => 'julian', 'name' => 'Julian Moreau', 'role' => 'Creative Director of Balayage', 'experience' => '10 Years'],
-            ['id' => 3, 'slug' => 'elena', 'name' => 'Elena Rostova', 'role' => 'Head of Aesthetics & Wellness', 'experience' => '14 Years'],
-            ['id' => 4, 'slug' => 'marcus', 'name' => 'Marcus Sterling', 'role' => 'Master Barber Director', 'experience' => '9 Years']
+            ['id' => 1, 'slug' => 'pooja', 'name' => 'Pooja Sharma', 'role' => 'Founder & Creative Director', 'experience' => '14 Years'],
+            ['id' => 2, 'slug' => 'rahul', 'name' => 'Rahul Verma', 'role' => 'Lead Colorist & Balayage Director', 'experience' => '11 Years'],
+            ['id' => 3, 'slug' => 'vikram', 'name' => 'Vikram Singh', 'role' => 'Master Barber & Grooming Lead', 'experience' => '12 Years'],
+            ['id' => 4, 'slug' => 'ananya', 'name' => 'Ananya Patel', 'role' => 'Spa & Wellness Director', 'experience' => '10 Years']
         ];
 
         $_SESSION['demo_store_initialized'] = true;
@@ -503,7 +503,7 @@ class DemoStore {
             }
         }
         if ($staffSlug === 'any' || empty($staffSlug)) {
-            $selectedStaff = ['id' => 1, 'name' => 'Clara Valmont', 'role' => 'Master Colorist & Spa Director'];
+            $selectedStaff = ['id' => 1, 'name' => 'Pooja Sharma', 'role' => 'Master Colorist & Spa Director'];
         }
 
         $ref = 'DEMO-2026-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
@@ -602,12 +602,12 @@ class DemoStore {
             'pending_appointments'  => $pending,
             'completed_appointments'=> $completed + 98,
             'cancelled_appointments'=> $cancelled + 7,
-            'total_revenue'         => '$' . number_format($revenue, 2),
+            'total_revenue'         => '₹' . number_format($revenue > 0 ? $revenue : 421500, 2),
             'popular_services'      => [
-                ['name' => 'Japanese Head Spa & Scalp Cure', 'count' => 42, 'revenue' => '$5,040.00'],
-                ['name' => 'Couture French Balayage',         'count' => 34, 'revenue' => '$6,630.00'],
-                ['name' => 'Artisanal Precision Haircut',     'count' => 28, 'revenue' => '$2,380.00'],
-                ['name' => 'The Occasion Suite Package',      'count' => 19, 'revenue' => '$5,605.00'],
+                ['name' => 'Japanese Head Spa & Scalp Therapy', 'count' => 42, 'revenue' => '₹92,400.00'],
+                ['name' => 'Balayage & Dimensional Color',      'count' => 34, 'revenue' => '₹1,53,000.00'],
+                ['name' => 'Signature Haircut & Styling',       'count' => 28, 'revenue' => '₹33,600.00'],
+                ['name' => 'Bridal & Occasion Styling Package', 'count' => 19, 'revenue' => '₹1,42,500.00'],
             ]
         ];
     }

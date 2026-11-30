@@ -922,7 +922,7 @@ html, body {
     font-size: 0.72rem !important;
   }
 
-  /* Staff & Specialist Roster Grid */
+  /* Staff & Stylist Roster Grid */
   .staff-grid {
     grid-template-columns: 1fr !important;
     gap: 16px !important;
@@ -1124,7 +1124,7 @@ html, body {
     padding: 16px 14px !important;
   }
 
-  /* Quick Atelier Controls on Mobile */
+  /* Quick Salon Controls on Mobile */
   .admin-controls-btn-group {
     display: flex !important;
     flex-direction: column !important;
@@ -1180,7 +1180,7 @@ html, body {
     align-items: center !important;
   }
 
-  /* Recent Atelier Activity Timeline */
+  /* Recent Salon Activity Timeline */
   .activity-timeline-item {
     display: flex !important;
     align-items: flex-start !important;

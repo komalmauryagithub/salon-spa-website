@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Core Backend Bootstrap Engine
  * 
  * Initializes session security, error handling, logging, and core utilities.
@@ -147,7 +147,7 @@ set_exception_handler(function(Throwable $e) use ($isDebug) {
              (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false);
 
     if ($isApi) {
-        $message = $isDebug ? $e->getMessage() : "A server processing error occurred. The atelier engineering team has been notified.";
+        $message = $isDebug ? $e->getMessage() : "A server processing error occurred. Please try again shortly.";
         Response::error($message, [], 500);
     } else {
         http_response_code(500);
@@ -155,7 +155,7 @@ set_exception_handler(function(Throwable $e) use ($isDebug) {
         <html lang='en'>
         <head>
           <meta charset='UTF-8'>
-          <title>500 — Atelier Service Interruption | L'Étoile</title>
+          <title>500 — Service Notice | Veda Luxury Salon & Spa</title>
           <style>
             body { background-color: #F5EFE6; color: #252321; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
             .card { background: #FFFFFF; border: 1px solid rgba(197, 164, 109, 0.35); padding: 40px; border-radius: 4px; max-width: 520px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
@@ -166,9 +166,9 @@ set_exception_handler(function(Throwable $e) use ($isDebug) {
         </head>
         <body>
           <div class='card'>
-            <h1>Atelier Service Interruption</h1>
-            <p>Our concierge system encountered an unexpected condition. Your connection details and personal data remain fully secure.</p>
-            <a href='index.html' class='btn'>Return to Sanctuary</a>
+            <h1>Temporary System Notice</h1>
+            <p>Our salon booking system encountered an unexpected condition. Your connection details and data remain safe.</p>
+            <a href='index.html' class='btn'>Return to Salon Home</a>
           </div>
         </body>
         </html>";

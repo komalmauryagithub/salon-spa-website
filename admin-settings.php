@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Salon Business Settings, Contact Details & Operating Hours Console
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -25,8 +25,8 @@ try {
         } else {
             $updatedSettings = [
                 // General Brand Identity
-                'salon_name'                      => trim((string)($_POST['salon_name'] ?? "L'Étoile Hair Salon & Spa")),
-                'salon_tagline'                   => trim((string)($_POST['salon_tagline'] ?? 'Haute Coiffure & Holistic Spa Sanctuary')),
+                'salon_name'                      => trim((string)($_POST['salon_name'] ?? "Veda Luxury Salon & Spa")),
+                'salon_tagline'                   => trim((string)($_POST['salon_tagline'] ?? 'Hair, Beauty & Holistic Spa')),
                 
                 // Contact Details
                 'contact_address'                 => trim((string)($_POST['contact_address'] ?? '')),
@@ -35,12 +35,12 @@ try {
                 'contact_whatsapp'                => trim((string)($_POST['contact_whatsapp'] ?? '')),
                 
                 // Hours of Operation
-                'hours_weekdays'                  => trim((string)($_POST['hours_weekdays'] ?? '09:00 AM – 08:30 PM')),
-                'hours_weekends'                  => trim((string)($_POST['hours_weekends'] ?? '09:30 AM – 07:00 PM')),
-                'hours_monday'                    => trim((string)($_POST['hours_monday'] ?? 'Closed for Masterclasses & Private Education')),
+                'hours_weekdays'                  => trim((string)($_POST['hours_weekdays'] ?? '09:00 AM – 09:00 PM')),
+                'hours_weekends'                  => trim((string)($_POST['hours_weekends'] ?? '09:30 AM – 08:30 PM')),
+                'hours_monday'                    => trim((string)($_POST['hours_monday'] ?? 'Open Daily (10:00 AM – 08:00 PM)')),
                 
                 // Booking & Scheduling Policies
-                'currency_symbol'                 => trim((string)($_POST['currency_symbol'] ?? '$')),
+                'currency_symbol'                 => (trim((string)($_POST['currency_symbol'] ?? '₹')) === '$' || empty(trim((string)($_POST['currency_symbol'] ?? '')))) ? '₹' : trim((string)$_POST['currency_symbol']),
                 'appointment_deposit_percentage'  => (string)max(0, min(100, (int)($_POST['appointment_deposit_percentage'] ?? 20))),
                 'cancellation_notice_hours'       => (string)max(1, min(168, (int)($_POST['cancellation_notice_hours'] ?? 24))),
                 'booking_advance_days_max'        => (string)max(7, min(365, (int)($_POST['booking_advance_days_max'] ?? 60)))
@@ -76,7 +76,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salon Settings &amp; Policies — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Salon Settings &amp; Policies — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -85,8 +85,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .settings-panel {
       background: var(--color-white);
@@ -113,8 +113,8 @@ try {
     }
     .settings-grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
       margin-bottom: 14px;
       width: 100%;
       box-sizing: border-box;
@@ -160,16 +160,18 @@ try {
       box-sizing: border-box;
     }
 
-    @media (max-width: 900px) {
-      .settings-grid-4,
-      .settings-grid-3,
-      .settings-grid-2 {
-        grid-template-columns: 1fr !important;
+    @media (max-width: 1024px) {
+      .settings-grid-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+      }
+      .settings-grid-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
         gap: 14px !important;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       .settings-panel {
         padding: 18px 14px !important;
         margin-bottom: var(--space-lg) !important;
@@ -211,7 +213,7 @@ try {
   <!-- HERO SECTION -->
   <section style="background-color: var(--color-white); border-bottom: 1px solid var(--color-charcoal-border); padding: var(--space-xl) 0;">
     <div class="container">
-      <span class="eyebrow eyebrow-no-line">Atelier Configuration</span>
+      <span class="eyebrow eyebrow-no-line">Salon Configuration</span>
       <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
         Salon Settings &amp; Business Rules
       </h1>
@@ -241,15 +243,15 @@ try {
       <form action="admin-settings.php" method="POST">
         <?php echo csrf_field(); ?>
 
-        <!-- 1. BRAND & ATELIER IDENTITY -->
+        <!-- 1. BRAND & IDENTITY -->
         <div class="settings-panel">
-          <h3 class="panel-heading">Atelier Brand &amp; Identity</h3>
-          <div class="panel-sub">Public wordmark and tagline displayed across customer sanctuary portals.</div>
+          <h3 class="panel-heading">Salon Brand &amp; Identity</h3>
+          <div class="panel-sub">Public wordmark and tagline displayed across salon pages.</div>
 
           <div class="settings-grid-2">
             <div>
               <label class="form-label">Salon Brand Name *</label>
-              <input type="text" name="salon_name" class="form-control" value="<?php echo e($settings['salon_name'] ?? "L'Étoile Hair Salon & Spa"); ?>" required>
+              <input type="text" name="salon_name" class="form-control" value="<?php echo e($settings['salon_name'] ?? "Veda Salon & Spa"); ?>" required>
             </div>
             <div>
               <label class="form-label">Editorial Subtitle / Tagline</label>
@@ -265,56 +267,56 @@ try {
 
           <div style="margin-bottom:14px;">
             <label class="form-label">Atelier Physical Address</label>
-            <input type="text" name="contact_address" class="form-control" value="<?php echo e($settings['contact_address'] ?? '482 Boulevard Saint-Honoré, Suite 400, Design Quarter, NY 10021'); ?>">
+            <input type="text" name="contact_address" class="form-control" value="<?php echo e($settings['contact_address'] ?? 'Linking Road, Bandra West, Mumbai, Maharashtra 400050'); ?>">
           </div>
 
           <div class="settings-grid-3">
             <div>
-              <label class="form-label">Concierge Telephone</label>
-              <input type="text" name="contact_phone" class="form-control" value="<?php echo e($settings['contact_phone'] ?? '+1 (800) 555-0192'); ?>">
+              <label class="form-label">Phone Number</label>
+              <input type="text" name="contact_phone" class="form-control" value="<?php echo e($settings['contact_phone'] ?? '+91 98200 55192'); ?>">
             </div>
             <div>
               <label class="form-label">Support Email Address</label>
-              <input type="email" name="contact_email" class="form-control" value="<?php echo e($settings['contact_email'] ?? 'concierge@letoile-salon-placeholder.com'); ?>">
+              <input type="email" name="contact_email" class="form-control" value="<?php echo e($settings['contact_email'] ?? 'appointments@vedasalon.com'); ?>">
             </div>
             <div>
-              <label class="form-label">WhatsApp Hotline (Digits)</label>
-              <input type="text" name="contact_whatsapp" class="form-control" value="<?php echo e($settings['contact_whatsapp'] ?? '+18005550192'); ?>">
+              <label class="form-label">WhatsApp Contact Number</label>
+              <input type="text" name="contact_whatsapp" class="form-control" value="<?php echo e($settings['contact_whatsapp'] ?? '+919820055192'); ?>">
             </div>
           </div>
         </div>
 
         <!-- 3. OPERATING HOURS & SCHEDULES -->
         <div class="settings-panel">
-          <h3 class="panel-heading">Operating Hours &amp; Atelier Schedule</h3>
+          <h3 class="panel-heading">Operating Hours &amp; Salon Schedule</h3>
           <div class="panel-sub">Working schedules reflected in the live appointment availability engine.</div>
 
           <div class="settings-grid-2">
             <div>
-              <label class="form-label">Tuesday – Friday Hours</label>
-              <input type="text" name="hours_weekdays" class="form-control" value="<?php echo e($settings['hours_weekdays'] ?? '09:00 AM – 08:30 PM'); ?>">
+              <label class="form-label">Monday – Friday Hours</label>
+              <input type="text" name="hours_weekdays" class="form-control" value="<?php echo e($settings['hours_weekdays'] ?? '09:00 AM – 09:00 PM'); ?>">
             </div>
             <div>
               <label class="form-label">Saturday – Sunday Hours</label>
-              <input type="text" name="hours_weekends" class="form-control" value="<?php echo e($settings['hours_weekends'] ?? '09:30 AM – 07:00 PM'); ?>">
+              <input type="text" name="hours_weekends" class="form-control" value="<?php echo e($settings['hours_weekends'] ?? '09:30 AM – 08:30 PM'); ?>">
             </div>
           </div>
 
           <div style="margin-bottom:14px;">
-            <label class="form-label">Monday Status (Masterclass / Education)</label>
-            <input type="text" name="hours_monday" class="form-control" value="<?php echo e($settings['hours_monday'] ?? 'Closed for Masterclasses & Private Education'); ?>">
+            <label class="form-label">Monday Status</label>
+            <input type="text" name="hours_monday" class="form-control" value="<?php echo e($settings['hours_monday'] ?? 'Open Daily (10:00 AM – 08:00 PM)'); ?>">
           </div>
         </div>
 
         <!-- 4. BOOKING & CANCELLATION POLICIES -->
         <div class="settings-panel">
           <h3 class="panel-heading">Booking &amp; Cancellation Policies</h3>
-          <div class="panel-sub">Enforced rules governing online self-service cancellations and booking lead times.</div>
+          <div class="panel-sub">Rules governing online self-service cancellations and booking lead times.</div>
 
           <div class="settings-grid-4">
             <div>
               <label class="form-label">Currency Symbol</label>
-              <input type="text" name="currency_symbol" class="form-control" value="<?php echo e($settings['currency_symbol'] ?? '$'); ?>">
+              <input type="text" name="currency_symbol" class="form-control" value="<?php echo e(!empty($settings['currency_symbol']) && $settings['currency_symbol'] !== '$' ? $settings['currency_symbol'] : '₹'); ?>" placeholder="₹">
             </div>
             <div>
               <label class="form-label">Deposit Required (%)</label>
@@ -345,7 +347,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

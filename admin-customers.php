@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Customer & Patron Directory Administration
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Customer Directory Administration
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -21,7 +21,7 @@ $filterFocus = trim((string)($_GET['focus'] ?? 'all'));
 try {
     $pdo = Database::getConnection();
 
-    // 1. Patron Aggregate KPIs
+    // 1. Customer Aggregate KPIs
     $kpiStmt = $pdo->query("
         SELECT 
             COUNT(DISTINCT c.id) AS total_customers,
@@ -92,7 +92,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patron Directory — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Customer Directory — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -101,18 +101,24 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
       border: 1px solid var(--color-charcoal-border);
       border-radius: var(--radius-xs);
       padding: var(--space-lg);
-      transition: border-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
     .kpi-card:hover {
       border-color: var(--color-champagne);
+      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.2);
+      transform: translateY(-2px);
     }
     .kpi-val {
       font-family: var(--font-serif);
@@ -186,12 +192,12 @@ try {
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Patron Management</span>
+          <span class="eyebrow eyebrow-no-line">Client Management</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
-            Guest &amp; Patron Directory
+            Customer Directory
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Registered atelier clientele, VIP memberships, treatment history, and preference dossiers.
+            Registered salon clients, VIP members, booking history, and personal preferences.
           </p>
         </div>
         <div>
@@ -199,36 +205,36 @@ try {
         </div>
       </div>
 
-      <!-- KPI METRICS -->
+      <!-- KPI METRICS (Clickable Filters) -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-top:var(--space-xl);">
         
-        <div class="kpi-card">
-          <div class="kpi-label">Total Patrons</div>
+        <a href="admin-customers.php" class="kpi-card" title="View All Customers">
+          <div class="kpi-label">Total Customers</div>
           <div class="kpi-val"><?php echo (int)($kpiData['total_customers'] ?? 0); ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Enrolled guest profiles</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Enrolled client profiles &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
-          <div class="kpi-label">VIP Patron Circle</div>
+        <a href="admin-customers.php?search=vip" class="kpi-card" title="Filter VIP Customers">
+          <div class="kpi-label">VIP Clients</div>
           <div class="kpi-val" style="color:var(--color-champagne-dark);">
             <?php echo (int)($kpiData['vip_customers'] ?? 0); ?>
           </div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Special concierge privileges</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Special salon privileges &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-appointments.php" class="kpi-card" title="View All Appointments">
           <div class="kpi-label">Lifetime Bookings</div>
           <div class="kpi-val"><?php echo (int)($kpiData['total_appointments'] ?? 0); ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Recorded reservations</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Recorded appointments &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
-          <div class="kpi-label">Total Patron Spend</div>
+        <a href="admin-reports.php" class="kpi-card" title="View Revenue Reports">
+          <div class="kpi-label">Total Customer Spend</div>
           <div class="kpi-val" style="color:#1E5128;">
-            $<?php echo number_format((float)($kpiData['total_spend'] ?? 0), 2); ?>
+            ₹<?php echo number_format((float)($kpiData['total_spend'] ?? 0), 2); ?>
           </div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Confirmed &amp; Completed</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Confirmed &amp; Completed &rarr;</div>
+        </a>
 
       </div>
 
@@ -244,15 +250,15 @@ try {
         <form method="GET" action="admin-customers.php" style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:flex-end;">
           
           <div style="flex:1; min-width:220px;">
-            <label class="form-label" style="font-size:0.8rem;">Search Patron Name, Email, or Telephone</label>
-            <input type="text" name="q" class="form-control" style="font-size:0.88rem; padding:8px 12px;" placeholder="e.g. Sophie, 555-0192..." value="<?php echo e($searchQuery); ?>">
+            <label class="form-label" style="font-size:0.8rem;">Search Customer Name, Email, or Phone</label>
+            <input type="text" name="q" class="form-control" style="font-size:0.88rem; padding:8px 12px;" placeholder="e.g. Priya, 98200..." value="<?php echo e($searchQuery); ?>">
           </div>
 
           <div style="min-width:160px;">
             <label class="form-label" style="font-size:0.8rem;">VIP Status</label>
             <select name="vip" class="form-control" style="font-size:0.88rem; padding:8px 12px;">
-              <option value="all" <?php echo $filterVip === 'all' ? 'selected' : ''; ?>>All Patrons</option>
-              <option value="vip" <?php echo $filterVip === 'vip' ? 'selected' : ''; ?>>VIP Patrons Only</option>
+              <option value="all" <?php echo $filterVip === 'all' ? 'selected' : ''; ?>>All Customers</option>
+              <option value="vip" <?php echo $filterVip === 'vip' ? 'selected' : ''; ?>>VIP Clients Only</option>
               <option value="standard" <?php echo $filterVip === 'standard' ? 'selected' : ''; ?>>Standard Clients</option>
             </select>
           </div>
@@ -284,7 +290,7 @@ try {
         
         <div style="padding:var(--space-md) var(--space-lg); border-bottom:1px solid var(--color-charcoal-border); display:flex; justify-content:space-between; align-items:center;">
           <h3 style="font-family:var(--font-serif); font-size:1.35rem; margin:0;">
-            Patron Roster (<?php echo count($customers); ?>)
+            Customer List (<?php echo count($customers); ?>)
           </h3>
           <span style="font-size:0.82rem; color:var(--color-charcoal-muted);">
             Ranked by registration date
@@ -294,7 +300,7 @@ try {
         <?php if (empty($customers)): ?>
           <div style="text-align:center; padding:var(--space-3xl) var(--space-md);">
             <p style="color:var(--color-charcoal-muted); font-size:0.95rem; margin-bottom:var(--space-md);">
-              No patrons match your search criteria.
+              No customers match your search criteria.
             </p>
             <a href="admin-customers.php" class="btn btn-outline btn-sm">Clear Filters</a>
           </div>
@@ -304,13 +310,13 @@ try {
             <thead>
               <tr>
                 <th>ID</th>
-                <th>Patron Name</th>
+                <th>Customer Name</th>
                 <th>Contact Details</th>
                 <th>Styling Focus</th>
                 <th>Bookings</th>
                 <th>Total Spend</th>
                 <th>Enrolled Date</th>
-                <th>Dossier</th>
+                <th>Profile</th>
               </tr>
             </thead>
             <tbody>
@@ -325,7 +331,7 @@ try {
                     <div style="font-weight:600; color:var(--color-charcoal);">
                       <?php echo e($c['first_name'] . ' ' . $c['last_name']); ?>
                       <?php if (!empty($c['is_vip'])): ?>
-                        <span style="color:var(--color-champagne-dark); font-size:0.75rem; font-weight:700; margin-left:4px;" title="VIP Patron Circle">&#9733; VIP</span>
+                        <span style="color:var(--color-champagne-dark); font-size:0.75rem; font-weight:700; margin-left:4px;" title="VIP Client">&#9733; VIP</span>
                       <?php endif; ?>
                     </div>
                     <?php if (!empty($c['allergies_notes'])): ?>
@@ -349,11 +355,11 @@ try {
                   </td>
                   <td>
                     <strong><?php echo (int)$c['booking_count']; ?></strong>
-                    <span style="font-size:0.75rem; color:var(--color-charcoal-muted);">reservations</span>
+                    <span style="font-size:0.75rem; color:var(--color-charcoal-muted);">bookings</span>
                   </td>
                   <td>
                     <strong style="color:var(--color-champagne-dark); font-size:0.95rem;">
-                      $<?php echo number_format((float)$c['total_spend'], 2); ?>
+                      ₹<?php echo number_format((float)$c['total_spend'], 2); ?>
                     </strong>
                   </td>
                   <td>
@@ -363,7 +369,7 @@ try {
                   </td>
                   <td>
                     <a href="admin-customer-detail.php?id=<?php echo (int)$c['id']; ?>" class="btn-action-sm">
-                      <span>View Dossier</span>
+                      <span>View Profile</span>
                       <span>&rarr;</span>
                     </a>
                   </td>
@@ -382,7 +388,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Patron Management System.</p>
+      <p>&copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa &bull; Customer Management System.</p>
     </div>
   </footer>
 

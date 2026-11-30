@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Salon Settings Key-Value Configuration Engine
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF

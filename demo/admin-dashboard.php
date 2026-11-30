@@ -1,9 +1,9 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Demo Executive Admin Management Dashboard
  * 
- * Strict Brand Theme: Obsidian Charcoal #161413, Champagne Gold #D4AF37, Ivory #FAF7F2, White #FFFFFF
+ * Strict Brand Theme: Obsidian Charcoal #252321, Champagne Gold #C5A46D, Ivory #F5EFE6, White #FFFFFF
  */
 
 require_once __DIR__ . '/../includes/bootstrap.php';
@@ -49,7 +49,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concierge Dashboard (Demo Mode) — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Salon Admin Dashboard (Demo Mode) — VEDA Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -98,68 +98,68 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
     }
     .status-badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 3px 8px;
+      border-radius: 2px;
       font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border-radius: 20px;
-    }
-    .status-pending {
-      background-color: rgba(212,175,55,0.15);
-      color: var(--color-champagne-dark);
-      border: 1px solid var(--color-champagne);
     }
     .status-confirmed {
-      background-color: var(--color-champagne);
-      color: var(--color-charcoal);
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+    .status-pending {
+      background: #FFF8E1;
+      color: #F57F17;
     }
     .status-completed {
-      background-color: var(--color-charcoal);
-      color: var(--color-ivory);
+      background: #E3F2FD;
+      color: #1565C0;
     }
     .status-cancelled {
-      background-color: rgba(201, 83, 83, 0.1);
-      color: #9E2A2B;
-      border: 1px solid rgba(201, 83, 83, 0.3);
+      background: #FFEBEE;
+      color: #C62828;
     }
     .admin-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
-      background: var(--color-white);
-      border-radius: var(--radius-xs);
-      overflow: hidden;
     }
     .admin-table th {
       background: var(--color-ivory);
-      padding: 12px 16px;
-      text-align: left;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--color-charcoal);
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       border-bottom: 1px solid var(--color-charcoal-border);
     }
     .admin-table td {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--color-charcoal-border);
       vertical-align: middle;
+      color: var(--color-charcoal);
     }
     .admin-table tr:hover td {
-      background-color: rgba(212,175,55,0.03);
+      background: rgba(245, 239, 230, 0.4);
     }
     .btn-action {
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      border-radius: 2px;
-      cursor: pointer;
-      text-decoration: none;
-      border: 1px solid transparent;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn-action:hover {
+      opacity: 0.85;
     }
   </style>
 </head>
@@ -170,7 +170,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
     <div class="container top-bar-inner">
       <div class="top-bar-left">
         <span class="top-bar-item">
-          <span style="color:var(--color-champagne-light);">👑 <strong>EXECUTIVE CONCIERGE DEMO</strong> &bull; Zero Live Database Required</span>
+          <span style="color:var(--color-champagne-light);">👑 <strong>SALON MANAGEMENT DEMO</strong> &bull; Zero Live Database Required</span>
         </span>
       </div>
       <div class="top-bar-right">
@@ -187,15 +187,15 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
   <!-- SITE HEADER -->
   <header class="site-header" role="banner" style="background:#FFFFFF; border-bottom:1px solid var(--color-charcoal-border);">
     <div class="container nav-container">
-      <a href="index.php" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
-        <span class="brand-subtitle">EXECUTIVE CONCIERGE &bull; DEMO</span>
+      <a href="index.php" class="brand" aria-label="VEDA Home">
+        <span class="brand-title">VEDA</span>
+        <span class="brand-subtitle">SALON MANAGEMENT &bull; DEMO</span>
       </a>
 
       <nav class="nav-links" id="primary-navigation" aria-label="Main Navigation">
         <a href="index.php" class="nav-link">Demo Hub</a>
         <a href="admin-dashboard.php" class="nav-link active">Overview</a>
-        <a href="book-appointment.php" class="nav-link">Book Ritual</a>
+        <a href="book-appointment.php" class="nav-link">Book Appointment</a>
         <a href="customer-profile.php" class="nav-link">Client Portal</a>
       </nav>
 
@@ -213,12 +213,12 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Executive Management Console</span>
+          <span class="eyebrow eyebrow-no-line">Salon Management Console</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.3rem; color: var(--color-charcoal); margin: 4px 0 8px;">
-            Concierge Atelier <em>Overview</em>
+            Salon Operations <em>Overview</em>
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Real-time demonstration salon revenue, appointment pipeline moderation, and clientele records.
+            Real-time demonstration salon revenue, appointment moderation, and customer records.
           </p>
         </div>
         <div>
@@ -251,10 +251,10 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
         <div class="stat-card">
           <div class="stat-label">
             <span>Demo Revenue</span>
-            <span style="color:var(--color-champagne-dark); font-size:1.1rem;">💰</span>
+            <span style="color:var(--color-champagne-dark); font-size:1.1rem;">₹</span>
           </div>
           <div class="stat-val"><?php echo $stats['total_revenue']; ?></div>
-          <div class="stat-desc">Completed demonstration rituals</div>
+          <div class="stat-desc">Completed salon services</div>
         </div>
 
         <div class="stat-card">
@@ -272,7 +272,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
             <span style="color:var(--color-champagne-dark); font-size:1.1rem;">⏳</span>
           </div>
           <div class="stat-val"><?php echo $stats['upcoming_appointments']; ?></div>
-          <div class="stat-desc">Scheduled in session itinerary</div>
+          <div class="stat-desc">Scheduled appointments</div>
         </div>
 
         <div class="stat-card">
@@ -281,7 +281,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
             <span style="color:#C5A46D; font-size:1.1rem;">🛎</span>
           </div>
           <div class="stat-val"><?php echo $stats['pending_appointments']; ?></div>
-          <div class="stat-desc">Awaiting concierge action</div>
+          <div class="stat-desc">Awaiting staff confirmation</div>
         </div>
 
         <div class="stat-card">
@@ -299,7 +299,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
             <span style="color:var(--color-champagne-dark); font-size:1.1rem;">👥</span>
           </div>
           <div class="stat-val"><?php echo $stats['total_customers']; ?></div>
-          <div class="stat-desc">Registered VIP patrons</div>
+          <div class="stat-desc">Registered clients</div>
         </div>
 
       </div>
@@ -335,12 +335,12 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
               <tr>
                 <th>Booking Ref</th>
                 <th>Client Name &amp; Contact</th>
-                <th>Ritual &amp; Duration</th>
-                <th>Specialist</th>
+                <th>Service &amp; Duration</th>
+                <th>Stylist</th>
                 <th>Schedule</th>
                 <th>Status</th>
                 <th>Fee</th>
-                <th style="text-align: right;">Concierge Actions</th>
+                <th style="text-align: right;">Admin Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -378,7 +378,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
                     </td>
 
                     <td>
-                      <div><?php echo htmlspecialchars($apt['staff_name'] ?? 'Master Stylist', ENT_QUOTES, 'UTF-8'); ?></div>
+                      <div><?php echo htmlspecialchars($apt['staff_name'] ?? 'Senior Stylist', ENT_QUOTES, 'UTF-8'); ?></div>
                     </td>
 
                     <td>
@@ -394,7 +394,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
 
                     <td>
                       <strong style="color: var(--color-champagne-dark); font-size: 0.95rem;">
-                        $<?php echo number_format((float)$apt['total_price'], 2); ?>
+                        ₹<?php echo number_format((float)$apt['total_price'], 2); ?>
                       </strong>
                     </td>
 
@@ -406,7 +406,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
                             <input type="hidden" name="action" value="update_status">
                             <input type="hidden" name="booking_reference" value="<?php echo htmlspecialchars($apt['booking_reference'], ENT_QUOTES, 'UTF-8'); ?>">
                             <input type="hidden" name="new_status" value="confirmed">
-                            <button type="submit" class="btn-action" style="background:var(--color-champagne); color:var(--color-charcoal);" title="Confirm Reservation">
+                            <button type="submit" class="btn-action" style="background:var(--color-champagne); color:var(--color-charcoal);" title="Confirm Appointment">
                               ✓ Confirm
                             </button>
                           </form>
@@ -452,14 +452,14 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
         <!-- POPULAR SERVICES -->
         <div style="background: var(--color-white); border: 1px solid var(--color-charcoal-border); border-radius: var(--radius-xs); padding: var(--space-xl); box-shadow: var(--shadow-subtle);">
           <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-charcoal); margin: 0 0 12px;">
-            Popular Salon Rituals
+            Popular Salon Services
           </h3>
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <?php foreach ($stats['popular_services'] as $pop): ?>
               <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--color-charcoal-border);">
                 <div>
                   <strong style="font-size: 0.9rem;"><?php echo htmlspecialchars($pop['name'], ENT_QUOTES, 'UTF-8'); ?></strong>
-                  <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);"><?php echo $pop['count']; ?> reservations booked</div>
+                  <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);"><?php echo $pop['count']; ?> appointments booked</div>
                 </div>
                 <strong style="color: var(--color-champagne-dark); font-size: 0.95rem;"><?php echo $pop['revenue']; ?></strong>
               </div>
@@ -470,37 +470,37 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
         <!-- DEMO CLIENTELE -->
         <div style="background: var(--color-white); border: 1px solid var(--color-charcoal-border); border-radius: var(--radius-xs); padding: var(--space-xl); box-shadow: var(--shadow-subtle);">
           <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-charcoal); margin: 0 0 12px;">
-            VIP Demonstration Clientele
+            Sample Salon Clients
           </h3>
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--color-charcoal-border);">
               <div>
-                <strong>Adrienne Laurent</strong> <span class="luxury-pill" style="font-size:0.65rem;">VIP</span>
-                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);"><?php echo DEMO_CUSTOMER_EMAIL; ?> &bull; +1 (555) 234-5678</div>
+                <strong>Priya Sharma</strong> <span class="luxury-pill" style="font-size:0.65rem;">VIP</span>
+                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);"><?php echo DEMO_CUSTOMER_EMAIL; ?> &bull; +91 98200 55192</div>
               </div>
               <span style="font-size:0.78rem; color:var(--color-champagne-dark); font-weight:700;">Demo Account</span>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--color-charcoal-border);">
               <div>
-                <strong>Marcus Vance</strong>
-                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);">marcus.vance@example.com &bull; +1 (555) 345-6789</div>
+                <strong>Vikram Singh</strong>
+                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);">vikram.s@example.com &bull; +91 98201 34567</div>
               </div>
               <span style="font-size:0.78rem; color:var(--color-charcoal-muted);">3 Visits</span>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--color-charcoal-border);">
               <div>
-                <strong>Sophia Dubois</strong>
-                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);">sophia.d@example.com &bull; +1 (555) 456-7890</div>
+                <strong>Sneha Reddy</strong>
+                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);">sneha.r@example.com &bull; +91 98202 45678</div>
               </div>
               <span style="font-size:0.78rem; color:var(--color-charcoal-muted);">5 Visits</span>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <strong>Liam Kensington</strong>
-                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);">liam.k@example.com &bull; +1 (555) 567-8901</div>
+                <strong>Amit Verma</strong>
+                <div style="font-size: 0.78rem; color: var(--color-charcoal-muted);">amit.v@example.com &bull; +91 98203 56789</div>
               </div>
               <span style="font-size:0.78rem; color:var(--color-charcoal-muted);">2 Visits</span>
             </div>
@@ -516,7 +516,7 @@ $appointments = DemoStore::getAppointments(null, $statusFilter, $searchQuery);
   <footer style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Demo Mode Executive Console
+        &copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Demo Mode Admin Console
       </p>
     </div>
   </footer>

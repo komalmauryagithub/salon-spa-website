@@ -48,23 +48,26 @@ class Database {
             PDO::ATTR_EMULATE_PREPARES   => false,
         ];
 
-        $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset={$charset}";
+        $tryConfigs = [
+            ['port' => $port, 'pass' => $password],
+            ['port' => $port, 'pass' => ($password === 'root' ? '' : 'root')],
+            ['port' => ($port == 3306 ? 3307 : 3306), 'pass' => $password],
+            ['port' => ($port == 3306 ? 3307 : 3306), 'pass' => ($password === 'root' ? '' : 'root')]
+        ];
 
-        try {
-            self::$instance = new PDO($dsn, $username, $password, $options);
-            return self::$instance;
-        } catch (PDOException $e) {
-            // Intelligent local fallback: if username is 'root' and 1045 access denied, try alternate common local password ('root' <-> '')
-            if ((int)$e->getCode() === 1045 && $username === 'root') {
-                $altPassword = ($password === 'root') ? '' : 'root';
-                try {
-                    self::$instance = new PDO($dsn, $username, $altPassword, $options);
-                    return self::$instance;
-                } catch (PDOException $altEx) {
-                    // Fall through to primary error logging
-                }
+        $lastException = null;
+        foreach ($tryConfigs as $cfg) {
+            try {
+                $testDsn = "mysql:host={$host};port={$cfg['port']};dbname={$dbname};charset={$charset}";
+                self::$instance = new PDO($testDsn, $username, $cfg['pass'], $options);
+                return self::$instance;
+            } catch (PDOException $ex) {
+                $lastException = $ex;
             }
+        }
 
+        if ($lastException !== null) {
+            $e = $lastException;
             // Mask password and sensitive info in logger
             if (class_exists('AppLogger')) {
                 AppLogger::error("Database Connection Failure: " . $e->getMessage(), [

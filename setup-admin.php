@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Initial Administrator Secure Setup Utility
  * 
  * Configures the initial administrator account securely.
@@ -83,13 +83,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$adminExists) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administrator Setup — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Administrator Setup — Veda Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
 </head>
 <body style="background-color: var(--color-ivory); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-xl);">
 
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$adminExists) {
       <?php endif; ?>
 
       <div style="text-align: center; margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-charcoal-border);">
-        <a href="index.html" style="font-size: 0.85rem; color: var(--color-charcoal-muted); text-decoration: none;">&larr; Return to Sanctuary Homepage</a>
+        <a href="index.html" style="font-size: 0.85rem; color: var(--color-charcoal-muted); text-decoration: none;">&larr; Return to Salon Homepage</a>
       </div>
 
     </div>

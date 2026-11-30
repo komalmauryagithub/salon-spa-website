@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Promotional Offers & Seasonal Packages Administration
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -230,7 +230,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Offers &amp; Packages Administration — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Offers &amp; Packages Administration — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -239,8 +239,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
@@ -396,7 +396,7 @@ try {
               echo number_format((float)$totRev, 2); 
             ?>
           </div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">From confirmed &amp; completed package rituals</div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">From confirmed &amp; completed package bookings</div>
         </div>
 
       </div>
@@ -494,11 +494,11 @@ try {
                   </td>
                   <td>
                     <div style="font-weight:700; color:var(--color-champagne-dark); font-size:1.05rem;">
-                      $<?php echo number_format((float)$off['package_price'], 2); ?>
+                      ₹<?php echo number_format((float)$off['package_price'], 2); ?>
                     </div>
                     <?php if ($savings > 0): ?>
                       <div style="font-size:0.75rem; color:var(--color-charcoal-muted);">
-                        Orig: <del>$<?php echo number_format((float)$off['original_price'], 2); ?></del> &bull; Save $<?php echo number_format($savings, 2); ?>
+                        Orig: <del>₹<?php echo number_format((float)$off['original_price'], 2); ?></del> &bull; Save ₹<?php echo number_format($savings, 2); ?>
                       </div>
                     <?php endif; ?>
                   </td>
@@ -518,7 +518,7 @@ try {
                   </td>
                   <td>
                     <strong style="color:#1E5128;">
-                      $<?php echo number_format((float)$off['total_revenue'], 2); ?>
+                      ₹<?php echo number_format((float)$off['total_revenue'], 2); ?>
                     </strong>
                   </td>
                   <td>
@@ -718,7 +718,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

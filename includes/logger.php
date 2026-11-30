@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Application Logger Utility
  * 
  * Secure logging to logs/app.log without exposing sensitive credentials or passwords.

@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Cross-Site Request Forgery (CSRF) Protection
  * 
  * Provides cryptographically secure token generation and constant-time verification.

@@ -58,7 +58,7 @@ try {
     $serviceSlug = trim($_POST['service_choice'] ?? $_POST['service_id'] ?? 'haircut');
     $serviceId = null;
     $durationMinutes = 60;
-    $price = 85.00;
+    $price = 750.00;
 
     $srvStmt = $pdo->prepare("SELECT id, name, duration_minutes, price FROM services WHERE slug = :slug OR id = :id LIMIT 1");
     $srvStmt->execute(['slug' => $serviceSlug, 'id' => is_numeric($serviceSlug) ? (int)$serviceSlug : 0]);
@@ -94,7 +94,7 @@ try {
         $staffId = (int)$slotCheck['assigned_staff_id'];
     }
 
-    $ref = 'LETOILE-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
+    $ref = 'VEDA-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 
     $app = $pdo->prepare("
         INSERT INTO appointments (
@@ -112,5 +112,5 @@ try {
         $pdo->rollBack();
     }
     AppLogger::error("Synchronous booking error: " . $e->getMessage());
-    Response::redirect('../book-appointment.html', 'The reservation database is temporarily unavailable. Please call our concierge.', 'error');
+    Response::redirect('../book-appointment.html', 'The reservation database is temporarily unavailable. Please call our salon directly.', 'error');
 }

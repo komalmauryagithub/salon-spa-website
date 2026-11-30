@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Master Specialists & Staff Roster Administration
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Staff & Stylists Roster Administration
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -46,7 +46,7 @@ try {
                 $workingDaysStr = implode(',', array_filter((array)$daysSelected, fn($d) => in_array($d, array_keys($allDays), true)));
 
                 if (empty($fullName)) {
-                    $statusError = "Specialist full name is required.";
+                    $statusError = "Stylist full name is required.";
                 } elseif (empty($roleTitle)) {
                     $statusError = "Role title is required.";
                 } else {
@@ -79,7 +79,7 @@ try {
                         'bio'    => !empty($bio) ? $bio : 'Master artisan dedicated to haute coiffure and holistic wellness.',
                         'spec'   => !empty($specialties) ? $specialties : 'Bespoke Styling',
                         'exp'    => max(1, $expYears),
-                        'avatar' => !empty($avatarUrl) ? $avatarUrl : 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+                        'avatar' => !empty($avatarUrl) ? $avatarUrl : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
                         'days'   => !empty($workingDaysStr) ? $workingDaysStr : 'Tue,Wed,Thu,Fri,Sat',
                         'avail'  => $isAvail,
                         'ord'    => $order
@@ -95,11 +95,11 @@ try {
                     }
 
                     $pdo->commit();
-                    $statusMessage = "Specialist '{$fullName}' added to atelier roster successfully.";
+                    $statusMessage = "Stylist '{$fullName}' added to staff roster successfully.";
                     AppLogger::info("Admin #{$currentUser['id']} created staff '{$fullName}' (#{$newStaffId})");
                 }
 
-            // B. Edit Specialist Profile & Services
+            // B. Edit Stylist Profile & Services
             } elseif ($action === 'edit_staff') {
                 $staffId     = (int)($_POST['staff_id'] ?? 0);
                 $fullName    = trim((string)($_POST['full_name'] ?? ''));
@@ -117,9 +117,9 @@ try {
                 $workingDaysStr = implode(',', array_filter((array)$daysSelected, fn($d) => in_array($d, array_keys($allDays), true)));
 
                 if ($staffId <= 0) {
-                    $statusError = "Invalid specialist target specified.";
+                    $statusError = "Invalid stylist target specified.";
                 } elseif (empty($fullName)) {
-                    $statusError = "Specialist full name is required.";
+                    $statusError = "Stylist full name is required.";
                 } elseif (empty($roleTitle)) {
                     $statusError = "Role title is required.";
                 } else {
@@ -177,7 +177,7 @@ try {
                     }
 
                     $pdo->commit();
-                    $statusMessage = "Specialist profile and treatment qualifications updated.";
+                    $statusMessage = "Stylist profile and service assignments updated.";
                     AppLogger::info("Admin #{$currentUser['id']} updated staff #{$staffId}");
                 }
 
@@ -189,8 +189,8 @@ try {
                     $upStmt = $pdo->prepare("UPDATE staff SET is_available = :avail, updated_at = NOW() WHERE id = :id");
                     $upStmt->execute(['avail' => $newAvail, 'id' => $staffId]);
                     $statusMessage = $newAvail 
-                        ? "Specialist activated for future appointment assignments." 
-                        : "Specialist placed on sabbatical leave. All historical appointments remain linked and preserved.";
+                        ? "Stylist activated for future appointment assignments." 
+                        : "Stylist marked as inactive. All historical appointments remain linked and preserved.";
                     AppLogger::info("Admin #{$currentUser['id']} set staff #{$staffId} availability to {$newAvail}");
                 }
             }
@@ -254,7 +254,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Specialists &amp; Staff Administration — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Staff &amp; Stylists — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -263,8 +263,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
@@ -380,16 +380,16 @@ try {
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Atelier Master Roster</span>
+          <span class="eyebrow eyebrow-no-line">Salon Team Roster</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
-            Specialists &amp; Stylist Management
+            Staff &amp; Stylist Management
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Manage master profiles, weekly schedules, service eligibility, and availability. Historical records remain preserved.
+            Manage stylist profiles, weekly schedules, service skills, and availability. Historical records remain preserved.
           </p>
         </div>
         <div>
-          <button type="button" id="btnOpenNewStaff" class="btn btn-champagne btn-sm">+ Add New Specialist</button>
+          <button type="button" id="btnOpenNewStaff" class="btn btn-champagne btn-sm">+ Add New Stylist</button>
         </div>
       </div>
 
@@ -403,15 +403,15 @@ try {
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-label">Total Specialists</div>
+          <div class="kpi-label">Total Staff / Stylists</div>
           <div class="kpi-val"><?php echo count($staff); ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Master stylists, barbers &amp; spa directors</div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Hair stylists, barbers &amp; spa directors</div>
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-label">Catalog Treatments</div>
+          <div class="kpi-label">Salon Services</div>
           <div class="kpi-val"><?php echo count($allServices); ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Available for specialist qualification</div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Available for stylist qualification</div>
         </div>
 
       </div>
@@ -503,9 +503,9 @@ try {
               </div>
 
               <div style="margin-bottom:var(--space-md); font-size:0.82rem;">
-                <strong style="color:var(--color-charcoal);">Qualified Rituals:</strong>
+                <strong style="color:var(--color-charcoal);">Assigned Services:</strong>
                 <span style="color:var(--color-champagne-dark); font-weight:600;">
-                  <?php echo count($specialistServices); ?> treatment<?php echo count($specialistServices) === 1 ? '' : 's'; ?>
+                  <?php echo count($specialistServices); ?> service<?php echo count($specialistServices) === 1 ? '' : 's'; ?>
                 </span>
               </div>
 
@@ -552,13 +552,13 @@ try {
     </div>
   </main>
 
-  <!-- CREATE SPECIALIST MODAL -->
+  <!-- CREATE STYLIST MODAL -->
   <div id="createStaffModal" class="modal-overlay">
     <div class="modal-dialog">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Roster Expansion</span>
-          <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;">Add Master Specialist</h3>
+          <span class="eyebrow eyebrow-no-line">Team Management</span>
+          <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;">Add Staff Member</h3>
         </div>
         <button type="button" class="btn-close-modal" data-target="createStaffModal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
       </div>
@@ -570,11 +570,11 @@ try {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
           <div>
             <label class="form-label">Full Name *</label>
-            <input type="text" name="full_name" class="form-control" required placeholder="e.g. Jean-Luc Moreau">
+            <input type="text" name="full_name" class="form-control" required placeholder="e.g. Pooja Sharma">
           </div>
           <div>
             <label class="form-label">Role Title *</label>
-            <input type="text" name="role_title" class="form-control" required placeholder="e.g. Master Balayage Artisan">
+            <input type="text" name="role_title" class="form-control" required placeholder="e.g. Senior Hair Stylist">
           </div>
         </div>
 
@@ -625,7 +625,7 @@ try {
             <?php foreach ($allServices as $svc): ?>
               <label style="display:flex; align-items:center; gap:6px; font-size:0.82rem; cursor:pointer;">
                 <input type="checkbox" name="service_ids[]" value="<?php echo (int)$svc['id']; ?>" checked>
-                <span><?php echo e($svc['name']); ?> ($<?php echo number_format((float)$svc['price'], 2); ?>)</span>
+                <span><?php echo e($svc['name']); ?> (₹<?php echo number_format((float)$svc['price'], 2); ?>)</span>
               </label>
             <?php endforeach; ?>
           </div>
@@ -637,20 +637,20 @@ try {
           </label>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-outline btn-sm btn-close-modal" data-target="createStaffModal">Cancel</button>
-            <button type="submit" class="btn btn-champagne btn-sm">Add Specialist</button>
+            <button type="submit" class="btn btn-champagne btn-sm">Add Staff Member</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- EDIT SPECIALIST MODAL -->
+  <!-- EDIT STYLIST MODAL -->
   <div id="editStaffModal" class="modal-overlay">
     <div class="modal-dialog">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Roster Maintenance</span>
-          <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;" id="editStaffHeading">Edit Specialist Profile</h3>
+          <span class="eyebrow eyebrow-no-line">Team Management</span>
+          <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;" id="editStaffHeading">Edit Staff Profile</h3>
         </div>
         <button type="button" class="btn-close-modal" data-target="editStaffModal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
       </div>
@@ -745,7 +745,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Input Validation & Sanitization Engine
  * 
  * Enforces strict backend validation rules without trusting frontend inputs.

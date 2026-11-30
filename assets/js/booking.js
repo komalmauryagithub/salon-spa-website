@@ -1,5 +1,5 @@
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Interactive Appointment Booking Engine
  * Vanilla JavaScript (Zero External Libraries)
  */
@@ -41,7 +41,7 @@ function initBookingEngine() {
   const bookingState = {
     serviceId: '',
     serviceName: 'No Service Selected',
-    servicePrice: '$0',
+    servicePrice: '₹0',
     serviceDuration: '—',
     stylistId: 'any',
     stylistName: 'Any Master Stylist Available',
@@ -128,7 +128,7 @@ function initBookingEngine() {
         if (!data.is_open) {
           if (noticeEl) {
             noticeEl.style.display = 'block';
-            noticeEl.innerHTML = `<strong>Atelier Schedule Note:</strong> ${data.reason || 'Our atelier is closed on this date.'}`;
+            noticeEl.innerHTML = `<strong>Salon Schedule Note:</strong> ${data.reason || 'Our salon is closed on this date.'}`;
           }
           if (containerEl) {
             containerEl.innerHTML = '<p style="font-size:0.85rem; color:var(--color-charcoal-muted); padding:10px 0;">No appointments can be reserved on this date. Please select another calendar date above.</p>';
@@ -141,10 +141,10 @@ function initBookingEngine() {
         if (data.reason && (!data.slots || data.slots.length === 0)) {
           if (noticeEl) {
             noticeEl.style.display = 'block';
-            noticeEl.innerHTML = `<strong>Specialist Schedule:</strong> ${data.reason}`;
+            noticeEl.innerHTML = `<strong>Stylist Schedule:</strong> ${data.reason}`;
           }
           if (containerEl) {
-            containerEl.innerHTML = '<p style="font-size:0.85rem; color:var(--color-charcoal-muted); padding:10px 0;">No available slots with this specialist on this date. Please select another specialist or date.</p>';
+            containerEl.innerHTML = '<p style="font-size:0.85rem; color:var(--color-charcoal-muted); padding:10px 0;">No available slots with this stylist on this date. Please select another stylist or date.</p>';
           }
           bookingState.time = '';
           updateSummary();
@@ -315,7 +315,7 @@ function initBookingEngine() {
 
       bookingState.serviceId = card.getAttribute('data-service-id') || radio?.value || '';
       bookingState.serviceName = card.getAttribute('data-service-name') || 'Selected Service';
-      bookingState.servicePrice = card.getAttribute('data-service-price') || '$0';
+      bookingState.servicePrice = card.getAttribute('data-service-price') || '₹0';
       bookingState.serviceDuration = card.getAttribute('data-service-duration') || '45 mins';
 
       updateSummary();
@@ -506,7 +506,7 @@ function initBookingEngine() {
 
           if (step4AuthCard) step4AuthCard.style.display = 'none';
           if (badgeEl) badgeEl.style.display = 'flex';
-          if (nameEl) nameEl.textContent = d.customer ? `${d.customer.first_name || ''} ${d.customer.last_name || ''}`.trim() : 'Atelier Client';
+          if (nameEl) nameEl.textContent = d.customer ? `${d.customer.first_name || ''} ${d.customer.last_name || ''}`.trim() : 'Registered Client';
           if (emailEl) emailEl.textContent = d.customer ? (d.customer.email || '') : '';
 
           if (d.customer) {
@@ -674,18 +674,18 @@ function initBookingEngine() {
       if (res.ok && data && data.success) {
         if (typeof showPrototypeModal === 'function') {
           showPrototypeModal({
-            title: `Reservation Confirmed (Ref: ${data.booking_reference})`,
-            message: data.message || 'Your appointment has been registered in the atelier calendar with pending concierge confirmation.',
+            title: `Appointment Confirmed (Ref: ${data.booking_reference})`,
+            message: data.message || 'Your appointment has been booked. We will send a confirmation shortly.',
             details: [
               { label: 'Booking Ref', value: data.booking_reference },
-              { label: 'Guest Name', value: data.details?.guest_name || bookingState.guestName },
-              { label: 'Ritual', value: data.details?.service_name || bookingState.serviceName },
-              { label: 'Specialist', value: data.details?.stylist_name || bookingState.stylistName },
+              { label: 'Client Name', value: data.details?.guest_name || bookingState.guestName },
+              { label: 'Service', value: data.details?.service_name || bookingState.serviceName },
+              { label: 'Stylist', value: data.details?.stylist_name || bookingState.stylistName },
               { label: 'Schedule', value: `${data.details?.date || bookingState.date} at ${data.details?.time || bookingState.time}` },
               { label: 'Service Duration', value: data.details?.duration || bookingState.serviceDuration },
               { label: 'Total Price', value: data.details?.estimated_price || bookingState.servicePrice },
-              { label: 'Atmosphere', value: data.details?.silent_service || 'Standard Consultation' },
-              { label: 'Status', value: 'Pending Concierge Review' }
+              { label: 'Service Type', value: data.details?.silent_service || 'Standard Service' },
+              { label: 'Status', value: 'Confirmed' }
             ]
           });
         } else {

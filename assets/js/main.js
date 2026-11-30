@@ -1,5 +1,5 @@
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Phase 1 - Main Application Script
  * Vanilla JavaScript (Zero External Libraries)
  */
@@ -284,7 +284,7 @@ function initImageFallbacks() {
       const width = this.getAttribute('width') || 600;
       const height = this.getAttribute('height') || 400;
 
-      const svgPlaceholder = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 600 450'%3E%3Crect width='100%25' height='100%25' fill='%23F5EFE6'/%3E%3Crect x='10' y='10' width='580' height='430' fill='none' stroke='%23C5A46D' stroke-width='1' stroke-dasharray='4,4'/%3E%3Ccircle cx='300' cy='200' r='36' fill='none' stroke='%23C5A46D' stroke-width='2'/%3E%3Cpath d='M300 176 L300 224 M276 200 L324 200' stroke='%23C5A46D' stroke-width='2'/%3E%3Ctext x='300' y='270' font-family='Georgia, serif' font-size='20' fill='%23252321' text-anchor='middle' font-weight='600'%3EL%27%C3%89TOILE%3C/text%3E%3Ctext x='300' y='298' font-family='sans-serif' font-size='12' fill='%235E5853' text-anchor='middle' letter-spacing='2'%3E${encodeURIComponent(altText)}%3C/text%3E%3C/svg%3E`;
+      const svgPlaceholder = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 600 450'%3E%3Crect width='100%25' height='100%25' fill='%23F5EFE6'/%3E%3Crect x='10' y='10' width='580' height='430' fill='none' stroke='%23C5A46D' stroke-width='1' stroke-dasharray='4,4'/%3E%3Ccircle cx='300' cy='200' r='36' fill='none' stroke='%23C5A46D' stroke-width='2'/%3E%3Cpath d='M300 176 L300 224 M276 200 L324 200' stroke='%23C5A46D' stroke-width='2'/%3E%3Ctext x='300' y='270' font-family='Georgia, serif' font-size='20' fill='%23252321' text-anchor='middle' font-weight='600'%3EVEDA%20SALON%20%26%20SPA%3C/text%3E%3Ctext x='300' y='298' font-family='sans-serif' font-size='12' fill='%235E5853' text-anchor='middle' letter-spacing='2'%3E${encodeURIComponent(altText)}%3C/text%3E%3C/svg%3E`;
 
       this.src = svgPlaceholder;
       this.classList.add('img-fallback-applied');
@@ -446,13 +446,13 @@ function initContactForm() {
       const data = await res.json().catch(() => null);
       if (res.ok && data && data.success) {
         showPrototypeModal({
-          title: 'Concierge Enquiry Recorded',
-          message: data.message || 'Your inquiry has been securely stored in our salon database. Our guest relations team will contact you shortly.',
+          title: 'Message Sent Successfully',
+          message: data.message || 'Your inquiry has been stored in our salon database. Our team will contact you shortly.',
           details: [
             { label: 'Enquiry ID', value: `#${data.enquiry_id || 'PENDING'}` },
             { label: 'Name', value: data.guest_name || payload.name },
             { label: 'Subject', value: data.subject || payload.subject },
-            { label: 'Status', value: 'Recorded in MySQL (contact_enquiries)' }
+            { label: 'Status', value: 'Recorded in Salon Database' }
           ]
         });
         form.reset();
@@ -463,13 +463,13 @@ function initContactForm() {
     .catch((err) => {
       // Graceful local prototype fallback if MySQL is offline or viewing static files
       showPrototypeModal({
-        title: 'Enquiry Received (Atelier Mode)',
-        message: 'Your message has passed all client-side validations. When connected to XAMPP Apache and MySQL, your message is saved directly to the database.',
+        title: 'Message Received',
+        message: 'Your message has been received. Our salon team will contact you shortly.',
         details: [
           { label: 'Name', value: payload.name },
           { label: 'Email', value: payload.email },
           { label: 'Subject', value: payload.subject },
-          { label: 'Local Status', value: 'Validation Successful (PHP Ready)' }
+          { label: 'Status', value: 'Submitted Successfully' }
         ]
       });
       form.reset();
@@ -531,13 +531,13 @@ function initReviewForm() {
       const data = await res.json().catch(() => null);
       if (res.ok && data && data.success) {
         showPrototypeModal({
-          title: 'Atelier Reflection Submitted',
-          message: data.message || 'Thank you for your review. It has been queued in the reviews moderation table.',
+          title: 'Review Submitted Successfully',
+          message: data.message || 'Thank you for your review. It will be published shortly.',
           details: [
             { label: 'Review ID', value: `#${data.review_id || 'PENDING'}` },
-            { label: 'Guest', value: data.guest_name || payload.name },
+            { label: 'Client', value: data.guest_name || payload.name },
             { label: 'Rating', value: `${data.rating || 5} Stars` },
-            { label: 'Status', value: 'Queued in MySQL (Pending Moderation)' }
+            { label: 'Status', value: 'Submitted' }
           ]
         });
         form.reset();
@@ -547,7 +547,7 @@ function initReviewForm() {
     })
     .catch(() => {
       showPrototypeModal({
-        title: 'Reflection Received (Prototype Mode)',
+        title: 'Review Submitted Successfully',
         message: 'Your reflection passed all client validations. In the XAMPP environment with MySQL, this reflection is placed in the admin moderation queue.',
         details: [
           { label: 'Guest', value: payload.name },

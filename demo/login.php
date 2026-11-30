@@ -1,9 +1,9 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Demo Customer Sign In Portal
  * 
- * Strict Brand Theme: Ivory #FAF7F2, Champagne #D4AF37, Charcoal #161413, White #FFFFFF
+ * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
 
 require_once __DIR__ . '/../includes/bootstrap.php';
@@ -54,7 +54,7 @@ $notice = $_GET['notice'] ?? null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo Client Sign In — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Customer Sign In (Demo Mode) — VEDA Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -87,8 +87,8 @@ $notice = $_GET['notice'] ?? null;
   <!-- MINIMAL HEADER -->
   <header class="site-header" style="position: relative; border-bottom: 1px solid var(--color-charcoal-border);">
     <div class="container nav-container" style="justify-content: space-between;">
-      <a href="index.php" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="index.php" class="brand" aria-label="VEDA Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA &bull; DEMO</span>
       </a>
       <div style="display: flex; gap: var(--space-md); align-items: center;">
@@ -121,10 +121,10 @@ $notice = $_GET['notice'] ?? null;
         <div style="text-align: center; margin-bottom: var(--space-xl);">
           <span class="eyebrow eyebrow-no-line">Demo Customer Experience</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.1rem; color: var(--color-charcoal); margin: 6px 0 10px;">
-            Demo Client <em>Sign In</em>
+            Customer <em>Sign In</em>
           </h1>
           <p style="font-size: 0.92rem; color: var(--color-charcoal-muted); margin: 0; line-height: 1.5;">
-            Access Adrienne Laurent's simulated appointment history, ritual formulas, and VIP sanctuary profile.
+            Access Priya Sharma's sample appointment history, styling notes, and customer account.
           </p>
         </div>
 
@@ -156,13 +156,13 @@ $notice = $_GET['notice'] ?? null;
               name="password" 
               class="form-control" 
               placeholder="Demo@123" 
-              value="<?php echo DEMO_CUSTOMER_PASS; ?>"
+              value="<?php echo DEMO_CUSTOMER_PASS; ?>" 
               required 
             >
           </div>
 
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-sm);">
-            <span>Sign In to Demo Sanctuary</span>
+            <span>Sign In to Customer Account</span>
             <span class="btn-icon" aria-hidden="true">&rarr;</span>
           </button>
         </form>
@@ -183,10 +183,10 @@ $notice = $_GET['notice'] ?? null;
 
         <div style="text-align: center; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-charcoal-border); display: flex; justify-content: space-between; font-size: 0.88rem;">
           <a href="book-appointment.php" style="color: var(--color-champagne-dark); font-weight: 600; text-decoration: none;">
-            Book Demo Ritual &rarr;
+            Book Appointment &rarr;
           </a>
           <a href="../login.php" style="color: var(--color-charcoal-muted); text-decoration: none;">
-            Production Login &rarr;
+            Live Login &rarr;
           </a>
         </div>
       </div>
@@ -206,7 +206,7 @@ $notice = $_GET['notice'] ?? null;
   <footer style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Demo Mode Customer Portal
+        &copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Demo Mode Customer Portal
       </p>
     </div>
   </footer>

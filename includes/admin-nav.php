@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Shared Administrative Navigation & Header Component
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -12,12 +12,12 @@ if (!isset($currentUser)) {
 $activePage = $activeAdminPage ?? 'dashboard';
 ?>
 
-<!-- TOP CONCIERGE BAR -->
+<!-- TOP ADMIN BAR -->
 <div class="top-bar admin-top-bar">
   <div class="container top-bar-inner">
     <div class="top-bar-left">
       <span class="top-bar-item">
-        <strong>L'Étoile Atelier Concierge Desk</strong> &bull; Administrative Operations
+        <strong>Veda Salon &amp; Spa</strong> &bull; Admin Management Portal
       </span>
     </div>
     <div class="top-bar-right admin-top-bar-right">
@@ -43,9 +43,9 @@ $activePage = $activeAdminPage ?? 'dashboard';
 <!-- SITE HEADER & NAV -->
 <header class="site-header" role="banner">
   <div class="container nav-container">
-    <a href="admin-dashboard.php" class="brand" aria-label="L'Étoile Concierge Portal">
-      <span class="brand-title">L'ÉTOILE</span>
-      <span class="brand-subtitle">ADMIN &amp; CONCIERGE</span>
+    <a href="admin-dashboard.php" class="brand" aria-label="Veda Salon Admin Portal">
+      <span class="brand-title">VEDA</span>
+      <span class="brand-subtitle">SALON ADMIN</span>
     </a>
 
     <!-- Mobile Header Actions (Quick Sign Out & Menu Hamburger) -->
@@ -62,19 +62,37 @@ $activePage = $activeAdminPage ?? 'dashboard';
     </div>
 
     <nav class="nav-links admin-nav-links" id="admin-navigation" aria-label="Administrative Navigation">
-      <a href="admin-dashboard.php" class="nav-link <?php echo $activePage === 'dashboard' ? 'active' : ''; ?>">Overview</a>
+      <a href="admin-dashboard.php" class="nav-link <?php echo $activePage === 'dashboard' ? 'active' : ''; ?>">Dashboard</a>
       <a href="admin-appointments.php" class="nav-link <?php echo $activePage === 'appointments' ? 'active' : ''; ?>">Appointments</a>
-      <a href="admin-customers.php" class="nav-link <?php echo $activePage === 'customers' ? 'active' : ''; ?>">Patrons</a>
-      <a href="admin-staff.php" class="nav-link <?php echo $activePage === 'staff' ? 'active' : ''; ?>">Specialists</a>
+      <a href="admin-customers.php" class="nav-link <?php echo $activePage === 'customers' ? 'active' : ''; ?>">Customers</a>
+      <a href="admin-staff.php" class="nav-link <?php echo $activePage === 'staff' ? 'active' : ''; ?>">Staff</a>
       <a href="admin-services.php" class="nav-link <?php echo $activePage === 'services' ? 'active' : ''; ?>">Services</a>
-      <a href="admin-offers.php" class="nav-link <?php echo $activePage === 'offers' ? 'active' : ''; ?>">Offers</a>
-      <a href="admin-gallery.php" class="nav-link <?php echo $activePage === 'gallery' ? 'active' : ''; ?>">Gallery</a>
-      <a href="admin-reviews.php" class="nav-link <?php echo $activePage === 'reviews' ? 'active' : ''; ?>">Reviews</a>
-      <a href="admin-enquiries.php" class="nav-link <?php echo $activePage === 'enquiries' ? 'active' : ''; ?>">Enquiries</a>
-      <a href="admin-reports.php" class="nav-link <?php echo $activePage === 'reports' ? 'active' : ''; ?>">Reports</a>
+
+      <!-- Desktop 'More' Dropdown for secondary admin links -->
+      <div class="admin-nav-dropdown-wrapper">
+        <button type="button" class="nav-link admin-nav-dropdown-btn <?php echo in_array($activePage, ['reports', 'offers', 'gallery', 'reviews', 'enquiries']) ? 'active' : ''; ?>" aria-haspopup="true" aria-expanded="false">
+          <span>More</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-top:1px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="admin-nav-dropdown-content">
+          <a href="admin-offers.php" class="admin-dropdown-item <?php echo $activePage === 'offers' ? 'active' : ''; ?>">Offers &amp; Packages</a>
+          <a href="admin-gallery.php" class="admin-dropdown-item <?php echo $activePage === 'gallery' ? 'active' : ''; ?>">Gallery Photos</a>
+          <a href="admin-reviews.php" class="admin-dropdown-item <?php echo $activePage === 'reviews' ? 'active' : ''; ?>">Client Reviews</a>
+          <a href="admin-enquiries.php" class="admin-dropdown-item <?php echo $activePage === 'enquiries' ? 'active' : ''; ?>">Enquiries &amp; Contacts</a>
+          <a href="admin-reports.php" class="admin-dropdown-item <?php echo $activePage === 'reports' ? 'active' : ''; ?>">Reports &amp; Analytics</a>
+        </div>
+      </div>
+
+      <!-- Mobile-only secondary links shown directly in drawer -->
+      <a href="admin-offers.php" class="nav-link admin-mobile-nav-item <?php echo $activePage === 'offers' ? 'active' : ''; ?>">Offers &amp; Packages</a>
+      <a href="admin-gallery.php" class="nav-link admin-mobile-nav-item <?php echo $activePage === 'gallery' ? 'active' : ''; ?>">Gallery Photos</a>
+      <a href="admin-reviews.php" class="nav-link admin-mobile-nav-item <?php echo $activePage === 'reviews' ? 'active' : ''; ?>">Client Reviews</a>
+      <a href="admin-enquiries.php" class="nav-link admin-mobile-nav-item <?php echo $activePage === 'enquiries' ? 'active' : ''; ?>">Enquiries</a>
+      <a href="admin-reports.php" class="nav-link admin-mobile-nav-item <?php echo $activePage === 'reports' ? 'active' : ''; ?>">Reports</a>
+
       <a href="admin-settings.php" class="nav-link <?php echo $activePage === 'settings' ? 'active' : ''; ?>">Settings</a>
       
-      <!-- Admin Mobile Drawer User & Sign Out Footer -->
+      <!-- Admin Mobile Drawer User & Sign Out Footer (Strictly Hidden on Desktop) -->
       <div class="admin-drawer-footer">
         <div class="admin-drawer-user-pill">
           <span>Signed in as <strong><?php echo e($currentUser['username'] ?? 'Staff'); ?></strong> (<?php echo e(ucfirst($currentUser['role'] ?? 'Staff')); ?>)</span>
@@ -86,17 +104,122 @@ $activePage = $activeAdminPage ?? 'dashboard';
       </div>
 
       <div class="mobile-only-cta">
-        <a href="book-appointment.html" target="_blank" class="btn btn-champagne">Walk-in Reservation</a>
+        <a href="book-appointment.html" target="_blank" class="btn btn-champagne">+ Walk-In Booking</a>
       </div>
     </nav>
 
     <div class="nav-cta">
-      <a href="book-appointment.html" class="btn btn-champagne btn-sm" target="_blank" title="Book a walk-in or concierge phone reservation">
+      <a href="book-appointment.html" class="btn btn-champagne btn-sm" target="_blank" title="Book a walk-in appointment">
         <span>+ Walk-In Booking</span>
       </a>
     </div>
   </div>
 </header>
+
+<style>
+  /* Admin Nav Dropdown & Layout Rules */
+  .admin-nav-dropdown-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .admin-nav-dropdown-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 8px 10px;
+    color: var(--color-charcoal);
+  }
+  .admin-nav-dropdown-btn:hover,
+  .admin-nav-dropdown-btn.active {
+    color: var(--color-champagne-dark);
+  }
+  .admin-nav-dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: #FFFFFF;
+    border: 1px solid var(--color-charcoal-border);
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    padding: 6px 0;
+    z-index: 1050;
+  }
+  .admin-nav-dropdown-wrapper:hover .admin-nav-dropdown-content,
+  .admin-nav-dropdown-wrapper:focus-within .admin-nav-dropdown-content {
+    display: block;
+  }
+  .admin-dropdown-item {
+    display: block;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    color: var(--color-charcoal);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .admin-dropdown-item:hover,
+  .admin-dropdown-item.active {
+    background: var(--color-champagne-subtle);
+    color: var(--color-champagne-dark);
+  }
+  .admin-mobile-nav-item {
+    display: none;
+  }
+
+  /* Desktop Clean Alignment & Overlap Prevention */
+  @media (min-width: 1025px) {
+    .admin-drawer-footer {
+      display: none !important;
+    }
+    .admin-mobile-header-actions {
+      display: none !important;
+    }
+    .admin-mobile-nav-item {
+      display: none !important;
+    }
+    .admin-nav-links {
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+    }
+    .admin-nav-links .nav-link {
+      padding: 6px 10px !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.06em !important;
+    }
+  }
+
+  /* Mobile/Tablet Drawer Styling */
+  @media (max-width: 1024px) {
+    .admin-nav-dropdown-wrapper {
+      display: none !important;
+    }
+    .admin-mobile-nav-item {
+      display: block !important;
+    }
+    .admin-drawer-footer {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      margin-top: 14px !important;
+      padding-top: 12px !important;
+      border-top: 1px solid rgba(197, 164, 109, 0.25) !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+    }
+  }
+</style>
 
 <script>
   // Mobile nav toggle for admin view

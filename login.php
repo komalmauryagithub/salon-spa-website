@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Customer & Concierge Sign In Portal
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Customer Sign In Portal
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -56,13 +56,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($redirectTarget) {
                         Response::redirect($redirectTarget, "Welcome back, {$name}! You can now complete your appointment booking.", 'success');
                     } else {
-                        Response::redirect('customer-profile.php', "Welcome back to L'Étoile, {$name}.", 'success');
+                        Response::redirect('customer-profile.php', "Welcome back to Veda, {$name}.", 'success');
                     }
                 } elseif (in_array($user['role'], ['admin', 'manager', 'receptionist'], true)) {
                     if ($redirectTarget) {
                         Response::redirect($redirectTarget, "Signed in as Staff. Proceeding to reservation...", 'success');
                     } else {
-                        Response::redirect('admin-dashboard.php', "Welcome to Concierge Management, " . ucfirst($user['username']) . ".", 'success');
+                        Response::redirect('admin-dashboard.php', "Welcome to Salon Management, " . ucfirst($user['username']) . ".", 'success');
                     }
                 } else {
                     Response::redirect('index.html', "Signed in successfully as " . ucfirst($user['role']) . ".", 'success');
@@ -87,8 +87,8 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
-  <meta name="description" content="Sign in to your private L'Étoile salon account to view personal appointment history and update ritual preferences.">
+  <title>Sign In — Veda Luxury Unisex Hair Salon &amp; Spa</title>
+  <meta name="description" content="Sign in to your private Veda salon account to view personal appointment history and update profile preferences.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -97,8 +97,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
 </head>
 <body style="background-color: var(--color-ivory); min-height: 100vh; display: flex; flex-direction: column;">
 
@@ -108,12 +108,12 @@ try {
       <div class="top-bar-left">
         <span class="top-bar-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          <span>482 Boulevard Saint-Honoré, Suite 400</span>
+          <span>482 Linking Road, Bandra West, Suite 400</span>
         </span>
       </div>
       <div class="top-bar-right">
         <span class="top-bar-item">
-          <a href="tel:+18005550192">+1 (800) 555-0192</a>
+          <a href="tel:+919820055192">+91 98200 55192</a>
         </span>
       </div>
     </div>
@@ -122,12 +122,12 @@ try {
   <!-- MINIMAL HEADER -->
   <header class="site-header" style="position: relative; border-bottom: 1px solid var(--color-charcoal-border);">
     <div class="container nav-container auth-header-container" style="justify-content: space-between;">
-      <a href="index.html" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="index.html" class="brand" aria-label="Veda Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA</span>
       </a>
       <div class="auth-header-actions" style="display: flex; gap: var(--space-md); align-items: center;">
-        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Back to Sanctuary</a>
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Back to Home</a>
         <a href="register.php<?php echo $redirectTarget ? '?redirect=' . urlencode($redirectTarget) . '&reason=booking' : ''; ?>" class="btn btn-outline btn-sm">Create Account</a>
       </div>
     </div>
@@ -159,7 +159,7 @@ try {
             <div>
               <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-charcoal);">Sign In to Complete Your Reservation</div>
               <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--color-charcoal-muted); line-height: 1.4;">
-                Please sign in to your client account to confirm your appointment. You will be redirected right back to finalize your ritual.
+                Please sign in to your client account to confirm your appointment. You will be redirected right back to finalize your booking.
               </p>
             </div>
           </div>
@@ -169,12 +169,12 @@ try {
       <!-- Login Card -->
       <div class="form-card" style="box-shadow: 0 15px 35px rgba(37,35,33,0.06); padding: var(--space-2xl);">
         <div style="text-align: center; margin-bottom: var(--space-xl);">
-          <span class="eyebrow eyebrow-no-line">Guest Portal</span>
+          <span class="eyebrow eyebrow-no-line">Customer Portal</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.1rem; color: var(--color-charcoal); margin: 6px 0 10px;">
-            Atelier <em>Sign In</em>
+            Account <em>Sign In</em>
           </h1>
           <p style="font-size: 0.92rem; color: var(--color-charcoal-muted); margin: 0; line-height: 1.5;">
-            Access your personal appointment schedule, treatment formulas, and bespoke sanctuary preferences.
+            Access your personal appointment bookings, stylist preferences, and profile details.
           </p>
         </div>
 
@@ -215,17 +215,17 @@ try {
           </div>
 
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-sm);">
-            <span>Sign In to Sanctuary</span>
+            <span>Sign In to Account</span>
             <span class="btn-icon" aria-hidden="true">&rarr;</span>
           </button>
         </form>
 
         <div style="text-align: center; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-charcoal-border);">
           <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin-bottom: 8px;">
-            First time visiting our digital atelier?
+            First time visiting Veda Salon?
           </p>
           <a href="register.php<?php echo $redirectTarget ? '?redirect=' . urlencode($redirectTarget) . '&reason=booking' : ''; ?>" style="color: var(--color-champagne-dark); font-weight: 600; font-size: 0.95rem; text-decoration: none;">
-            Create Your Atelier Account &rarr;
+            Create Your Account &rarr;
           </a>
         </div>
       </div>
@@ -272,7 +272,7 @@ try {
   <footer style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa. All rights reserved.
+        &copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa. All rights reserved.
       </p>
     </div>
   </footer>

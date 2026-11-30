@@ -53,7 +53,7 @@ try {
 
     $serviceData = null;
     $durationMinutes = 60;
-    $price = 85.00;
+    $price = 750.00;
 
     if ($serviceRow) {
         $serviceData = [
@@ -62,7 +62,7 @@ try {
             'name'             => $serviceRow['name'],
             'duration_minutes' => (int)$serviceRow['duration_minutes'],
             'price'            => (float)$serviceRow['price'],
-            'formatted_price'  => '$' . number_format((float)$serviceRow['price'], 2)
+            'formatted_price'  => '₹' . number_format((float)$serviceRow['price'], 2)
         ];
         $durationMinutes = (int)$serviceRow['duration_minutes'];
         $price           = (float)$serviceRow['price'];
@@ -84,7 +84,7 @@ try {
                 'name'             => $offerRow['title'],
                 'duration_minutes' => (int)$offerRow['estimated_duration_minutes'],
                 'price'            => (float)$offerRow['package_price'],
-                'formatted_price'  => '$' . number_format((float)$offerRow['package_price'], 2)
+                'formatted_price'  => '₹' . number_format((float)$offerRow['package_price'], 2)
             ];
             $durationMinutes = (int)$offerRow['estimated_duration_minutes'];
             $price           = (float)$offerRow['package_price'];
@@ -93,20 +93,20 @@ try {
             $serviceData = [
                 'id'               => 1,
                 'slug'             => 'haircut',
-                'name'             => 'Atelier Precision Haircut',
+                'name'             => 'Precision Haircut & Styling',
                 'duration_minutes' => 60,
-                'price'            => 85.00,
-                'formatted_price'  => '$85.00'
+                'price'            => 750.00,
+                'formatted_price'  => '₹750.00'
             ];
         }
     }
 
-    // 2. Resolve Specialist
+    // 2. Resolve Stylist
     $staffId = null;
     $staffData = [
         'id'        => null,
         'slug'      => 'any',
-        'full_name' => 'Any Available Master Specialist'
+        'full_name' => 'Any Available Stylist'
     ];
 
     if ($staffSlug !== 'any' && $staffSlug !== '' && $staffSlug !== '0') {

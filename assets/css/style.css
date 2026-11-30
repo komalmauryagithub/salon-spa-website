@@ -2579,10 +2579,107 @@ div[style*="overflow-x: auto"]::-webkit-scrollbar-thumb:hover {
   background-color: #9E7D3B;
 }
 
-/* Admin Mobile Header Actions Default (Desktop Hidden) */
-.admin-mobile-header-actions {
+/* Admin Mobile Header Actions & Drawer Footer Default (Desktop Hidden) */
+.admin-mobile-header-actions,
+.admin-drawer-footer {
   display: none;
 }
+
+/* Dashboard & Profile 2-column layout base rules */
+.dashboard-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--space-xl);
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.profile-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.6fr);
+  gap: var(--space-xl);
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.dashboard-layout-grid > div,
+.profile-layout-grid > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.dashboard-panel,
+.report-panel {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Management Modules & Controls Button Grid Global Rules */
+.management-modules-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.management-modules-grid .btn {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  line-height: 1.25 !important;
+  padding: 8px 6px !important;
+  font-size: 0.76rem !important;
+  letter-spacing: 0.03em !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.admin-controls-btn-group .btn {
+  white-space: normal !important;
+}
+
+/* Global Clickable Dashboard KPI Cards & Timelines */
+a.kpi-card,
+.kpi-card[href] {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.kpi-card:hover,
+.kpi-card[href]:hover {
+  border-color: var(--color-champagne);
+  box-shadow: 0 6px 18px rgba(197, 164, 109, 0.18);
+  transform: translateY(-2px);
+}
+
+a.activity-timeline-item {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+a.activity-timeline-item:hover {
+  background: var(--color-ivory);
+  transform: translateX(2px);
+}
+
+
+
 
 
 

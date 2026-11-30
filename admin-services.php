@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Services, Rituals & Curated Categories Administration
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Salon Services & Categories Administration
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -51,7 +51,7 @@ try {
 
                 // Validation
                 if (empty($name)) {
-                    $statusError = "Please specify a service ritual name.";
+                    $statusError = "Please specify a service name.";
                 } elseif ($categoryId <= 0) {
                     $statusError = "Please select a valid service category.";
                 } elseif ($duration < 15 || $duration > 480) {
@@ -115,7 +115,7 @@ try {
                 if ($serviceId <= 0) {
                     $statusError = "Invalid service target specified.";
                 } elseif (empty($name)) {
-                    $statusError = "Please specify a service ritual name.";
+                    $statusError = "Please specify a service name.";
                 } elseif ($categoryId <= 0) {
                     $statusError = "Please select a valid service category.";
                 } elseif ($duration < 15 || $duration > 480) {
@@ -307,7 +307,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services &amp; Rituals Menu — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Services &amp; Pricing Menu — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -316,18 +316,24 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
       border: 1px solid var(--color-charcoal-border);
       border-radius: var(--radius-xs);
       padding: var(--space-lg);
-      transition: border-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
     .kpi-card:hover {
       border-color: var(--color-champagne);
+      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.2);
+      transform: translateY(-2px);
     }
     .kpi-val {
       font-family: var(--font-serif);
@@ -445,12 +451,12 @@ try {
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Ritual Menu Catalog</span>
+          <span class="eyebrow eyebrow-no-line">Salon Services Menu</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
-            Services &amp; Treatment Offerings
+            Services &amp; Pricing Management
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Create, edit, and deactivate salon rituals. Historical bookings remain permanently linked.
+            Create, edit, and manage salon services, durations, and pricing in Indian Rupees (₹).
           </p>
         </div>
         <div style="display:flex; gap:8px;">
@@ -462,25 +468,25 @@ try {
       <!-- KPI METRICS -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-top:var(--space-xl);">
         
-        <div class="kpi-card">
-          <div class="kpi-label">Active Rituals</div>
+        <a href="admin-services.php" class="kpi-card" title="View Active Services">
+          <div class="kpi-label">Active Services</div>
           <div class="kpi-val" style="color:#1E5128;"><?php echo $activeCount; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Available for online booking</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Available for online booking &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-reports.php" class="kpi-card" title="View Service Revenue Analytics">
           <div class="kpi-label">Average Base Price</div>
           <div class="kpi-val" style="color:var(--color-champagne-dark);">
-            $<?php echo number_format($avgPrice, 2); ?>
+            ₹<?php echo number_format($avgPrice, 2); ?>
           </div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Across full treatment catalog</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Across full treatment catalog &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="#servicesTable" class="kpi-card" title="View Catalog Portfolio">
           <div class="kpi-label">Catalog Portfolio</div>
           <div class="kpi-val"><?php echo $totalServices; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Across <?php echo count($categories); ?> curated categories</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Across <?php echo count($categories); ?> curated categories &rarr;</div>
+        </a>
 
       </div>
 
@@ -542,7 +548,7 @@ try {
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Service / Ritual</th>
+                <th>Service Name</th>
                 <th>Category</th>
                 <th>Duration</th>
                 <th>Base Price</th>
@@ -580,7 +586,7 @@ try {
                   </td>
                   <td>
                     <strong style="color:var(--color-champagne-dark); font-size:0.95rem;">
-                      $<?php echo number_format((float)$srv['price'], 2); ?>
+                      ₹<?php echo number_format((float)$srv['price'], 2); ?>
                     </strong>
                   </td>
                   <td>
@@ -593,7 +599,7 @@ try {
                   </td>
                   <td>
                     <strong style="color:#1E5128;">
-                      $<?php echo number_format((float)$srv['total_revenue'], 2); ?>
+                      ₹<?php echo number_format((float)$srv['total_revenue'], 2); ?>
                     </strong>
                   </td>
                   <td>
@@ -641,7 +647,7 @@ try {
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
         <div>
           <span class="eyebrow eyebrow-no-line">Catalog Administration</span>
-          <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;">Create New Service Ritual</h3>
+          <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;">Create New Service</h3>
         </div>
         <button type="button" class="btn-close-modal" data-target="createServiceModal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
       </div>
@@ -729,7 +735,7 @@ try {
     <div class="modal-dialog">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Modify Ritual</span>
+          <span class="eyebrow eyebrow-no-line">Modify Service</span>
           <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;" id="editModalHeading">Edit Service</h3>
         </div>
         <button type="button" class="btn-close-modal" data-target="editServiceModal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
@@ -865,7 +871,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

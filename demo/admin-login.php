@@ -1,9 +1,9 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Demo Executive Admin Sign In Portal
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Demo Salon Admin Sign In Portal
  * 
- * Strict Brand Theme: Obsidian Charcoal #161413, Champagne Gold #D4AF37, Ivory #FAF7F2, White #FFFFFF
+ * Strict Brand Theme: Obsidian Charcoal #252321, Champagne Gold #C5A46D, Ivory #F5EFE6, White #FFFFFF
  */
 
 require_once __DIR__ . '/../includes/bootstrap.php';
@@ -45,7 +45,7 @@ $notice = $_GET['notice'] ?? null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Executive Admin Sign In (Demo Mode) — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Salon Admin Sign In (Demo Mode) — VEDA Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -64,7 +64,7 @@ $notice = $_GET['notice'] ?? null;
     <div class="container top-bar-inner">
       <div class="top-bar-left">
         <span class="top-bar-item">
-          <span style="color:var(--color-champagne-light);">👑 <strong>EXECUTIVE CONCIERGE DEMO</strong> &bull; Zero Live Database Required</span>
+          <span style="color:var(--color-champagne-light);">👑 <strong>SALON ADMIN DEMO</strong> &bull; Zero Live Database Required</span>
         </span>
       </div>
       <div class="top-bar-right">
@@ -78,13 +78,13 @@ $notice = $_GET['notice'] ?? null;
   <!-- MINIMAL HEADER -->
   <header class="site-header" style="position: relative; background: rgba(22,20,19,0.95); border-bottom: 1px solid var(--color-champagne-border);">
     <div class="container nav-container" style="justify-content: space-between;">
-      <a href="index.php" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title" style="color: var(--color-white);">L'ÉTOILE</span>
-        <span class="brand-subtitle" style="color: var(--color-champagne-light);">CONCIERGE MANAGEMENT &bull; DEMO</span>
+      <a href="index.php" class="brand" aria-label="VEDA Home">
+        <span class="brand-title" style="color: var(--color-white);">VEDA</span>
+        <span class="brand-subtitle" style="color: var(--color-champagne-light);">SALON MANAGEMENT &bull; DEMO</span>
       </a>
       <div style="display: flex; gap: var(--space-md); align-items: center;">
         <a href="login.php" class="nav-link" style="color: var(--color-ivory); font-size: 0.9rem;">&larr; Demo Client Login</a>
-        <a href="../admin-login.php" class="btn btn-outline btn-sm" style="color: var(--color-ivory); border-color: rgba(255,255,255,0.25);">Production Admin Login</a>
+        <a href="../admin-login.php" class="btn btn-outline btn-sm" style="color: var(--color-ivory); border-color: rgba(255,255,255,0.25);">Live Admin Login</a>
       </div>
     </div>
   </header>
@@ -112,10 +112,10 @@ $notice = $_GET['notice'] ?? null;
         <div style="text-align: center; margin-bottom: var(--space-xl);">
           <span class="eyebrow eyebrow-no-line" style="color: var(--color-champagne-light);">Management Console</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.1rem; color: var(--color-white); margin: 6px 0 10px;">
-            Demo Concierge <em>Sign In</em>
+            Demo Admin <em>Sign In</em>
           </h1>
           <p style="font-size: 0.92rem; color: rgba(245,239,230,0.7); margin: 0; line-height: 1.5;">
-            Access Madame Vivienne Laurent's demonstration dashboard, review salon metrics, and moderate client appointments.
+            Access the salon demonstration management dashboard, review revenue in INR (₹), and manage bookings.
           </p>
         </div>
 
@@ -152,7 +152,7 @@ $notice = $_GET['notice'] ?? null;
           </div>
 
           <button type="submit" class="btn btn-champagne btn-lg" style="width: 100%; margin-top: var(--space-sm);">
-            <span>Access Concierge Console</span>
+            <span>Access Salon Admin Console</span>
             <span class="btn-icon" aria-hidden="true">&rarr;</span>
           </button>
         </form>
@@ -196,7 +196,7 @@ $notice = $_GET['notice'] ?? null;
   <footer style="background-color: #0F0E0D; color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Demo Mode Admin Portal
+        &copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Demo Mode Admin Portal
       </p>
     </div>
   </footer>

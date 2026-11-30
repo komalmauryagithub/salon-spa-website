@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Core Appointment Scheduling Engine
  * 
  * Handles salon opening hours, stylist rosters, time-slot generation,
@@ -367,7 +367,7 @@ class Scheduler {
             return [
                 'can_cancel' => false,
                 'hours_left' => round($hoursUntil, 1),
-                'reason'     => "Online cancellation is permitted up to 24 hours prior to your ritual. Because your service is scheduled in less than 24 hours (" . round($hoursUntil) . " hrs), please contact our concierge desk directly at +1 (800) 555-0192."
+                'reason'     => "Online cancellation is permitted up to 24 hours prior to your ritual. Because your service is scheduled in less than 24 hours (" . round($hoursUntil) . " hrs), please contact our concierge desk directly at +91 98200 55192."
             ];
         }
 

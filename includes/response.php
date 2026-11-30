@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Response & Flash Messaging Utility
  * 
  * Standardizes API responses and redirects with structured JSON envelopes.

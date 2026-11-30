@@ -1,9 +1,9 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Isolated Demo Mode Concierge Gateway
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Isolated Demo Mode Gateway
  * 
- * Strict Brand Theme: Ivory #FAF7F2, Champagne #D4AF37, Charcoal #161413, White #FFFFFF
+ * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
 
 require_once __DIR__ . '/../includes/bootstrap.php';
@@ -33,7 +33,7 @@ $notice = $_GET['notice'] ?? null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo Mode Portal — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Demo Mode Portal — VEDA Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -74,7 +74,7 @@ $notice = $_GET['notice'] ?? null;
       letter-spacing: 0.08em;
     }
     .badge-champagne {
-      background: rgba(212,175,55,0.12);
+      background: rgba(197,164,109,0.15);
       color: var(--color-champagne-dark);
       border: 1px solid var(--color-champagne);
     }
@@ -105,7 +105,7 @@ $notice = $_GET['notice'] ?? null;
       </div>
       <div class="top-bar-right">
         <span class="top-bar-item">
-          <a href="../index.html" style="color:var(--color-champagne-light);">&larr; Return to Production Sanctuary</a>
+          <a href="../index.html" style="color:var(--color-champagne-light);">&larr; Return to Main Website</a>
         </span>
       </div>
     </div>
@@ -114,13 +114,13 @@ $notice = $_GET['notice'] ?? null;
   <!-- MINIMAL HEADER -->
   <header class="site-header" style="position: relative; border-bottom: 1px solid var(--color-charcoal-border);">
     <div class="container nav-container" style="justify-content: space-between;">
-      <a href="../index.html" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="../index.html" class="brand" aria-label="VEDA Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA &bull; DEMO</span>
       </a>
       <div style="display: flex; gap: var(--space-md); align-items: center;">
         <a href="book-appointment.php" class="btn btn-champagne btn-sm">
-          <span>Book Demo Ritual</span>
+          <span>Book Appointment</span>
           <span class="btn-icon">&rarr;</span>
         </a>
       </div>
@@ -141,13 +141,13 @@ $notice = $_GET['notice'] ?? null;
       <!-- Hero Header -->
       <div style="text-align: center; margin-bottom: var(--space-3xl);">
         <span class="demo-badge-pill badge-champagne" style="margin-bottom: var(--space-xs);">
-          ✦ Pure In-Memory Demonstration Architecture
+          ✦ Pure In-Memory Demonstration Mode
         </span>
         <h1 style="font-family: var(--font-serif); font-size: 2.6rem; color: var(--color-charcoal); margin: 8px 0 12px;">
-          Explore the Atelier <em>Demo Suite</em>
+          Explore the Salon <em>Demo Suite</em>
         </h1>
         <p style="color: var(--color-charcoal-muted); max-width: 680px; margin: 0 auto; font-size: 0.98rem; line-height: 1.6;">
-          Demonstrate client booking, VIP account management, and executive salon operations without touching or modifying the live MySQL database.
+          Test client booking, customer account management, and admin dashboard operations easily without modifying the live database.
         </p>
       </div>
 
@@ -159,13 +159,13 @@ $notice = $_GET['notice'] ?? null;
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
               <span class="demo-badge-pill badge-champagne">👤 Client Experience</span>
-              <span style="font-size: 0.75rem; color: var(--color-charcoal-muted);">VIP Patron Portal</span>
+              <span style="font-size: 0.75rem; color: var(--color-charcoal-muted);">Client Portal</span>
             </div>
             <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 8px; color: var(--color-charcoal);">
-              Customer Sanctuary
+              Customer Portal
             </h2>
             <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); line-height: 1.5; margin: 0;">
-              Experience the client booking journey, personal appointment itinerary, preference formulas, and self-service reservation cancellation.
+              Experience the booking journey, review appointment history, and test self-service booking cancellations.
             </p>
 
             <div class="creds-box">
@@ -187,8 +187,8 @@ $notice = $_GET['notice'] ?? null;
               <span class="btn-icon">&rarr;</span>
             </a>
             <div style="display: flex; gap: 8px;">
-              <a href="login.php" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center;">Manual Sign In</a>
-              <a href="book-appointment.php" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center;">Book Ritual</a>
+              <a href="login.php" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center;">Sign In</a>
+              <a href="book-appointment.php" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center;">Book Service</a>
             </div>
           </div>
         </div>
@@ -197,14 +197,14 @@ $notice = $_GET['notice'] ?? null;
         <div class="demo-gateway-card">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
-              <span class="demo-badge-pill badge-charcoal">👑 Concierge Management</span>
-              <span style="font-size: 0.75rem; color: var(--color-charcoal-muted);">Executive Console</span>
+              <span class="demo-badge-pill badge-charcoal">👑 Salon Management</span>
+              <span style="font-size: 0.75rem; color: var(--color-charcoal-muted);">Admin Console</span>
             </div>
             <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 8px; color: var(--color-charcoal);">
               Admin Dashboard
             </h2>
             <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); line-height: 1.5; margin: 0;">
-              Review real-time demonstration salon revenue, moderate appointment bookings (Confirm, Complete, Cancel), and inspect customer records.
+              Review salon revenue in Indian Rupees (₹), confirm, complete, or cancel demo bookings, and review client appointments.
             </p>
 
             <div class="creds-box">
@@ -225,7 +225,7 @@ $notice = $_GET['notice'] ?? null;
               <span>⚡ 1-Click Launch Admin Console</span>
               <span class="btn-icon">&rarr;</span>
             </a>
-            <a href="admin-login.php" class="btn btn-outline btn-sm" style="justify-content: center;">Manual Admin Sign In</a>
+            <a href="admin-login.php" class="btn btn-outline btn-sm" style="justify-content: center;">Admin Sign In</a>
           </div>
         </div>
 
@@ -235,10 +235,10 @@ $notice = $_GET['notice'] ?? null;
       <div style="background: var(--color-white); border: 1px solid var(--color-charcoal-border); border-radius: var(--radius-xs); padding: var(--space-xl); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
         <div>
           <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 4px; color: var(--color-charcoal);">
-            Zero Risk to Production Backend
+            Pure Demonstration Environment
           </h3>
           <p style="font-size: 0.86rem; color: var(--color-charcoal-muted); margin: 0; line-height: 1.4;">
-            All demo interactions use isolated PHP Session storage. Production MySQL tables and schemas remain 100% untouched.
+            All demo interactions use isolated PHP session storage. Live database records remain safe and untouched.
           </p>
         </div>
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -258,7 +258,7 @@ $notice = $_GET['notice'] ?? null;
   <footer style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Isolated Demonstration Mode (<code>DEMO_MODE=true</code>)
+        &copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Demonstration Mode
       </p>
     </div>
   </footer>

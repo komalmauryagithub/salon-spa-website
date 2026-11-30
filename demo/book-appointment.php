@@ -1,9 +1,9 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Interactive Demo Appointment Booking Wizard
  * 
- * Strict Brand Theme: Ivory #FAF7F2, Champagne #D4AF37, Charcoal #161413, White #FFFFFF
+ * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
 
 require_once __DIR__ . '/../includes/bootstrap.php';
@@ -18,7 +18,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reserve Ritual (Demo Mode) — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Book Appointment (Demo Mode) — VEDA Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -46,7 +46,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
             <span>Signed in as <strong><?php echo htmlspecialchars($customer['first_name'] . ' ' . $customer['last_name'], ENT_QUOTES, 'UTF-8'); ?></strong></span>
           </span>
           <span class="top-bar-item">
-            <a href="customer-profile.php" style="color:var(--color-champagne-light); font-weight:600;">My Itinerary</a>
+            <a href="customer-profile.php" style="color:var(--color-champagne-light); font-weight:600;">My Account</a>
           </span>
         <?php else: ?>
           <span class="top-bar-item">
@@ -62,14 +62,14 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
   <!-- SITE HEADER -->
   <header class="site-header" role="banner">
     <div class="container nav-container">
-      <a href="index.php" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="index.php" class="brand" aria-label="VEDA Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA &bull; DEMO</span>
       </a>
 
       <nav class="nav-links" id="primary-navigation" aria-label="Main Navigation">
         <a href="index.php" class="nav-link">Demo Hub</a>
-        <a href="book-appointment.php" class="nav-link active">Book Ritual</a>
+        <a href="book-appointment.php" class="nav-link active">Book Appointment</a>
         <a href="customer-profile.php" class="nav-link">Customer Profile</a>
         <a href="admin-dashboard.php" class="nav-link">Admin Console</a>
       </nav>
@@ -86,15 +86,15 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
       <div class="container text-center">
         <span class="eyebrow">Interactive Reservation Demonstration</span>
         <h1 class="page-title" style="margin-bottom: 6px;">
-          Curate Your Salon <em>Ritual</em>
+          Book Your Salon <em>Appointment</em>
         </h1>
         <p class="hero-lead" style="max-width: 640px; margin: 0 auto 12px; font-size: 0.95rem;">
-          Test the four-step salon booking journey. Reservations are stored in isolated demo memory and immediately appear in both the Customer and Admin dashboards.
+          Test the four-step salon booking journey. Appointments are stored in isolated demo memory and immediately appear in both the Customer and Admin dashboards.
         </p>
         <div class="luxury-badge-row">
           <span class="luxury-pill">✦ In-Memory Session Storage</span>
           <span class="luxury-pill">✦ Instant Slot Locking</span>
-          <span class="luxury-pill">✦ Zero Live Database Risk</span>
+          <span class="luxury-pill">✦ Indian Rupee (₹) Pricing</span>
         </div>
       </div>
     </section>
@@ -108,11 +108,11 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
           <nav class="booking-steps-bar" aria-label="Booking Progress">
             <button type="button" class="step-indicator active" data-step="1">
               <span class="step-circle">1</span>
-              <span class="step-name">1. Ritual</span>
+              <span class="step-name">1. Service</span>
             </button>
             <button type="button" class="step-indicator" data-step="2">
               <span class="step-circle">2</span>
-              <span class="step-name">2. Specialist</span>
+              <span class="step-name">2. Stylist</span>
             </button>
             <button type="button" class="step-indicator" data-step="3">
               <span class="step-circle">3</span>
@@ -135,108 +135,108 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
                 <div class="booking-step-panel" data-step="1">
                   <div style="margin-bottom: var(--space-lg);">
                     <span class="eyebrow eyebrow-no-line">Step 1 of 4</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Choose Your Ritual</h3>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Choose Your Service</h3>
                     <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin: 0;">
-                      Select a treatment to demonstrate pricing and duration calculations.
+                      Select a service to demonstrate pricing and duration calculations in Indian Rupees.
                     </p>
                   </div>
 
                   <div class="service-select-grid">
-                    <div class="service-select-card selected" data-service-id="haircut" data-service-name="Artisanal Precision Haircut" data-service-price="$85.00" data-service-duration="60 mins">
+                    <div class="service-select-card selected" data-service-id="haircut" data-service-name="Precision Haircut & Blow-Dry" data-service-price="₹1,200.00" data-service-duration="60 mins">
                       <input type="radio" name="service_choice" value="haircut" checked>
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Precision Haircut</h4>
-                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">$85</strong>
+                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Precision Haircut &amp; Blow-Dry</h4>
+                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">₹1,200</strong>
                       </div>
-                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">60 mins &bull; Unisex haircut, botanical wash &amp; blow-dry.</p>
+                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">60 mins &bull; Unisex haircut, botanical wash &amp; blow-dry styling.</p>
                     </div>
 
-                    <div class="service-select-card" data-service-id="balayage" data-service-name="Couture French Balayage" data-service-price="$195.00" data-service-duration="150 mins">
+                    <div class="service-select-card" data-service-id="balayage" data-service-name="Couture Balayage & Highlights" data-service-price="₹4,500.00" data-service-duration="150 mins">
                       <input type="radio" name="service_choice" value="balayage">
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Couture Balayage</h4>
-                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">$195</strong>
+                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Couture Balayage &amp; Highlights</h4>
+                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">₹4,500</strong>
                       </div>
-                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">150 mins &bull; Hand-painted blonde dimension &amp; gloss.</p>
+                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">150 mins &bull; Hand-painted blonde dimension &amp; gloss toning.</p>
                     </div>
 
-                    <div class="service-select-card" data-service-id="hair-spa" data-service-name="Japanese Head Spa &amp; Scalp Cure" data-service-price="$120.00" data-service-duration="75 mins">
+                    <div class="service-select-card" data-service-id="hair-spa" data-service-name="Japanese Head Spa & Scalp Therapy" data-service-price="₹2,200.00" data-service-duration="75 mins">
                       <input type="radio" name="service_choice" value="hair-spa">
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Japanese Head Spa</h4>
-                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">$120</strong>
+                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Japanese Head Spa &amp; Scalp Therapy</h4>
+                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">₹2,200</strong>
                       </div>
-                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">75 mins &bull; Ultrasonic micro-mist waterfall &amp; scalp cure.</p>
+                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">75 mins &bull; Ultrasonic micro-mist waterfall &amp; herbal scalp therapy.</p>
                     </div>
 
-                    <div class="service-select-card" data-service-id="facial" data-service-name="Cellular Rejuvenation Facial" data-service-price="$140.00" data-service-duration="75 mins">
+                    <div class="service-select-card" data-service-id="facial" data-service-name="Radiant Glow Cellular Facial" data-service-price="₹2,500.00" data-service-duration="60 mins">
                       <input type="radio" name="service_choice" value="facial">
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Cellular Facial</h4>
-                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">$140</strong>
+                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Radiant Glow Facial</h4>
+                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">₹2,500</strong>
                       </div>
-                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">75 mins &bull; Peptide infusion and micro-current lifting.</p>
+                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">60 mins &bull; Deep skin hydration, peptide infusion and glow massage.</p>
                     </div>
 
-                    <div class="service-select-card" data-service-id="executive-package" data-service-name="The Executive Revival Package" data-service-price="$135.00" data-service-duration="90 mins">
+                    <div class="service-select-card" data-service-id="executive-package" data-service-name="The Executive Revival Package" data-service-price="₹2,500.00" data-service-duration="90 mins">
                       <input type="radio" name="service_choice" value="executive-package">
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">The Executive Revival Package</h4>
-                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">$135</strong>
+                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Executive Revival Package</h4>
+                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">₹2,500</strong>
                       </div>
-                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">90 mins &bull; Scissor haircut, hot towel scalp wrap &amp; razor shave.</p>
+                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">90 mins &bull; Haircut, hot towel scalp wrap &amp; beard grooming.</p>
                     </div>
 
-                    <div class="service-select-card" data-service-id="occasion-package" data-service-name="The Occasion Suite Package" data-service-price="$295.00" data-service-duration="180 mins">
+                    <div class="service-select-card" data-service-id="occasion-package" data-service-name="The Occasion Suite Package" data-service-price="₹6,800.00" data-service-duration="180 mins">
                       <input type="radio" name="service_choice" value="occasion-package">
                       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
-                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">The Occasion Suite Package</h4>
-                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">$295</strong>
+                        <h4 style="font-family: var(--font-serif); font-size: 1.15rem; margin:0;">Bridal &amp; Occasion Suite</h4>
+                        <strong style="color:var(--color-champagne-dark); font-size: 1.1rem;">₹6,800</strong>
                       </div>
-                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">180 mins &bull; Gala up-style, primer glow facial &amp; manicure.</p>
+                      <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin:0;">180 mins &bull; Party styling, primer glow facial &amp; manicure.</p>
                     </div>
                   </div>
                 </div>
 
-                <!-- STEP 2: SPECIALIST -->
+                <!-- STEP 2: STYLIST -->
                 <div class="booking-step-panel" data-step="2" style="display:none;">
                   <div style="margin-bottom: var(--space-lg);">
                     <span class="eyebrow eyebrow-no-line">Step 2 of 4</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Select Preferred Specialist</h3>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Select Preferred Stylist</h3>
                     <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin: 0;">
-                      Match with a dedicated creative director or allow any available master specialist.
+                      Choose a senior salon professional or select any available stylist.
                     </p>
                   </div>
 
                   <div class="stylist-select-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-md);">
-                    <div class="stylist-select-card selected" data-stylist-id="any" data-stylist-name="Any Available Master Specialist" style="border:1px solid var(--color-champagne); padding:16px; border-radius:var(--radius-xs); cursor:pointer; background:rgba(212,175,55,0.06);">
+                    <div class="stylist-select-card selected" data-stylist-id="any" data-stylist-name="Any Available Stylist" style="border:1px solid var(--color-champagne); padding:16px; border-radius:var(--radius-xs); cursor:pointer; background:rgba(212,175,55,0.06);">
                       <input type="radio" name="stylist_choice" value="any" checked>
-                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Any Available Master</h4>
-                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Next available salon director.</p>
+                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Any Available Stylist</h4>
+                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Next available senior stylist.</p>
                     </div>
 
-                    <div class="stylist-select-card" data-stylist-id="clara" data-stylist-name="Clara Valmont" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
-                      <input type="radio" name="stylist_choice" value="clara">
-                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Clara Valmont</h4>
-                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Master Colorist &amp; Spa Director</p>
+                    <div class="stylist-select-card" data-stylist-id="pooja" data-stylist-name="Pooja Sharma" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
+                      <input type="radio" name="stylist_choice" value="pooja">
+                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Pooja Sharma</h4>
+                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Founder &amp; Creative Director</p>
                     </div>
 
-                    <div class="stylist-select-card" data-stylist-id="julian" data-stylist-name="Julian Moreau" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
-                      <input type="radio" name="stylist_choice" value="julian">
-                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Julian Moreau</h4>
-                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Creative Director of Balayage</p>
+                    <div class="stylist-select-card" data-stylist-id="rahul" data-stylist-name="Rahul Verma" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
+                      <input type="radio" name="stylist_choice" value="rahul">
+                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Rahul Verma</h4>
+                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Lead Colorist &amp; Balayage Specialist</p>
                     </div>
 
-                    <div class="stylist-select-card" data-stylist-id="elena" data-stylist-name="Elena Rostova" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
-                      <input type="radio" name="stylist_choice" value="elena">
-                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Elena Rostova</h4>
-                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Head of Aesthetics &amp; Wellness</p>
+                    <div class="stylist-select-card" data-stylist-id="vikram" data-stylist-name="Vikram Singh" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
+                      <input type="radio" name="stylist_choice" value="vikram">
+                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Vikram Singh</h4>
+                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Master Barber &amp; Grooming Lead</p>
                     </div>
 
-                    <div class="stylist-select-card" data-stylist-id="marcus" data-stylist-name="Marcus Sterling" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
-                      <input type="radio" name="stylist_choice" value="marcus">
-                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Marcus Sterling</h4>
-                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Master Barber Director</p>
+                    <div class="stylist-select-card" data-stylist-id="ananya" data-stylist-name="Ananya Patel" style="border:1px solid var(--color-charcoal-border); padding:16px; border-radius:var(--radius-xs); cursor:pointer;">
+                      <input type="radio" name="stylist_choice" value="ananya">
+                      <h4 style="font-family:var(--font-serif); margin:4px 0 2px;">Ananya Patel</h4>
+                      <p style="font-size:0.8rem; color:var(--color-charcoal-muted); margin:0;">Spa &amp; Wellness Director</p>
                     </div>
                   </div>
                 </div>
@@ -245,41 +245,27 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
                 <div class="booking-step-panel" data-step="3" style="display:none;">
                   <div style="margin-bottom: var(--space-lg);">
                     <span class="eyebrow eyebrow-no-line">Step 3 of 4</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Choose Date &amp; Sanctuary Time</h3>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Choose Date &amp; Time</h3>
                     <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin: 0;">
-                      Available demonstration sessions are dynamically rendered for your selected date.
+                      Available appointment slots are dynamically generated for your selected date.
                     </p>
                   </div>
 
-                  <div class="form-group">
-                    <label for="demo-date" class="form-label">Preferred Date <span class="req">*</span></label>
-                    <input type="date" id="demo-date" class="form-control" value="<?php echo date('Y-m-d', strtotime('+3 days')); ?>" required>
+                  <div style="margin-bottom: var(--space-lg);">
+                    <label for="demo-date" class="form-label">Appointment Date <span class="req">*</span></label>
+                    <input type="date" id="demo-date" class="form-control" value="<?php echo date('Y-m-d', strtotime('+2 days')); ?>" min="<?php echo date('Y-m-d'); ?>" max="<?php echo date('Y-m-d', strtotime('+60 days')); ?>">
                   </div>
 
-                  <div style="margin-top: var(--space-lg);">
-                    <label class="form-label">Available Sessions <span class="req">*</span></label>
-                    
-                    <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-champagne-dark); margin: 8px 0 4px;">Morning Sessions</p>
-                    <div class="time-slots-grid" style="margin-bottom: var(--space-md);">
-                      <button type="button" class="time-slot-btn" data-time="09:30 AM">09:30 AM</button>
-                      <button type="button" class="time-slot-btn" data-time="10:30 AM">10:30 AM</button>
+                  <div>
+                    <label class="form-label">Select Preferred Time Slot <span class="req">*</span></label>
+                    <div class="time-slots-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;">
+                      <button type="button" class="time-slot-btn" data-time="10:00 AM">10:00 AM</button>
                       <button type="button" class="time-slot-btn" data-time="11:30 AM">11:30 AM</button>
-                      <button type="button" class="time-slot-btn unavailable" disabled title="Slot booked in demo schedule">12:00 PM</button>
-                    </div>
-
-                    <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-champagne-dark); margin: 8px 0 4px;">Afternoon Sessions</p>
-                    <div class="time-slots-grid" style="margin-bottom: var(--space-md);">
                       <button type="button" class="time-slot-btn selected" data-time="01:30 PM">01:30 PM</button>
-                      <button type="button" class="time-slot-btn" data-time="02:30 PM">02:30 PM</button>
-                      <button type="button" class="time-slot-btn" data-time="03:30 PM">03:30 PM</button>
+                      <button type="button" class="time-slot-btn" data-time="03:00 PM">03:00 PM</button>
                       <button type="button" class="time-slot-btn" data-time="04:30 PM">04:30 PM</button>
-                    </div>
-
-                    <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-champagne-dark); margin: 8px 0 4px;">Evening Twilight Sessions</p>
-                    <div class="time-slots-grid">
-                      <button type="button" class="time-slot-btn" data-time="05:30 PM">05:30 PM</button>
-                      <button type="button" class="time-slot-btn" data-time="06:30 PM">06:30 PM</button>
-                      <button type="button" class="time-slot-btn" data-time="07:00 PM">07:00 PM</button>
+                      <button type="button" class="time-slot-btn" data-time="06:00 PM">06:00 PM</button>
+                      <button type="button" class="time-slot-btn" data-time="07:30 PM">07:30 PM</button>
                     </div>
                   </div>
                 </div>
@@ -288,63 +274,44 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
                 <div class="booking-step-panel" data-step="4" style="display:none;">
                   <div style="margin-bottom: var(--space-lg);">
                     <span class="eyebrow eyebrow-no-line">Step 4 of 4</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Client Details &amp; Customization</h3>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 4px;">Client Details &amp; Notes</h3>
                     <p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin: 0;">
-                      Personalize your appointment consultation formulas.
+                      Confirm contact details for booking confirmation and reminders.
                     </p>
                   </div>
 
                   <?php if ($isLoggedInCustomer): ?>
-                    <div style="background: rgba(212,175,55,0.08); border: 1px solid var(--color-champagne); border-radius: var(--radius-xs); padding: 12px 18px; margin-bottom: var(--space-lg); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                      <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="color: #2D6A4F; font-size: 1.15rem; font-weight: bold;">✓</span>
-                        <span style="font-size: 0.9rem; color: var(--color-charcoal);">Signed in as <strong><?php echo htmlspecialchars($customer['first_name'] . ' ' . $customer['last_name'], ENT_QUOTES, 'UTF-8'); ?></strong> (<?php echo htmlspecialchars($customer['email'], ENT_QUOTES, 'UTF-8'); ?>)</span>
-                      </div>
-                      <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-champagne-dark); font-weight: 700;">✦ Verified Demo Profile</span>
+                    <div style="background-color: var(--color-ivory); border-left: 3px solid var(--color-champagne); padding: 12px 14px; margin-bottom: var(--space-lg); border-radius: 2px;">
+                      <span style="font-size: 0.9rem; color: var(--color-charcoal);">Signed in as <strong><?php echo htmlspecialchars($customer['first_name'] . ' ' . $customer['last_name'], ENT_QUOTES, 'UTF-8'); ?></strong></span>
                     </div>
                   <?php endif; ?>
 
                   <div class="form-row">
                     <div class="form-group">
                       <label for="demo-name" class="form-label">Full Name <span class="req">*</span></label>
-                      <input type="text" id="demo-name" class="form-control" value="<?php echo $isLoggedInCustomer ? htmlspecialchars($customer['first_name'] . ' ' . $customer['last_name'], ENT_QUOTES, 'UTF-8') : 'Adrienne Laurent'; ?>" required>
+                      <input type="text" id="demo-name" class="form-control" value="<?php echo $isLoggedInCustomer ? htmlspecialchars($customer['first_name'] . ' ' . $customer['last_name']) : 'Priya Sharma'; ?>" required>
                     </div>
 
                     <div class="form-group">
                       <label for="demo-phone" class="form-label">Phone Number <span class="req">*</span></label>
-                      <input type="tel" id="demo-phone" class="form-control" value="<?php echo $isLoggedInCustomer ? htmlspecialchars($customer['phone'], ENT_QUOTES, 'UTF-8') : '+1 (555) 234-5678'; ?>" required>
+                      <input type="tel" id="demo-phone" class="form-control" value="<?php echo $isLoggedInCustomer ? htmlspecialchars($customer['phone']) : '+91 98200 55192'; ?>" required>
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label for="demo-email" class="form-label">Email Address <span class="req">*</span></label>
-                    <input type="email" id="demo-email" class="form-control" value="<?php echo $isLoggedInCustomer ? htmlspecialchars($customer['email'], ENT_QUOTES, 'UTF-8') : DEMO_CUSTOMER_EMAIL; ?>" required>
+                    <input type="email" id="demo-email" class="form-control" value="<?php echo $isLoggedInCustomer ? htmlspecialchars($customer['email']) : 'priya.sharma@example.com'; ?>" required>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label">Gender Aesthetic Preference</label>
-                    <div style="display:flex; gap: var(--space-md); flex-wrap:wrap; font-size: 0.88rem;">
-                      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                        <input type="radio" name="demo_gender" value="Unisex / Flexible" checked> Unisex / Flexible
-                      </label>
-                      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                        <input type="radio" name="demo_gender" value="Women's Styling Focus"> Women's Styling Focus
-                      </label>
-                      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                        <input type="radio" name="demo_gender" value="Men's Barbering Focus"> Men's Barbering Focus
-                      </label>
-                    </div>
+                    <label for="demo-notes" class="form-label">Styling Notes &amp; Product Preferences</label>
+                    <textarea id="demo-notes" class="form-control" placeholder="Mention hair length, color history, allergies, or styling goals..."></textarea>
                   </div>
 
                   <div class="form-group">
-                    <label for="demo-notes" class="form-label">Notes or Silent Appointment Request</label>
-                    <textarea id="demo-notes" class="form-control" placeholder="Mention product sensitivities, quiet consultation request..."><?php echo $isLoggedInCustomer ? htmlspecialchars($customer['allergies_notes'] ?? '', ENT_QUOTES, 'UTF-8') : 'Silent appointment requested. Organic botanical washes.'; ?></textarea>
-                  </div>
-
-                  <div class="form-group">
-                    <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem;">
-                      <input type="checkbox" id="demo-silent" checked> 
-                      <span>Request Silent Appointment (Tranquil, quiet service)</span>
+                    <label class="custom-checkbox">
+                      <input type="checkbox" id="demo-silent">
+                      <span>Request Silent Appointment (Relax in quiet with minimal conversation)</span>
                     </label>
                   </div>
                 </div>
@@ -361,7 +328,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
                       <span class="btn-icon">&rarr;</span>
                     </button>
                     <button type="submit" class="btn btn-champagne" id="demo-submit-btn" style="display:none;">
-                      <span>Confirm Demo Reservation</span>
+                      <span>Confirm Appointment</span>
                       <span class="btn-icon">&rarr;</span>
                     </button>
                   </div>
@@ -372,12 +339,12 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
 
             <!-- Live Summary Sidebar -->
             <aside class="booking-summary-sidebar" style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-2xl); border-radius: var(--radius-xs); position: sticky; top: 100px;">
-              <span class="eyebrow" style="color:var(--color-champagne-light); margin-bottom:2px;">Live Reservation Card</span>
-              <h3>Your Atelier Itinerary</h3>
+              <span class="eyebrow" style="color:var(--color-champagne-light); margin-bottom:2px;">Booking Summary</span>
+              <h3>Your Appointment Details</h3>
 
               <div class="summary-row">
-                <span class="label">Ritual:</span>
-                <span class="val" id="sum-service-name">Artisanal Precision Haircut</span>
+                <span class="label">Service:</span>
+                <span class="val" id="sum-service-name">Precision Haircut &amp; Blow-Dry</span>
               </div>
 
               <div class="summary-row">
@@ -386,13 +353,13 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
               </div>
 
               <div class="summary-row">
-                <span class="label">Specialist:</span>
-                <span class="val" id="sum-stylist-name">Any Available Master Specialist</span>
+                <span class="label">Stylist:</span>
+                <span class="val" id="sum-stylist-name">Any Available Stylist</span>
               </div>
 
               <div class="summary-row">
                 <span class="label">Date:</span>
-                <span class="val" id="sum-date"><?php echo date('Y-m-d', strtotime('+3 days')); ?></span>
+                <span class="val" id="sum-date"><?php echo date('Y-m-d', strtotime('+2 days')); ?></span>
               </div>
 
               <div class="summary-row">
@@ -401,13 +368,13 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
               </div>
 
               <div class="summary-total">
-                <span class="total-label">Total Fee:</span>
-                <span class="total-price" id="sum-price">$85.00</span>
+                <span class="total-label">Total Amount:</span>
+                <span class="total-price" id="sum-price">₹1,200.00</span>
               </div>
 
               <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px dashed rgba(197, 164, 109, 0.25); font-size: 0.76rem; color: rgba(245, 239, 230, 0.78); line-height: 1.5;">
                 <span style="color:var(--color-champagne-light); font-weight:600;">✦ Demo Storage:</span><br>
-                This reservation will be saved into your active PHP session. You can review and cancel it inside the Customer Profile or Admin Console.
+                This reservation will be saved into your active PHP session. You can review and manage it inside the Customer Profile or Admin Console.
               </div>
             </aside>
 
@@ -423,24 +390,24 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
       <div style="font-size:2.6rem; margin-bottom:8px;">✨</div>
       <span class="luxury-pill" style="margin-bottom:8px;">✦ Demo Reservation Confirmed</span>
       <h3 style="font-family:var(--font-serif); font-size:1.75rem; color:var(--color-charcoal); margin:8px 0 6px;" id="modal-ref-title">
-        Ref: DEMO-2026-XXXXX
+        Ref: VEDA-2026-XXXXX
       </h3>
       <p style="color:var(--color-charcoal-muted); font-size:0.9rem; line-height:1.5; margin:0 0 20px 0;">
-        Your appointment has been registered in demo session memory! You can inspect this booking immediately in the Customer Sanctuary or Admin Management Console.
+        Your appointment has been registered! You can view this booking in your Customer Profile or Admin Management Console.
       </p>
 
       <div style="background:var(--color-ivory); border-radius:var(--radius-xs); padding:14px; margin-bottom:20px; font-size:0.86rem; text-align:left; color:var(--color-charcoal);">
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span>Ritual:</span> <strong id="modal-service">Artisanal Precision Haircut</strong>
+          <span>Service:</span> <strong id="modal-service">Precision Haircut &amp; Blow-Dry</strong>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
           <span>Schedule:</span> <strong id="modal-schedule">Date at Time</strong>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span>Specialist:</span> <strong id="modal-specialist">Clara Valmont</strong>
+          <span>Stylist:</span> <strong id="modal-specialist">Pooja Sharma</strong>
         </div>
         <div style="display:flex; justify-content:space-between;">
-          <span>Fee:</span> <strong id="modal-fee" style="color:var(--color-champagne-dark); font-size:1.05rem;">$85.00</strong>
+          <span>Fee:</span> <strong id="modal-fee" style="color:var(--color-champagne-dark); font-size:1.05rem;">₹1,200.00</strong>
         </div>
       </div>
 
@@ -454,7 +421,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
           <span class="btn-icon">&rarr;</span>
         </a>
         <button type="button" onclick="closeDemoModal()" class="btn btn-outline" style="justify-content:center; width:100%;">
-          Book Another Demo Ritual
+          Book Another Appointment
         </button>
       </div>
     </div>
@@ -464,12 +431,12 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
     // Demo Booking State
     const state = {
       serviceId: 'haircut',
-      serviceName: 'Artisanal Precision Haircut',
-      servicePrice: '$85.00',
+      serviceName: 'Precision Haircut & Blow-Dry',
+      servicePrice: '₹1,200.00',
       serviceDuration: '60 mins',
       stylistId: 'any',
-      stylistName: 'Any Available Master Specialist',
-      date: '<?php echo date('Y-m-d', strtotime('+3 days')); ?>',
+      stylistName: 'Any Available Stylist',
+      date: '<?php echo date('Y-m-d', strtotime('+2 days')); ?>',
       time: '01:30 PM'
     };
 
@@ -580,7 +547,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
       }
 
       btnSubmit.disabled = true;
-      btnSubmit.innerHTML = '<span>Saving Demo Reservation...</span>';
+      btnSubmit.innerHTML = '<span>Saving Appointment...</span>';
 
       fetch('api/book.php', {
         method: 'POST',
@@ -600,7 +567,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
       .then(r => r.json())
       .then(res => {
         btnSubmit.disabled = false;
-        btnSubmit.innerHTML = '<span>Confirm Demo Reservation</span><span class="btn-icon">&rarr;</span>';
+        btnSubmit.innerHTML = '<span>Confirm Appointment</span><span class="btn-icon">&rarr;</span>';
 
         if (res.success) {
           document.getElementById('modal-ref-title').textContent = 'Ref: ' + res.booking_reference;
@@ -615,8 +582,8 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
       })
       .catch(() => {
         btnSubmit.disabled = false;
-        btnSubmit.innerHTML = '<span>Confirm Demo Reservation</span><span class="btn-icon">&rarr;</span>';
-        alert('Demo reservation registered in session.');
+        btnSubmit.innerHTML = '<span>Confirm Appointment</span><span class="btn-icon">&rarr;</span>';
+        alert('Appointment registered in demo session.');
       });
     });
 
@@ -630,7 +597,7 @@ $customer = $isLoggedInCustomer ? DemoAuth::customer() : null;
   <footer style="background-color: var(--color-charcoal); color: var(--color-ivory); padding: var(--space-lg) 0; font-size: 0.85rem; text-align: center; border-top: 1px solid var(--color-champagne-border);">
     <div class="container">
       <p style="margin: 0; color: rgba(245,239,230,0.7);">
-        &copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Isolated Demonstration Mode
+        &copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Demonstration Mode
       </p>
     </div>
   </footer>

@@ -87,7 +87,7 @@ try {
         'formatted_time'      => $formattedTime,
         'duration_minutes'    => (int)$appointment['duration_minutes'],
         'total_price'         => (float)$appointment['total_price'],
-        'formatted_price'     => '$' . number_format((float)$appointment['total_price'], 2),
+        'formatted_price'     => '₹' . number_format((float)$appointment['total_price'], 2),
         'silent_appointment'  => (bool)$appointment['silent_appointment'],
         'notes'               => $appointment['notes'],
         'cancellation_reason' => $appointment['cancellation_reason'],

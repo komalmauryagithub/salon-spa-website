@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Session Authentication, Authorization & Customer Portal Engine
  * 
  * Provides safe session guards, rate-limited login, BCrypt password hashing,
@@ -671,7 +671,7 @@ class Auth {
                     a.notes,
                     a.cancellation_reason,
                     a.created_at,
-                    COALESCE(s.name, o.title, 'Bespoke Atelier Treatment') AS service_name,
+                    COALESCE(s.name, o.title, 'Salon Service') AS service_name,
                     s.slug AS service_slug,
                     st.full_name AS specialist_name,
                     st.role_title AS specialist_role
@@ -691,34 +691,34 @@ class Auth {
                 return [
                     [
                         'id'                 => 1001,
-                        'booking_reference'  => 'LETOILE-2026-8A4F1',
+                        'booking_reference'  => 'VEDA-2026-A101',
                         'appointment_date'   => date('Y-m-d', strtotime('+3 days')),
                         'appointment_time'   => '14:30:00',
                         'duration_minutes'   => 75,
-                        'total_price'        => 120.00,
+                        'total_price'        => 2200.00,
                         'status'             => 'confirmed',
                         'silent_appointment' => 1,
-                        'notes'              => 'Silent appointment requested. Organic lavender steam cure.',
-                        'service_name'       => 'Japanese Head Spa & Scalp Cure',
+                        'notes'              => 'Silent appointment requested. Herbal scalp therapy.',
+                        'service_name'       => 'Japanese Ultrasonic Head Spa',
                         'service_slug'       => 'hair-spa',
-                        'specialist_name'    => 'Clara Valmont',
-                        'specialist_role'    => 'Master Colorist & Spa Director',
+                        'specialist_name'    => 'Ananya Patel',
+                        'specialist_role'    => 'Spa & Wellness Director',
                         'created_at'         => date('Y-m-d H:i:s', strtotime('-1 day'))
                     ],
                     [
                         'id'                 => 1002,
-                        'booking_reference'  => 'LETOILE-2026-3D9E2',
+                        'booking_reference'  => 'VEDA-2026-A102',
                         'appointment_date'   => date('Y-m-d', strtotime('-14 days')),
                         'appointment_time'   => '11:00:00',
                         'duration_minutes'   => 150,
-                        'total_price'        => 195.00,
+                        'total_price'        => 4500.00,
                         'status'             => 'completed',
                         'silent_appointment' => 0,
-                        'notes'              => 'Couture sun-kissed honey balayage with gloss finish.',
-                        'service_name'       => 'Couture French Balayage',
+                        'notes'              => 'Warm caramel balayage with gloss finish.',
+                        'service_name'       => 'Couture Balayage & Highlights',
                         'service_slug'       => 'balayage',
-                        'specialist_name'    => 'Julian Moreau',
-                        'specialist_role'    => 'Creative Director of Balayage',
+                        'specialist_name'    => 'Rahul Verma',
+                        'specialist_role'    => 'Lead Colourist & Balayage Director',
                         'created_at'         => date('Y-m-d H:i:s', strtotime('-15 days'))
                     ]
                 ];
@@ -733,34 +733,34 @@ class Auth {
             return [
                 [
                     'id'                 => 1001,
-                    'booking_reference'  => 'LETOILE-2026-8A4F1',
+                    'booking_reference'  => 'VEDA-2026-A101',
                     'appointment_date'   => date('Y-m-d', strtotime('+3 days')),
                     'appointment_time'   => '14:30:00',
                     'duration_minutes'   => 75,
-                    'total_price'        => 120.00,
+                    'total_price'        => 2200.00,
                     'status'             => 'confirmed',
                     'silent_appointment' => 1,
-                    'notes'              => 'Silent appointment requested. Organic lavender steam cure.',
-                    'service_name'       => 'Japanese Head Spa & Scalp Cure',
+                    'notes'              => 'Silent appointment requested. Herbal scalp therapy.',
+                    'service_name'       => 'Japanese Ultrasonic Head Spa',
                     'service_slug'       => 'hair-spa',
-                    'specialist_name'    => 'Clara Valmont',
-                    'specialist_role'    => 'Master Colorist & Spa Director',
+                    'specialist_name'    => 'Ananya Patel',
+                    'specialist_role'    => 'Spa & Wellness Expert',
                     'created_at'         => date('Y-m-d H:i:s', strtotime('-1 day'))
                 ],
                 [
                     'id'                 => 1002,
-                    'booking_reference'  => 'LETOILE-2026-3D9E2',
+                    'booking_reference'  => 'VEDA-2026-A102',
                     'appointment_date'   => date('Y-m-d', strtotime('-14 days')),
                     'appointment_time'   => '11:00:00',
-                    'duration_minutes'   => 150,
-                    'total_price'        => 195.00,
+                    'duration_minutes'   => 120,
+                    'total_price'        => 3500.00,
                     'status'             => 'completed',
                     'silent_appointment' => 0,
-                    'notes'              => 'Couture sun-kissed honey balayage with gloss finish.',
-                    'service_name'       => 'Couture French Balayage',
+                    'notes'              => 'Sun-kissed honey balayage with gloss finish.',
+                    'service_name'       => 'Balayage & Hair Color',
                     'service_slug'       => 'balayage',
-                    'specialist_name'    => 'Julian Moreau',
-                    'specialist_role'    => 'Creative Director of Balayage',
+                    'specialist_name'    => 'Rahul Verma',
+                    'specialist_role'    => 'Senior Hair Stylist',
                     'created_at'         => date('Y-m-d H:i:s', strtotime('-15 days'))
                 ]
             ];

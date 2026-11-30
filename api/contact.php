@@ -90,7 +90,7 @@ try {
 
     AppLogger::info("New contact enquiry #{$enquiryId} recorded from {$validator->value('email')}");
 
-    Response::success("Thank you! Your concierge inquiry has been securely received. Our guest relations team will respond via {$pref} promptly.", [
+    Response::success("Thank you! Your inquiry has been received. Our team will respond via {$pref} promptly.", [
         'enquiry_id' => $enquiryId,
         'guest_name' => $validator->value('name'),
         'subject'    => $validator->value('subject'),
@@ -98,7 +98,7 @@ try {
 
 } catch (DatabaseException $e) {
     AppLogger::error("Database unavailable during contact submission: " . $e->getMessage());
-    Response::error("The salon concierge database is currently offline. Please contact our reception desk by phone.", [
+    Response::error("The salon database is temporarily unavailable. Please contact our reception desk by phone.", [
         'detail' => $e->getMessage()
     ], 503);
 } catch (Exception $e) {

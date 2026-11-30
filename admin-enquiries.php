@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Concierge Contact Inquiries & Guest Correspondence Management
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Customer Contact Inquiries & Correspondence Management
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -133,7 +133,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concierge Enquiries &amp; Correspondence — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Customer Enquiries &amp; Messages — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -142,8 +142,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
@@ -273,12 +273,12 @@ try {
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Guest Communications</span>
+          <span class="eyebrow eyebrow-no-line">Customer Communications</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
-            Concierge Enquiries &amp; Messages
+            Customer Enquiries &amp; Messages
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Private guest inquiries, bridal suite requests, and consultation notes. Confidentiality protected.
+            Customer inquiries, bridal appointments, and service consultation requests.
           </p>
         </div>
       </div>
@@ -289,7 +289,7 @@ try {
         <div class="kpi-card">
           <div class="kpi-label">New Enquiries</div>
           <div class="kpi-val" style="color:var(--color-champagne-dark);"><?php echo $newEnquiries; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Awaiting concierge contact</div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Awaiting staff reply</div>
         </div>
 
         <div class="kpi-card">
@@ -461,7 +461,7 @@ try {
     <div class="modal-dialog">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Concierge Correspondence Dossier</span>
+          <span class="eyebrow eyebrow-no-line">Customer Enquiry Details</span>
           <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;" id="modalSubject">Inquiry Details</h3>
         </div>
         <button type="button" class="btn-close-modal" data-target="inspectEnquiryModal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
@@ -469,7 +469,7 @@ try {
 
       <div style="margin-bottom:14px; background:var(--color-ivory); padding:14px; border-radius:2px; border:1px solid var(--color-champagne-border); display:grid; grid-template-columns:1fr 1fr; gap:12px;">
         <div>
-          <div style="font-size:0.75rem; text-transform:uppercase; color:var(--color-charcoal-muted);">Guest Client</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:var(--color-charcoal-muted);">Customer</div>
           <strong id="modalGuestName" style="color:var(--color-charcoal); font-size:1rem;"></strong>
           <div id="modalGuestEmail" style="font-size:0.82rem; font-family:monospace; color:var(--color-charcoal-muted);"></div>
           <div id="modalGuestPhone" style="font-size:0.82rem; color:var(--color-champagne-dark);"></div>
@@ -483,7 +483,7 @@ try {
       </div>
 
       <div style="margin-bottom:14px;">
-        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 6px;">Client Message</h5>
+        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 6px;">Customer Message</h5>
         <div id="modalMessage" style="background:#FBF9F5; border-left:3px solid var(--color-champagne); padding:12px; font-size:0.88rem; line-height:1.6; color:var(--color-charcoal); white-space:pre-wrap;"></div>
       </div>
 
@@ -512,7 +512,7 @@ try {
         </div>
 
         <div style="margin-bottom:14px;">
-          <label class="form-label">Internal Concierge Notes (Confidential)</label>
+          <label class="form-label">Internal Staff Notes</label>
           <textarea name="admin_notes" id="modalAdminNotes" class="form-control" rows="2" placeholder="Record date contacted, quote given, or follow-up notes..."></textarea>
         </div>
 
@@ -527,7 +527,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 
@@ -564,7 +564,7 @@ try {
             document.getElementById('modalAdminNotes').value = data.admin_notes || '';
 
             // Setup mailto quick link
-            const mailtoLink = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent("Re: " + data.subject + " — L'Étoile Atelier")}`;
+            const mailtoLink = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent("Re: " + data.subject + " — Veda Salon & Spa")}`;
             document.getElementById('btnMailto').href = mailtoLink;
 
             inspectModal.style.display = 'flex';

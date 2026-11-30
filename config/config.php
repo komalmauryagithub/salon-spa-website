@@ -39,7 +39,7 @@ return [
     
     // Secure Session Configuration
     'session' => [
-        'name'            => 'LETOILE_SESSID',
+        'name'            => 'VEDA_SESSID',
         'lifetime'        => 7200, // 2 hours
         'cookie_path'     => '/',
         'cookie_domain'   => '',
@@ -50,8 +50,8 @@ return [
     
     // Concierge & Brand Constants
     'concierge' => [
-        'salon_name'    => "L'Étoile Luxury Unisex Hair Salon & Spa",
-        'contact_email' => 'concierge@letoile-salon-placeholder.com',
-        'phone'         => '+1 (800) 555-0192',
+        'salon_name'    => "Veda Luxury Salon & Spa",
+        'contact_email' => 'appointments@vedasalon.com',
+        'phone'         => '+91 98200 55192',
     ]
 ];

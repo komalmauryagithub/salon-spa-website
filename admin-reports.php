@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Executive Business Analytics, Appointment Volume & Financial Reports
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -75,8 +75,8 @@ try {
                 CONCAT(c.first_name, ' ', c.last_name) AS guest_name,
                 c.email AS guest_email,
                 c.phone AS guest_phone,
-                COALESCE(s.name, o.title, 'Custom Ritual') AS ritual_name,
-                COALESCE(stf.full_name, 'Unassigned / Any Specialist') AS specialist_name,
+                COALESCE(s.name, o.title, 'Custom Service') AS ritual_name,
+                COALESCE(stf.full_name, 'Unassigned / Any Stylist') AS specialist_name,
                 a.duration_minutes,
                 a.total_price,
                 a.status,
@@ -93,7 +93,7 @@ try {
         $exportStmt->execute($params);
         $exportRows = $exportStmt->fetchAll();
 
-        $filename = "letoile_salon_report_" . date('Ymd_His') . ".csv";
+        $filename = "veda_salon_report_" . date('Ymd_His') . ".csv";
         header('Content-Type: text/csv; charset=UTF-8');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
         header('Pragma: no-cache');
@@ -103,8 +103,8 @@ try {
         // Add UTF-8 BOM for Excel
         fputs($out, "\xEF\xBB\xBF");
         fputcsv($out, [
-            'Booking Ref', 'Date', 'Time', 'Guest Name', 'Guest Email', 'Guest Phone',
-            'Service / Ritual', 'Specialist', 'Duration (Mins)', 'Price ($)',
+            'Booking Ref', 'Date', 'Time', 'Customer Name', 'Customer Email', 'Customer Phone',
+            'Service', 'Stylist', 'Duration (Mins)', 'Price (₹)',
             'Status', 'Cancellation Reason', 'Booked At'
         ]);
 
@@ -172,7 +172,7 @@ try {
     // 5. Popular Services Ranking (Based on actual bookings)
     $popStmt = $pdo->prepare("
         SELECT 
-            COALESCE(s.name, o.title, 'Bespoke Atelier Ritual') AS service_name,
+            COALESCE(s.name, o.title, 'Salon Service') AS service_name,
             COALESCE(sc.name, 'Seasonal Package') AS category_name,
             COUNT(a.id) AS booking_count,
             SUM(CASE WHEN a.status IN ('completed', 'confirmed') THEN a.total_price ELSE 0 END) AS generated_revenue,
@@ -189,10 +189,10 @@ try {
     $popStmt->execute($params);
     $popularServices = $popStmt->fetchAll();
 
-    // 6. Specialist Productivity
+    // 6. Stylist Productivity
     $specStmt = $pdo->prepare("
         SELECT 
-            COALESCE(stf.full_name, 'Any Available Specialist') AS specialist_name,
+            COALESCE(stf.full_name, 'Any Available Stylist') AS specialist_name,
             stf.role_title,
             COUNT(a.id) AS total_served,
             SUM(CASE WHEN a.status = 'completed' THEN 1 ELSE 0 END) AS completed_count,
@@ -237,7 +237,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reports &amp; Financial Analytics — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Reports &amp; Financial Analytics — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -246,18 +246,24 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
       border: 1px solid var(--color-charcoal-border);
       border-radius: var(--radius-xs);
       padding: var(--space-lg);
-      transition: border-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
     .kpi-card:hover {
       border-color: var(--color-champagne);
+      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.2);
+      transform: translateY(-2px);
     }
     .kpi-val {
       font-family: var(--font-serif);
@@ -332,12 +338,12 @@ try {
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Atelier Financial Intelligence</span>
+          <span class="eyebrow eyebrow-no-line">Salon Business Analytics</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
             Analytics &amp; Performance Reports
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Realized revenue from completed/confirmed rituals, popular treatments, and stylist productivity.
+            Realized revenue from completed/confirmed bookings, popular services, and stylist performance.
           </p>
         </div>
         <div style="display:flex; gap:8px;">
@@ -371,43 +377,43 @@ try {
       <!-- KPI FINANCIAL METRICS -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-top:var(--space-lg);">
         
-        <div class="kpi-card">
+        <a href="admin-reports.php" class="kpi-card" title="View Full Financial Revenue">
           <div class="kpi-label">Total Realized Revenue</div>
           <div class="kpi-val" style="color:#1E5128;">
-            $<?php echo number_format($realizedRev, 2); ?>
+            ₹<?php echo number_format($realizedRev, 2); ?>
           </div>
           <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">
-            Completed: <strong>$<?php echo number_format($completedRev, 2); ?></strong> &bull; Confirmed: <strong>$<?php echo number_format($confirmedRev, 2); ?></strong>
+            Completed: <strong>₹<?php echo number_format($completedRev, 2); ?></strong> &bull; Confirmed: <strong>₹<?php echo number_format($confirmedRev, 2); ?></strong> &rarr;
           </div>
-        </div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-appointments.php" class="kpi-card" title="View All Appointments Volume">
           <div class="kpi-label">Appointment Volume</div>
           <div class="kpi-val"><?php echo $totApts; ?></div>
           <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">
-            Completed: <strong><?php echo $completedApt; ?></strong> &bull; Confirmed: <strong><?php echo $confirmedApt; ?></strong>
+            Completed: <strong><?php echo $completedApt; ?></strong> &bull; Confirmed: <strong><?php echo $confirmedApt; ?></strong> &rarr;
           </div>
-        </div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-services.php" class="kpi-card" title="View Service Pricing Catalog">
           <div class="kpi-label">Average Ticket Size</div>
           <div class="kpi-val" style="color:var(--color-champagne-dark);">
-            $<?php echo number_format($avgTicket, 2); ?>
+            ₹<?php echo number_format($avgTicket, 2); ?>
           </div>
           <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">
-            Average spend per realized treatment
+            Average spend per realized treatment &rarr;
           </div>
-        </div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-appointments.php?status=cancelled" class="kpi-card" title="View Cancelled / No-show Appointments">
           <div class="kpi-label">Completion vs Cancellation</div>
           <div class="kpi-val" style="font-size:1.8rem;">
             <?php echo $completionRate; ?>% <span style="font-size:1rem; color:var(--color-charcoal-muted); font-weight:400;">/ <?php echo $cancellationRate; ?>%</span>
           </div>
           <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">
-            Completed rate vs cancelled / no-show
+            Completed rate vs cancelled / no-show &rarr;
           </div>
-        </div>
+        </a>
 
       </div>
 
@@ -419,14 +425,14 @@ try {
     <div class="container">
 
       <!-- 2-COLUMN LAYOUT: Popular Services & Stylist Productivity -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2xl); align-items:start; margin-bottom:var(--space-2xl);" class="dashboard-layout-grid">
+      <div style="display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:var(--space-xl); align-items:start; margin-bottom:var(--space-2xl);" class="dashboard-layout-grid">
         
         <!-- POPULAR SERVICES RANKING -->
         <div class="report-panel">
           <div class="panel-header">
             <div>
               <span class="eyebrow eyebrow-no-line">Booking Demand</span>
-              <h3 class="panel-title">Most Requested Rituals</h3>
+              <h3 class="panel-title">Most Requested Services</h3>
             </div>
             <span style="font-size:0.8rem; color:var(--color-charcoal-muted);">By actual bookings</span>
           </div>
@@ -438,7 +444,7 @@ try {
               <table class="admin-table">
                 <thead>
                   <tr>
-                    <th>Ritual Name</th>
+                    <th>Service Name</th>
                     <th>Bookings</th>
                     <th>Avg Duration</th>
                     <th>Realized Revenue</th>
@@ -454,7 +460,7 @@ try {
                       <td><strong><?php echo (int)$ps['booking_count']; ?></strong></td>
                       <td><?php echo (int)$ps['avg_duration']; ?>m</td>
                       <td>
-                        <strong style="color:#1E5128;">$<?php echo number_format((float)$ps['generated_revenue'], 2); ?></strong>
+                        <strong style="color:#1E5128;">₹<?php echo number_format((float)$ps['generated_revenue'], 2); ?></strong>
                       </td>
                     </tr>
                   <?php endforeach; ?>
@@ -464,25 +470,25 @@ try {
           <?php endif; ?>
         </div>
 
-        <!-- SPECIALIST PRODUCTIVITY -->
+        <!-- STYLIST PERFORMANCE -->
         <div class="report-panel">
           <div class="panel-header">
             <div>
-              <span class="eyebrow eyebrow-no-line">Atelier Team</span>
-              <h3 class="panel-title">Specialist Productivity</h3>
+              <span class="eyebrow eyebrow-no-line">Salon Team</span>
+              <h3 class="panel-title">Stylist Performance</h3>
             </div>
-            <span style="font-size:0.8rem; color:var(--color-charcoal-muted);">Revenue by artisan</span>
+            <span style="font-size:0.8rem; color:var(--color-charcoal-muted);">Revenue by stylist</span>
           </div>
 
           <?php if (empty($specialistsReport)): ?>
-            <p style="color:var(--color-charcoal-muted); font-size:0.88rem; text-align:center; padding:20px 0;">No specialist activity in this date range.</p>
+            <p style="color:var(--color-charcoal-muted); font-size:0.88rem; text-align:center; padding:20px 0;">No stylist activity in this date range.</p>
           <?php else: ?>
             <div class="table-responsive" style="overflow-x:auto;">
               <table class="admin-table">
                 <thead>
                   <tr>
-                    <th>Specialist</th>
-                    <th>Treatments</th>
+                    <th>Stylist</th>
+                    <th>Services</th>
                     <th>Completed</th>
                     <th>Revenue</th>
                   </tr>
@@ -497,7 +503,7 @@ try {
                       <td><strong><?php echo (int)$sr['total_served']; ?></strong></td>
                       <td><?php echo (int)$sr['completed_count']; ?></td>
                       <td>
-                        <strong style="color:var(--color-champagne-dark);">$<?php echo number_format((float)$sr['specialist_revenue'], 2); ?></strong>
+                        <strong style="color:var(--color-champagne-dark);">₹<?php echo number_format((float)$sr['specialist_revenue'], 2); ?></strong>
                       </td>
                     </tr>
                   <?php endforeach; ?>
@@ -550,7 +556,7 @@ try {
                     <td><span style="color:#9E2A2B;"><?php echo (int)$dt['daily_cancelled']; ?></span></td>
                     <td>
                       <strong style="color:#1E5128; font-size:0.95rem;">
-                        $<?php echo number_format((float)$dt['daily_realized_revenue'], 2); ?>
+                        ₹<?php echo number_format((float)$dt['daily_realized_revenue'], 2); ?>
                       </strong>
                     </td>
                   </tr>
@@ -567,7 +573,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

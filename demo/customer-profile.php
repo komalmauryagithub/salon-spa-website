@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Demo Customer Protected Sanctuary Portal & Profile
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Demo Customer Portal & Profile
  * 
  * Strict Brand Theme: Ivory #FAF7F2, Champagne #D4AF37, Charcoal #161413, White #FFFFFF
  */
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'allergies_notes'   => $_POST['allergies_notes'] ?? ''
             ]);
             $customer = DemoAuth::customer();
-            $profileMessage = 'Your bespoke demo profile preferences have been updated in session.';
+            $profileMessage = 'Your profile preferences have been updated.';
         } elseif ($action === 'cancel_appointment') {
             $ref = trim((string)($_POST['booking_reference'] ?? ''));
             $reason = trim((string)($_POST['cancellation_reason'] ?? 'Cancelled via Demo Portal'));
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $cancelled = DemoStore::cancelAppointment($ref, $reason);
                 if ($cancelled) {
-                    $profileMessage = "Reservation [{$ref}] has been successfully cancelled in demo session memory.";
+                    $profileMessage = "Reservation [{$ref}] has been successfully cancelled.";
                 } else {
                     $profileError = 'Unable to cancel appointment. Record not found.';
                 }
@@ -59,7 +59,7 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Sanctuary Profile (Demo) — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>My Account (Demo) — VEDA Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -120,7 +120,7 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
     <div class="container top-bar-inner">
       <div class="top-bar-left">
         <span class="top-bar-item">
-          <span>🎭 <strong>DEMO CUSTOMER SANCTUARY</strong> &bull; Zero Live Database Required</span>
+          <span><strong>VEDA SALON DEMO</strong> &bull; Showcase Environment</span>
         </span>
       </div>
       <div class="top-bar-right">
@@ -128,7 +128,7 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
           <span>Signed in as <strong><?php echo htmlspecialchars($customer['first_name'] . ' ' . $customer['last_name'], ENT_QUOTES, 'UTF-8'); ?></strong></span>
         </span>
         <span class="top-bar-item">
-          <a href="logout.php" style="color:var(--color-champagne-light); font-weight:600;">Demo Sign Out</a>
+          <a href="logout.php" style="color:var(--color-champagne-light); font-weight:600;">Sign Out</a>
         </span>
       </div>
     </div>
@@ -137,24 +137,24 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
   <!-- SITE HEADER -->
   <header class="site-header" role="banner">
     <div class="container nav-container">
-      <a href="index.php" class="brand" aria-label="L'Étoile Home">
-        <span class="brand-title">L'ÉTOILE</span>
+      <a href="index.php" class="brand" aria-label="Veda Home">
+        <span class="brand-title">VEDA</span>
         <span class="brand-subtitle">HAIR SALON &amp; SPA &bull; DEMO</span>
       </a>
 
       <nav class="nav-links" id="primary-navigation" aria-label="Main Navigation">
         <a href="index.php" class="nav-link">Demo Hub</a>
-        <a href="book-appointment.php" class="nav-link">Book Ritual</a>
+        <a href="book-appointment.php" class="nav-link">Book Appointment</a>
         <a href="customer-profile.php" class="nav-link active">My Account</a>
-        <a href="admin-dashboard.php" class="nav-link">Admin Console</a>
+        <a href="admin-dashboard.php" class="nav-link">Admin Dashboard</a>
         <div class="mobile-only-cta">
-          <a href="book-appointment.php" class="btn btn-champagne">Book New Ritual</a>
+          <a href="book-appointment.php" class="btn btn-champagne">Book Appointment</a>
         </div>
       </nav>
 
       <div class="nav-cta">
         <a href="book-appointment.php" class="btn btn-champagne btn-sm">
-          <span>Book Ritual</span>
+          <span>Book Appointment</span>
           <span class="btn-icon">&rarr;</span>
         </a>
       </div>
@@ -166,18 +166,22 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Private Demo Guest Sanctuary</span>
+          <span class="eyebrow eyebrow-no-line">Customer Account</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.4rem; color: var(--color-charcoal); margin: 4px 0 8px;">
-            Bonjour, <em><?php echo htmlspecialchars($customer['first_name'], ENT_QUOTES, 'UTF-8'); ?></em>
+            Welcome, <em><?php echo htmlspecialchars($customer['first_name'], ENT_QUOTES, 'UTF-8'); ?></em>
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Member of L'Étoile Atelier Circle &bull; Client ID: #<?php echo str_pad((string)$customer['id'], 4, '0', STR_PAD_LEFT); ?>
-            &bull; <strong style="color:var(--color-champagne-dark);">&#9733; VIP Sanctuary Patron</strong>
+            Member of Veda Salon &bull; Client ID: #<?php echo str_pad((string)$customer['id'], 4, '0', STR_PAD_LEFT); ?>
+            &bull; <strong style="color:var(--color-champagne-dark);">&#9733; VIP Client</strong>
           </p>
         </div>
         <div>
-          <a href="book-appointment.php" class="btn btn-champagne btn-md">Reserve New Ritual</a>
+          <a href="book-appointment.php" class="btn btn-champagne btn-md">Book Appointment</a>
           <a href="logout.php" class="btn btn-outline btn-md" style="margin-left: 8px;">Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </section>
         </div>
       </div>
     </div>
@@ -207,10 +211,10 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
             <div>
               <h2 style="font-family: var(--font-serif); font-size: 1.7rem; color: var(--color-charcoal); margin: 0 0 4px;">
-                Personal Appointment Itinerary
+                Appointment History
               </h2>
               <p style="font-size: 0.88rem; color: var(--color-charcoal-muted); margin: 0;">
-                All upcoming and past sanctuary visits recorded in your isolated demonstration session.
+                All upcoming and past salon visits recorded in your demonstration session.
               </p>
             </div>
             <a href="book-appointment.php" class="btn btn-outline btn-sm">+ New Booking</a>
@@ -219,7 +223,7 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
           <?php if (empty($appointments)): ?>
             <div style="background: var(--color-white); border: 1px dashed var(--color-charcoal-border); border-radius: var(--radius-xs); padding: var(--space-2xl); text-align: center;">
               <p style="color: var(--color-charcoal-muted); margin-bottom: var(--space-md);">No appointments found in your demo itinerary.</p>
-              <a href="book-appointment.php" class="btn btn-champagne btn-sm">Reserve Your First Ritual</a>
+              <a href="book-appointment.php" class="btn btn-champagne btn-sm">Book Your First Appointment</a>
             </div>
           <?php else: ?>
             <?php foreach ($appointments as $apt): ?>
@@ -240,7 +244,7 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
                     </strong>
                   </div>
                   <div style="font-weight: 700; color: var(--color-champagne-dark); font-size: 1.15rem;">
-                    $<?php echo number_format((float)$apt['total_price'], 2); ?>
+                    ₹<?php echo number_format((float)$apt['total_price'], 2); ?>
                   </div>
                 </div>
 
@@ -275,9 +279,9 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
                       <?php echo DemoCsrf::field(); ?>
                       <input type="hidden" name="action" value="cancel_appointment">
                       <input type="hidden" name="booking_reference" value="<?php echo htmlspecialchars($apt['booking_reference'], ENT_QUOTES, 'UTF-8'); ?>">
-                      <input type="hidden" name="cancellation_reason" value="Cancelled by client via demo sanctuary">
+                      <input type="hidden" name="cancellation_reason" value="Cancelled by client via demo account">
                       <button type="submit" class="btn btn-outline btn-sm" style="color: #9E2A2B; border-color: rgba(201,83,83,0.3); padding: 6px 14px; font-size: 0.78rem;">
-                        Cancel Reservation
+                        Cancel Appointment
                       </button>
                     </form>
                   </div>
@@ -291,12 +295,12 @@ $appointments = DemoStore::getAppointments(DEMO_CUSTOMER_EMAIL);
         <div>
           <div class="form-card" style="box-shadow: var(--shadow-subtle);">
             <div style="margin-bottom: var(--space-lg);">
-              <span class="eyebrow eyebrow-no-line">Client Customization</span>
+              <span class="eyebrow eyebrow-no-line">Profile Details</span>
               <h2 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--color-charcoal); margin: 4px 0 6px;">
-                Sanctuary Profile
+                Client Profile
               </h2>
               <p style="font-size: 0.86rem; color: var(--color-charcoal-muted); margin: 0;">
-                Update your preferred treatments and sensory preferences in demo session memory.
+                Update your contact details and styling preferences in demo session memory.
               </p>
             </div>
 

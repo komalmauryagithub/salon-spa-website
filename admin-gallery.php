@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Visual Portfolio & Gallery Showcase Administration
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -17,10 +17,10 @@ $statusMessage = null;
 $statusError   = null;
 
 $categories = [
-    'haircuts' => 'Haircuts & Architecture',
-    'colour'   => 'Couture Colour & Balayage',
+    'haircuts' => 'Haircuts & Styling',
+    'colour'   => 'Hair Color & Balayage',
     'spa'      => 'Japanese Head Spa & Facials',
-    'interior' => 'Atelier Interior & Suites'
+    'interior' => 'Salon Interior & Spa Rooms'
 ];
 
 try {
@@ -107,7 +107,7 @@ try {
                         $statusError = "Please upload an image file or provide an image URL.";
                     } else {
                         if (empty($altText)) {
-                            $altText = $title . ' - L\'Étoile Atelier';
+                            $altText = $title . ' - Veda Luxury Salon & Spa';
                         }
 
                         $ins = $pdo->prepare("
@@ -245,7 +245,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery &amp; Portfolio Administration — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Gallery &amp; Portfolio Administration — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -254,8 +254,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
@@ -659,7 +659,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

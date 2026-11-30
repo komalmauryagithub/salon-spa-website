@@ -46,7 +46,7 @@ try {
         'message' => $validator->value('message'),
     ]);
 
-    Response::redirect('../contact.html', 'Thank you! Your concierge message has been securely recorded. Our team will contact you shortly.', 'success');
+    Response::redirect('../contact.html', 'Thank you! Your message has been sent. Our salon team will contact you shortly.', 'success');
 } catch (Exception $e) {
     AppLogger::error("Synchronous contact error: " . $e->getMessage());
     Response::redirect('../contact.html', 'The reservation database is temporarily unavailable. Please reach our desk via telephone.', 'error');

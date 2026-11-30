@@ -51,7 +51,7 @@ if ($appointmentId <= 0) {
     Response::error("A valid appointment ID is required.", ['appointment_id' => 'Required'], 422);
 }
 
-$reason = !empty($input['reason']) ? Validator::sanitizeString((string)$input['reason']) : 'Cancelled by guest via atelier portal';
+$reason = !empty($input['reason']) ? Validator::sanitizeString((string)$input['reason']) : 'Cancelled by customer online';
 
 try {
     $pdo = Database::getConnection();

@@ -1,7 +1,7 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
- * Concierge & Administrative Appointment Management Portal
+ * VEDA LUXURY UNISEX SALON & SPA
+ * Salon Operations & Administrative Appointment Management Portal
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
  */
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 try {
                     $pdo = Database::getConnection();
                     if ($newStatus === 'cancelled') {
-                        $cReason = $reason ?: 'Cancelled by concierge administration';
+                        $cReason = $reason ?: 'Cancelled by salon administration';
                         $up = $pdo->prepare("UPDATE appointments SET status = :st, cancellation_reason = :cr, updated_at = NOW() WHERE id = :id");
                         $up->execute(['st' => $newStatus, 'cr' => $cReason, 'id' => $aptId]);
                     } else {
@@ -143,7 +143,7 @@ try {
             c.phone AS customer_phone,
             c.gender_preference,
             c.is_vip,
-            COALESCE(s.name, o.title, 'Bespoke Ritual') AS service_name,
+            COALESCE(s.name, o.title, 'Salon Service') AS service_name,
             st.id AS staff_id,
             st.full_name AS specialist_name,
             st.role_title AS specialist_role
@@ -173,7 +173,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concierge Desk &amp; Schedule — L'Étoile Luxury Unisex Hair Salon &amp; Spa</title>
+  <title>Appointments Schedule — Veda Luxury Unisex Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -182,8 +182,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Styles -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .status-badge {
       display: inline-block;
@@ -227,10 +227,16 @@ try {
       border: 1px solid var(--color-charcoal-border);
       border-radius: var(--radius-xs);
       padding: var(--space-lg);
-      transition: border-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
     .kpi-card:hover {
       border-color: var(--color-champagne);
+      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.2);
+      transform: translateY(-2px);
     }
     .kpi-value {
       font-family: var(--font-serif);
@@ -340,12 +346,12 @@ try {
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Atelier Master Schedule</span>
+          <span class="eyebrow eyebrow-no-line">Salon Schedule</span>
           <h1 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-charcoal); margin: 4px 0 6px;">
-            Concierge Appointment Desk
+            Appointments Management
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Real-time appointment schedule, specialist allocations, and ritual status controls.
+            Real-time salon appointments schedule, stylist assignments, and booking status controls.
           </p>
         </div>
         <div style="display:flex; gap:8px;">
@@ -354,38 +360,38 @@ try {
         </div>
       </div>
 
-      <!-- KPI SUMMARY GRID -->
+      <!-- KPI SUMMARY GRID (Clickable Filters) -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-top:var(--space-xl);">
         
-        <div class="kpi-card">
+        <a href="admin-appointments.php?status=pending" class="kpi-card" title="Filter Pending Appointments">
           <div class="kpi-label">Pending Review</div>
           <div class="kpi-value" style="color:var(--color-champagne-dark);"><?php echo $kpis['pending']; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Awaiting staff confirmation</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Awaiting staff confirmation &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-appointments.php?date_filter=today" class="kpi-card" title="Filter Today's Appointments">
           <div class="kpi-label">Today's Schedule</div>
           <div class="kpi-value"><?php echo $kpis['today']; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;"><?php echo date('l, M j'); ?></div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;"><?php echo date('l, M j'); ?> &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-appointments.php?status=confirmed" class="kpi-card" title="Filter Confirmed Appointments">
           <div class="kpi-label">Confirmed Active</div>
           <div class="kpi-value" style="color:#1E5128;"><?php echo $kpis['confirmed']; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Ready for guest arrival</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Ready for guest arrival &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-appointments.php?status=all" class="kpi-card" title="View All Reservations">
           <div class="kpi-label">Total Reservations</div>
           <div class="kpi-value"><?php echo $kpis['total']; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Recorded in atelier database</div>
-        </div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Recorded in salon database &rarr;</div>
+        </a>
 
-        <div class="kpi-card">
+        <a href="admin-reports.php" class="kpi-card" title="View Financial Reports">
           <div class="kpi-label">Active Bookings Value</div>
-          <div class="kpi-value" style="color:var(--color-charcoal);">$<?php echo number_format($kpis['revenue'], 0); ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Confirmed &amp; Completed</div>
-        </div>
+          <div class="kpi-value" style="color:var(--color-charcoal);">₹<?php echo number_format($kpis['revenue'], 0); ?></div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Confirmed &amp; Completed &rarr;</div>
+        </a>
 
       </div>
     </div>
@@ -434,9 +440,9 @@ try {
 
           <!-- Specialist Filter -->
           <div style="min-width:180px;">
-            <label class="form-label" style="font-size:0.8rem;">Master Specialist</label>
+            <label class="form-label" style="font-size:0.8rem;">Stylist / Staff</label>
             <select name="staff_id" class="form-control" style="font-size:0.88rem; padding:8px 12px;">
-              <option value="all">All Specialists</option>
+              <option value="all">All Stylists</option>
               <?php foreach ($staffList as $stf): ?>
                 <option value="<?php echo (int)$stf['id']; ?>" <?php echo $filterStaff === (string)$stf['id'] ? 'selected' : ''; ?>>
                   <?php echo e($stf['full_name']); ?>
@@ -493,13 +499,13 @@ try {
             <thead>
               <tr>
                 <th>Booking Ref</th>
-                <th>Guest Details</th>
-                <th>Ritual &amp; Duration</th>
-                <th>Specialist</th>
+                <th>Customer Details</th>
+                <th>Service &amp; Duration</th>
+                <th>Stylist</th>
                 <th>Date &amp; Time</th>
                 <th>Price</th>
                 <th>Status</th>
-                <th>Concierge Actions</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -526,11 +532,11 @@ try {
                   <!-- Guest -->
                   <td>
                     <div style="font-weight:600; color:var(--color-charcoal);">
-                      <a href="admin-customer-detail.php?id=<?php echo (int)$apt['customer_id']; ?>" style="color:var(--color-charcoal); text-decoration:none;" title="View Patron Dossier">
+                      <a href="admin-customer-detail.php?id=<?php echo (int)$apt['customer_id']; ?>" style="color:var(--color-charcoal); text-decoration:none;" title="View Customer Profile">
                         <?php echo e($apt['first_name'] . ' ' . $apt['last_name']); ?>
                       </a>
                       <?php if (!empty($apt['is_vip'])): ?>
-                        <span style="color:var(--color-champagne-dark); font-size:0.75rem;" title="VIP Patron">&#9733; VIP</span>
+                        <span style="color:var(--color-champagne-dark); font-size:0.75rem;" title="VIP Client">&#9733; VIP</span>
                       <?php endif; ?>
                     </div>
                     <div style="font-size:0.78rem; color:var(--color-charcoal-muted); margin-top:2px;">
@@ -541,13 +547,13 @@ try {
                     </div>
                   </td>
 
-                  <!-- Ritual -->
+                  <!-- Service -->
                   <td>
                     <div style="font-weight:600;"><?php echo e($apt['service_name']); ?></div>
                     <div style="font-size:0.78rem; color:var(--color-charcoal-muted); margin-top:2px;">
                       <?php echo (int)$apt['duration_minutes']; ?> mins duration
                       <?php if (!empty($apt['silent_appointment'])): ?>
-                        &bull; <span style="color:var(--color-champagne-dark); font-weight:600;">Quiet Sanctuary</span>
+                        &bull; <span style="color:var(--color-champagne-dark); font-weight:600;">Quiet Session</span>
                       <?php endif; ?>
                     </div>
                     <?php if (!empty($apt['notes'])): ?>
@@ -557,7 +563,7 @@ try {
                     <?php endif; ?>
                   </td>
 
-                  <!-- Specialist -->
+                  <!-- Stylist -->
                   <td>
                     <span style="font-weight:600; color:var(--color-charcoal);">
                       <?php echo e($apt['specialist_name'] ?: 'Unassigned / Any'); ?>
@@ -582,7 +588,7 @@ try {
                   <!-- Price -->
                   <td>
                     <strong style="color:var(--color-champagne-dark); font-size:0.95rem;">
-                      $<?php echo number_format((float)$apt['total_price'], 2); ?>
+                      ₹<?php echo number_format((float)$apt['total_price'], 2); ?>
                     </strong>
                   </td>
 
@@ -613,7 +619,7 @@ try {
                       <?php endif; ?>
 
                       <?php if ($status === 'confirmed'): ?>
-                        <button type="button" class="action-btn action-complete btn-update-status" data-id="<?php echo (int)$apt['id']; ?>" data-status="completed" title="Mark Ritual Completed">
+                        <button type="button" class="action-btn action-complete btn-update-status" data-id="<?php echo (int)$apt['id']; ?>" data-status="completed" title="Mark Service Completed">
                           Complete
                         </button>
                       <?php endif; ?>
@@ -660,7 +666,7 @@ try {
       </div>
 
       <div id="modalDetailContent" style="font-size:0.88rem; color:var(--color-charcoal); line-height:1.6;">
-        <div style="text-align:center; padding:30px 0;">Loading appointment dossier...</div>
+        <div style="text-align:center; padding:30px 0;">Loading appointment details...</div>
       </div>
 
       <div style="margin-top:var(--space-xl); padding-top:var(--space-md); border-top:1px solid var(--color-charcoal-border); display:flex; justify-content:flex-end; gap:8px;" id="modalDetailActions">
@@ -675,7 +681,7 @@ try {
     <div style="background:#FFFFFF; border:1px solid var(--color-champagne); border-radius:var(--radius-xs); max-width:460px; width:100%; padding:var(--space-2xl); box-shadow:var(--shadow-elevated);">
       
       <div style="border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
-        <span class="eyebrow eyebrow-no-line" style="color:#9E2A2B;">Concierge Administrative Action</span>
+        <span class="eyebrow eyebrow-no-line" style="color:#9E2A2B;">Salon Admin Action</span>
         <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:4px 0 0;">Cancel Appointment</h3>
       </div>
 
@@ -693,10 +699,10 @@ try {
         <div class="form-group" style="margin-bottom:var(--space-lg);">
           <label for="admin_cancel_reason" class="form-label" style="font-size:0.85rem;">Administrative Cancellation Reason</label>
           <select id="admin_cancel_reason" name="cancellation_reason" class="form-control" style="font-size:0.88rem;">
-            <option value="Guest requested cancellation by phone">Guest requested cancellation by phone</option>
-            <option value="Staff emergency / Master director unavailable">Staff emergency / Master director unavailable</option>
+            <option value="Customer requested cancellation by phone">Customer requested cancellation by phone</option>
+            <option value="Staff emergency / Stylist unavailable">Staff emergency / Stylist unavailable</option>
             <option value="Salon closure / Maintenance">Salon closure / Maintenance</option>
-            <option value="Duplicate reservation / Guest reschedule">Duplicate reservation / Guest reschedule</option>
+            <option value="Duplicate reservation / Customer reschedule">Duplicate reservation / Customer reschedule</option>
             <option value="Administrative reschedule required">Administrative reschedule required</option>
           </select>
         </div>
@@ -715,7 +721,7 @@ try {
   <!-- SITE FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'Étoile Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> Veda Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 
@@ -746,7 +752,7 @@ try {
         btn.addEventListener('click', () => {
           const aptId = btn.getAttribute('data-id');
           inspectRef.textContent = 'Loading...';
-          inspectContent.innerHTML = '<div style="text-align:center; padding:30px 0;">Loading appointment dossier...</div>';
+          inspectContent.innerHTML = '<div style="text-align:center; padding:30px 0;">Loading appointment details...</div>';
           inspectModal.style.display = 'flex';
 
           fetch(`api/admin-appointment-detail.php?id=${aptId}`)
@@ -769,22 +775,22 @@ try {
                   </div>
 
                   <div style="margin-bottom:14px;">
-                    <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 6px; color:var(--color-charcoal);">Guest Information</h5>
-                    <div><strong>Name:</strong> ${d.customer.full_name} ${d.customer.is_vip ? '<span style="color:var(--color-champagne-dark); font-weight:700;">&#9733; VIP Patron</span>' : ''}</div>
+                    <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 6px; color:var(--color-charcoal);">Customer Information</h5>
+                    <div><strong>Name:</strong> ${d.customer.full_name} ${d.customer.is_vip ? '<span style="color:var(--color-champagne-dark); font-weight:700;">&#9733; VIP Client</span>' : ''}</div>
                     <div><strong>Phone:</strong> <a href="tel:${d.customer.phone}" style="color:var(--color-champagne-dark);">${d.customer.phone}</a></div>
                     <div><strong>Email:</strong> ${d.customer.email}</div>
                     <div><strong>Styling Focus:</strong> ${d.customer.gender_preference || 'Unspecified'}</div>
                     ${d.customer.allergies_notes ? `<div style="margin-top:4px; font-style:italic; font-size:0.82rem; color:var(--color-charcoal-muted);">Note: ${d.customer.allergies_notes}</div>` : ''}
-                    <div style="margin-top:6px;"><a href="admin-customer-detail.php?id=${d.customer.id}" class="btn-action-sm" target="_blank">Open Full Customer Dossier &rarr;</a></div>
+                    <div style="margin-top:6px;"><a href="admin-customer-detail.php?id=${d.customer.id}" class="btn-action-sm" target="_blank">Open Full Customer Profile &rarr;</a></div>
                   </div>
 
                   <div style="margin-bottom:14px; border-top:1px dashed var(--color-charcoal-border); padding-top:10px;">
-                    <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 6px; color:var(--color-charcoal);">Treatment &amp; Schedule</h5>
-                    <div><strong>Ritual:</strong> ${d.service.name} (${d.service.category})</div>
+                    <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 6px; color:var(--color-charcoal);">Service &amp; Schedule</h5>
+                    <div><strong>Service:</strong> ${d.service.name} (${d.service.category})</div>
                     <div><strong>Duration:</strong> ${d.duration_minutes} minutes</div>
-                    <div><strong>Specialist:</strong> ${d.specialist.name} ${d.specialist.role ? '&bull; ' + d.specialist.role : ''}</div>
+                    <div><strong>Stylist:</strong> ${d.specialist.name} ${d.specialist.role ? '&bull; ' + d.specialist.role : ''}</div>
                     <div><strong>Scheduled For:</strong> ${d.formatted_date} at ${d.formatted_time}</div>
-                    ${d.silent_appointment ? '<div style="color:var(--color-champagne-dark); font-weight:600; margin-top:4px;">Quiet Sanctuary Service Requested</div>' : ''}
+                    ${d.silent_appointment ? '<div style="color:var(--color-champagne-dark); font-weight:600; margin-top:4px;">Silent Appointment Requested</div>' : ''}
                   </div>
 
                   ${d.notes ? `

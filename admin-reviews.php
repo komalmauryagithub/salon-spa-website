@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Customer Reviews & Reflections Moderation Console
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -135,7 +135,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Reflections &amp; Reviews Moderation — L'ÉTOILE Luxury Hair Salon &amp; Spa</title>
+  <title>Customer Reflections &amp; Reviews Moderation — VEDA Luxury Hair Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   
   <!-- Fonts -->
@@ -144,8 +144,8 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     .kpi-card {
       background: var(--color-white);
@@ -275,7 +275,7 @@ try {
             Guest Reflections &amp; Reviews Moderation
           </h1>
           <p style="color: var(--color-charcoal-muted); margin: 0; font-size: 0.95rem;">
-            Review incoming patron feedback. Only approved testimonials are published to the public experience page.
+            Review incoming customer feedback. Only approved testimonials are published to the public experience page.
           </p>
         </div>
         <div>
@@ -289,7 +289,7 @@ try {
         <div class="kpi-card">
           <div class="kpi-label">Pending Moderation</div>
           <div class="kpi-val" style="color:var(--color-champagne-dark);"><?php echo $pendingReviews; ?></div>
-          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Awaiting concierge approval</div>
+          <div style="font-size:0.75rem; color:var(--color-charcoal-muted); margin-top:4px;">Awaiting admin approval</div>
         </div>
 
         <div class="kpi-card">
@@ -373,7 +373,7 @@ try {
               <tr>
                 <th>Rating &amp; Title</th>
                 <th>Guest Author</th>
-                <th>Ritual &amp; Specialist</th>
+                <th>Service &amp; Stylist</th>
                 <th>Feedback Excerpt</th>
                 <th>Date</th>
                 <th>Status</th>
@@ -396,7 +396,7 @@ try {
                       'rating'       => $rev['rating'],
                       'review_title' => $rev['review_title'],
                       'review_text'  => $rev['review_text'],
-                      'service_name' => $rev['service_name'] ?? 'General Atelier Experience',
+                      'service_name' => $rev['service_name'] ?? 'General Salon Experience',
                       'staff_name'   => $rev['staff_name'] ?? 'Not Specified',
                       'status'       => $rev['status'],
                       'created_at'   => date('F j, Y, g:i A', strtotime($rev['created_at']))
@@ -409,7 +409,7 @@ try {
                       <?php echo str_repeat('&#9733;', (int)$rev['rating']) . str_repeat('&#9734;', 5 - (int)$rev['rating']); ?>
                     </div>
                     <div style="font-weight:600; color:var(--color-charcoal); margin-top:2px;">
-                      <?php echo e($rev['review_title'] ?: 'Untitled Reflection'); ?>
+                      <?php echo e($rev['review_title'] ?: 'Untitled Review'); ?>
                     </div>
                   </td>
                   <td>
@@ -420,7 +420,7 @@ try {
                   </td>
                   <td>
                     <div style="font-size:0.85rem; color:var(--color-charcoal);">
-                      <?php echo e($rev['service_name'] ?: 'General Atelier Experience'); ?>
+                      <?php echo e($rev['service_name'] ?: 'General Salon Experience'); ?>
                     </div>
                     <?php if (!empty($rev['staff_name'])): ?>
                       <div style="font-size:0.75rem; color:var(--color-champagne-dark);">
@@ -498,7 +498,7 @@ try {
     <div class="modal-dialog">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-charcoal-border); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
         <div>
-          <span class="eyebrow eyebrow-no-line">Patron Reflection Dossier</span>
+          <span class="eyebrow eyebrow-no-line">Customer Review Details</span>
           <h3 style="font-family:var(--font-serif); font-size:1.5rem; margin:2px 0 0;" id="inspTitle">Review Inspection</h3>
         </div>
         <button type="button" class="btn-close-modal" data-target="inspectReviewModal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
@@ -520,19 +520,19 @@ try {
       </div>
 
       <div style="margin-bottom:12px;">
-        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 4px;">Patron Information</h5>
+        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 4px;">Customer Information</h5>
         <div><strong>Name:</strong> <span id="inspGuestName"></span></div>
-        <div><strong>Private Email:</strong> <span id="inspGuestEmail" style="font-family:monospace;"></span></div>
+        <div><strong>Email:</strong> <span id="inspGuestEmail" style="font-family:monospace;"></span></div>
       </div>
 
       <div style="margin-bottom:12px;">
-        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 4px;">Atelier Experience</h5>
+        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 4px;">Salon Experience</h5>
         <div><strong>Service:</strong> <span id="inspService"></span></div>
-        <div><strong>Specialist:</strong> <span id="inspStaff"></span></div>
+        <div><strong>Stylist:</strong> <span id="inspStaff"></span></div>
       </div>
 
       <div style="margin-bottom:16px;">
-        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 4px;">Full Reflection</h5>
+        <h5 style="font-family:var(--font-serif); font-size:1.1rem; margin:0 0 4px;">Customer Review</h5>
         <div id="inspText" style="background:#FBF9F5; border-left:3px solid var(--color-champagne); padding:12px; font-size:0.9rem; line-height:1.6; color:var(--color-charcoal); white-space:pre-wrap;"></div>
       </div>
 
@@ -545,7 +545,7 @@ try {
   <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-bottom-inner">
-      <p>&copy; <?php echo date('Y'); ?> L'ÉTOILE Luxury Unisex Hair Salon &amp; Spa &bull; Concierge Operations Panel.</p>
+      <p>&copy; <?php echo date('Y'); ?> VEDA Luxury Unisex Hair Salon &amp; Spa &bull; Salon Management Panel.</p>
     </div>
   </footer>
 

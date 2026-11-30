@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Demo Appointment Booking API
  * 
  * Saves demo appointments directly to isolated PHP Session storage with zero database dependency.
@@ -79,7 +79,7 @@ Response::json([
         'date'              => $apt['appointment_date'],
         'time'              => $apt['appointment_time'],
         'duration'          => $apt['duration_minutes'] . ' mins',
-        'estimated_price'   => '$' . number_format((float)$apt['total_price'], 2),
+        'estimated_price'   => '₹' . number_format((float)$apt['total_price'], 2),
         'silent_service'    => $apt['silent_appointment'] ? 'Silent Appointment (Quiet Consultation)' : 'Standard Consultation'
     ]
 ], 201);

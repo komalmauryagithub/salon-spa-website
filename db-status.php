@@ -1,6 +1,6 @@
 <?php
 /**
- * L'ÉTOILE LUXURY UNISEX HAIR SALON & SPA
+ * VEDA LUXURY UNISEX SALON & SPA
  * Database & Environment Diagnostic Console
  * 
  * Strict Brand Theme: Ivory #F5EFE6, Champagne #C5A46D, Charcoal #252321, White #FFFFFF
@@ -30,15 +30,15 @@ try {
 
     $tables = [
         'users' => 'System & Staff Accounts',
-        'customers' => 'Registered Sanctuary Patrons',
+        'customers' => 'Registered Customer Accounts',
         'services' => 'Salon & Spa Services',
         'service_categories' => 'Service Categories',
-        'staff' => 'Master Stylists & Specialists',
-        'appointments' => 'Guest Appointments',
-        'offers' => 'Curated Seasonal Packages',
-        'reviews' => 'Guest Reflections & Reviews',
+        'staff' => 'Stylists & Spa Specialists',
+        'appointments' => 'Customer Appointments',
+        'offers' => 'Salon Packages & Offers',
+        'reviews' => 'Customer Reviews & Ratings',
         'gallery_images' => 'Portfolio Gallery Images',
-        'contact_enquiries' => 'Guest Concierge Enquiries',
+        'contact_enquiries' => 'Customer Enquiries & Messages',
         'salon_settings' => 'Dynamic Business Settings'
     ];
 
@@ -63,13 +63,13 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Database Status — L'Étoile Luxury Salon &amp; Spa</title>
+  <title>Database Status — Veda Luxury Salon &amp; Spa</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.7">
   <style>
     :root {
       --color-ivory: #F5EFE6;
@@ -176,7 +176,7 @@ try {
     
     <!-- Header -->
     <div style="text-align: center; margin-bottom: 28px;">
-      <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-champagne); font-weight: 600;">L'Étoile Concierge Diagnostics</span>
+      <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-champagne); font-weight: 600;">Veda Salon Diagnostics</span>
       <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; margin: 6px 0; color: var(--color-charcoal);">
         Database &amp; Environment Status
       </h1>
